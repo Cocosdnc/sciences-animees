@@ -29,6 +29,20 @@ D.color=(S,keepY)=>{
   const m=Math.max(r,gg,b,1e-30); r=Math.max(0,r/m); gg=Math.max(0,gg/m); b=Math.max(0,b/m);
   return [Math.round(255*gam(r)),Math.round(255*gam(gg)),Math.round(255*gam(b))];
 };
+/* Même calcul, mais avec l'adaptation de l'œil à la lumière du Soleil (transformation de von Kries dans l'espace des cônes, matrice
+   Hunt-Pointer-Estevez) : la lumière du Soleil hors atmosphère est vue blanche, comme le cerveau la juge. Sans cette adaptation,
+   le Soleil (≈ 5 800 K, plus chaud que le blanc D65 des écrans) paraîtrait rose saumon. */
+const XYZ=(S)=>{ let X=0,Y=0,Z=0; for(let l=D.LMIN;l<=D.LMAX;l+=5){ const s=Math.max(0,S(l)); X+=s*D.xbar(l); Y+=s*D.ybar(l); Z+=s*D.zbar(l); } return [X,Y,Z]; };
+const toLMS=([X,Y,Z])=>[.4002*X+.7076*Y-.0808*Z,-.2263*X+1.1653*Y+.0457*Z,.9182*Z];
+const fromLMS=([l,m,s])=>{ const Z=s/.9182, Y=(l*.2263+m*.4002-(.0457*.4002-.0808*.2263)*Z)/(.7076*.2263+1.1653*.4002), X=(l-.7076*Y+.0808*Z)/.4002; return [X,Y,Z]; };
+let vk=null;
+D.colorSol=(S)=>{
+  if(!vk){ const ws=toLMS(XYZ(D.sun)), wd=toLMS([.9505,1,1.089]); vk=[wd[0]/ws[0],wd[1]/ws[1],wd[2]/ws[2]]; }
+  const q=toLMS(XYZ(S)), [X,Y,Z]=fromLMS([q[0]*vk[0],q[1]*vk[1],q[2]*vk[2]]);
+  let r=3.2406*X-1.5372*Y-.4986*Z, gg=-.9689*X+1.8758*Y+.0415*Z, b=.0557*X-.204*Y+1.057*Z;
+  const m=Math.max(r,gg,b,1e-30); r=Math.max(0,r/m); gg=Math.max(0,gg/m); b=Math.max(0,b/m);
+  return [Math.round(255*gam(r)),Math.round(255*gam(gg)),Math.round(255*gam(b))];
+};
 D.rgbStr=c=>'#'+c.map(v=>('0'+Math.max(0,Math.min(255,v)).toString(16)).slice(-2)).join('');
 /* couleur d'une longueur d'onde pure, pour dessiner (saturée, lisible) */
 D.pure=l=>{ const L2=Math.min(l,660), c=D.color(x=>Math.abs(x-L2)<2.6?1:0).map(v=>Math.round(v+(255-v)*.22));

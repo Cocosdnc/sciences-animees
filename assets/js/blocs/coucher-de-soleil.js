@@ -17,7 +17,7 @@ Labo.defineBloc('coucher-de-soleil',{
       oppose:['La lumière bleue, elle, va ailleurs','Ce qui est retiré du faisceau n’est pas perdu : il est diffusé dans toutes les directions, ce qui éclaire le ciel au-dessus de nous (et du côté opposé au Soleil, le ciel reste bleu). Le Soleil couchant est donc rouge, le ciel loin de lui reste bleu. Au coucher, le bleu qui nous est enlevé éclaire le ciel de gens situés plus à l’ouest, pour qui c’est encore le jour.'],
       ozone:['L’heure bleue','Quand le Soleil passe sous l’horizon, la lumière qui éclaire le haut du ciel a traversé la couche d’ozone, loin au-dessus de nous, sur un long trajet. Elle perd son orange (bande de Chappuis) et le ciel devient bleu profond. C’est l’heure bleue, un peu après le coucher. Ce rôle de l’ozone a été identifié par Hulburt en 1953.'],
       pasdu:['Pourquoi pas le violet ?','La lumière violette est la plus vite éteinte (elle est diffusée encore plus que le bleu), et l’œil y est très peu sensible. Au coucher, le violet et le bleu ont presque disparu du faisceau direct.'],
-      simplif:['Ce qui est simplifié','Atmosphère à 1 013 hPa et sans aérosols ni nuages. Dans la réalité, poussières et fumées rendent les couchers plus rouges ou plus orangés. La couleur du ciel au zénith est calculée en diffusion simple avec un trajet dans l’ozone qui croît avec la masse d’air (facteur 1 + m/3, estimation). La couleur de l’horizon est une estimation : mélange de la couleur du disque et de celle du zénith. La luminosité du ciel quand le Soleil descend sous l’horizon est une courbe d’allure, pas un calcul. La réfraction qui aplatit le Soleil à l’horizon n’est pas dessinée. Le disque solaire est dessiné avec une taille exagérée.']
+      simplif:['Ce qui est simplifié','Atmosphère à 1 013 hPa et sans aérosols ni nuages. Dans la réalité, poussières et fumées rendent les couchers plus rouges ou plus orangés. La couleur du ciel au zénith est calculée en diffusion simple avec un trajet dans l’ozone qui croît avec la masse d’air (facteur 1 + m/3, estimation). La couleur de l’horizon est une estimation : mélange de la couleur du disque et de celle du zénith. La luminosité du ciel quand le Soleil descend sous l’horizon est une courbe d’allure, pas un calcul. La réfraction qui aplatit le Soleil à l’horizon n’est pas dessinée. Le disque solaire est dessiné avec une taille exagérée. Couleurs : l’œil est supposé adapté au Soleil (la lumière du Soleil hors atmosphère est montrée blanche, comme le cerveau la juge ; sans cette adaptation, l’écran la montrerait légèrement saumon).']
     };
     L.infoBar(el.querySelector('.infobar'),el.querySelector('.infobox'),['masse','expo','oppose','ozone','pasdu','simplif'],INFO);
     const W=400,H=340,V=L.setup(el.querySelector('canvas'),W,H), inp=el.querySelector('input'), out=el.querySelector('.slider strong');
@@ -36,7 +36,7 @@ Labo.defineBloc('coucher-de-soleil',{
       if(auto&&!L.reduce){ h-=dt*7*(h>5?1:.45); if(h<=-3){ h=-3; auto=false; } inp.value=Math.round(h*10); } else if(auto){ h=-3; auto=false; inp.value=-30; }
       const z=Math.min(89.9,90-Math.max(h,0)), m=D.airmass(z), mo=h<0?D.airmass(89.9)*(1+(-h)/3):m;
       out.textContent=h.toFixed(1).replace('.',',')+'°'; cap(m);
-      const disc=D.color(l=>D.sun(l)*trans(l,m)), zen=D.color(l=>D.sun(l)*Math.pow(550/l,4)*Math.exp(-D.tauO3(l)*(1+mo/3)));
+      const disc=D.colorSol(l=>D.sun(l)*trans(l,m)), zen=D.colorSol(l=>D.sun(l)*Math.pow(550/l,4)*Math.exp(-D.tauO3(l)*(1+mo/3)));
       const horiz=mix(disc,zen,.2), bright=Math.max(.04,Math.min(1,(h+8)/14));
       const dim=c=>c.map(v=>Math.round(v*bright)), zenD=dim(zen), horD=dim(horiz);
       const x=V.ctx; V.base(); L.bgLab(x,W,H);
@@ -45,8 +45,9 @@ Labo.defineBloc('coucher-de-soleil',{
       // sol
       x.fillStyle='#0B1218'; x.fillRect(0,HY,W,H-HY-0); const gg=x.createLinearGradient(0,HY,0,HY+30); gg.addColorStop(0,L.rgba(D.rgbStr(horD),.25)); gg.addColorStop(1,'rgba(0,0,0,0)'); x.fillStyle=gg; x.fillRect(0,HY,W,30);
       // soleil : position de 90° (haut) à 0° (horizon) sur l'arc
-      const sy=HY-Math.max(h,-6)/90*(HY-26), sx=210+Math.max(0,90-h)*.35;
-      if(h>-6){ L.glow(x,sx,sy,46,D.rgbStr(disc),.5*bright+.1); x.save(); x.beginPath(); x.rect(0,0,W,HY); x.clip(); x.beginPath(); x.arc(sx,sy,12,0,7); x.fillStyle=D.rgbStr(disc); x.fill(); x.restore(); }
+      const sy=HY-Math.max(h,-6)/90*(HY-34), sx=200+Math.max(0,90-h)*1.6;
+      const drawSun=()=>{ if(h<=-6) return; x.save(); x.beginPath(); x.rect(0,0,W,HY); x.clip(); L.glow(x,sx,sy,60,D.rgbStr(disc),.55*bright+.15); x.beginPath(); x.arc(sx,sy,17,0,7); x.fillStyle=D.rgbStr(disc); x.fill(); x.restore();
+        if(h>-1){ const nom=h>=40?'blanc':h>=18?'blanc-jaune':h>=8?'jaune':h>=2.5?'orange':'rouge-orangé'; L.tag(x,'Soleil : '+nom,Math.min(W-8,sx+26),Math.max(14,sy-16),sx+26+90>W?'right':'left',D.rgbStr(disc)); } };
       L.tag(x,'zénith',8,16,'left','#FFFFFFAA'); L.tag(x,'horizon',8,HY-14,'left','#FFFFFFAA');
       // spectre de la lumière directe
       const X0=36,X1=388,Y0=206,Y1=304, px=l=>X0+(l-380)/370*(X1-X0); L.line(x,X0,Y1,X1,Y1,'rgba(232,238,244,.35)',1);
@@ -56,6 +57,6 @@ Labo.defineBloc('coucher-de-soleil',{
       [400,500,600,700].forEach(l=>{ L.line(x,px(l),Y1,px(l),Y1+4,C.muted,1); L.txt(x,String(l),px(l),Y1+13,'center'); });
       L.txt(x,'lumière du Soleil qui arrive jusqu’à toi (pointillés : sans atmosphère)',X0,Y0-6,'left',C.ink,true);
       const t=l=>trans(l,m); L.tag(x,'masse d’air '+m.toFixed(1).replace('.',',')+' · bleu 450 nm : '+(t(450)*100).toFixed(t(450)<.1?1:0).replace('.',',')+' % · rouge 650 nm : '+(t(650)*100).toFixed(0)+' %',X1,Y1+26,'right','#E8EEF4');
-      L.vignette(x,W,H); },V.cv);
+      L.vignette(x,W,H); drawSun(); },V.cv);
   }
 });
