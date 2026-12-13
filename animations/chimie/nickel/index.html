@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le nickel dans l’acier : austénite et plans qui glissent · Sciences animées</title>
+<meta name="description" content="À quoi sert le nickel dans les alliages : il garde le fer en structure cubique à faces centrées (austénite). Les deux structures du fer en 3D, des plans d’atomes qui glissent comme des oranges, la hauteur réelle des bosses, et pourquoi l’acier ordinaire casse au froid.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/css/base.css">
+<style>
+.kicker{color:#3FD4A8}
+.retenir{margin:0;padding-left:1.2em;max-width:66ch;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.retenir b{color:var(--ink)}
+.chiffres{margin:0;padding-left:1.2em;max-width:66ch;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.chiffres b{color:var(--ink)}
+.lc .seg{flex:none}
+</style>
+<link rel="manifest" href="../../../manifest.webmanifest">
+<meta name="theme-color" content="#090D12">
+<link rel="icon" href="../../../assets/app/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/app/icone-180.png">
+<script src="../../../assets/js/app.js" defer></script>
+</head>
+<body>
+<div class="topbar"><a class="brand" href="../../../"><i></i>Sciences animées</a><nav><a href="../../../#catalogue">Animations</a><a href="../../../carte.html">Carte des notions</a><a href="../../../blocs/">Modèles</a></nav></div>
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Chimie · fer + nickel</div>
+    <h1>Le nickel dans l’acier : des plans d’atomes qui glissent</h1>
+    <p class="lead">Ajouter 8 % de nickel à un acier au chrome change la façon dont ses atomes sont rangés. Cet acier se plie alors sans casser, même à −196 °C, et un aimant n’accroche plus dessus. On va voir pourquoi, avec des atomes empilés comme des oranges.</p>
+  </header>
+
+  <!-- ============ À QUOI SERT LE NICKEL ============ -->
+  <section id="usages">
+    <div class="step">Pour commencer</div>
+    <h2>À quoi sert le nickel dans les alliages</h2>
+    <p class="note">Environ deux tiers du nickel extrait dans le monde finit dans l’acier inoxydable. Le reste sert surtout aux alliages spéciaux, au placage et, de plus en plus, aux batteries.</p>
+    <ul class="chiffres">
+      <li><b>Inox 18-8 (nuance 304)</b> : 18 % de chrome, 8 % de nickel. C’est l’inox des éviers, des couverts et des cuves. Le chrome l’empêche de rouiller, le nickel lui donne sa structure.</li>
+      <li><b>Superalliages (Inconel 718, environ 52 % de nickel)</b> : ils restent résistants vers 650 à 700 °C, dans les réacteurs d’avion et les turbines.</li>
+      <li><b>Acier à 9 % de nickel</b> : il ne devient pas cassant à −162 °C. On en fait les cuves de gaz naturel liquéfié.</li>
+      <li><b>Invar (36 % de nickel)</b> : il se dilate environ dix fois moins qu’un acier courant (1,2 millionième de sa longueur par degré, contre 12). Il sert dans les horloges et les instruments de précision.</li>
+      <li><b>Cupronickel (75 % de cuivre, 25 % de nickel)</b> : l’anneau extérieur des pièces de 1 € et 2 €, qui résiste à l’usure.</li>
+    </ul>
+    <p class="note">Le point commun de beaucoup de ces usages, c’est une structure d’atomes appelée <em>austénite</em>. Le nickel la rend stable à température ambiante.</p>
+  </section>
+
+  <!-- ============ ÉTAPE 1 : DEUX RANGEMENTS ============ -->
+  <section id="austenite">
+    <div class="step">Étape 1</div>
+    <h2>Deux façons de ranger les atomes de fer</h2>
+    <p class="note">Le fer pur, à 20 °C, range ses atomes en <em>cube centré</em> (CC) : un atome à chaque coin et un au centre. C’est la ferrite. Chauffe-le au-delà de 912 °C : il se réarrange en <em>cube à faces centrées</em> (CFC), un atome à chaque coin et un au milieu de chaque face. C’est l’austénite. Compare avec l’inox 18-8. Glisse sur l’image pour tourner.</p>
+    <div class="panel">
+      <div class="view"><canvas id="cv1" style="aspect-ratio:400/280;cursor:grab;touch-action:none" aria-label="Maille du fer en 3D, cube centré ou cube à faces centrées selon le métal et la température, avec les atomes dessinés comme des oranges"></canvas><div class="scale" id="s1">20 °C</div></div>
+      <div class="lc">
+        <div class="seg" role="group" aria-label="Métal" id="mat1"><button type="button" data-m="fer" aria-pressed="true">Fer pur</button><button type="button" data-m="inox" aria-pressed="false">Inox 18-8</button></div>
+        <div class="seg" role="group" aria-label="Taille des atomes" id="taille1"><button type="button" data-t="1" aria-pressed="true">Oranges</button><button type="button" data-t=".3" aria-pressed="false">Petites billes</button></div>
+        <button type="button" id="plan1" aria-pressed="false">Plan de glissement</button>
+        <label class="slider"><span>Température</span><input id="t1" type="range" min="-196" max="1380" step="2" value="20"><strong id="t1v">20 °C</strong></label>
+      </div>
+      <div class="caption"><b id="c1b"></b><span id="c1s"></span></div>
+      <div class="infobar" id="ib1"></div><div class="infobox" id="ibx1" hidden></div>
+    </div>
+    <p class="sources">Sources : paramètres de maille du fer α (0,2866 nm à 20 °C) et γ (0,3647 nm vers 912 °C), températures de transformation 912 °C et 1 394 °C ; austénite de l’inox 304 (a ≈ 0,359 nm). W. D. Callister, <i>Materials Science and Engineering</i>, chapitres 3 et 9 ; ASM Handbook, vol. 1.</p>
+  </section>
+
+  <!-- ============ ÉTAPE 2 : LE GLISSEMENT ============ -->
+  <section id="glissement">
+    <div class="step">Étape 2</div>
+    <h2>Un plan d’oranges qui glisse sur un autre</h2>
+    <p class="note">Quand on plie un métal, ses atomes ne s’écartent pas : des plans entiers glissent les uns sur les autres. Voici le plan le plus serré de chaque structure (en orange foncé) et le plan du dessus (en orange clair) qui glisse dessus. Chaque orange du dessus doit passer par-dessus celles du dessous : en bas, la hauteur de la bosse, calculée avec des sphères dures.</p>
+    <div class="panel">
+      <div class="view"><canvas id="cv2" style="aspect-ratio:400/350;cursor:grab;touch-action:none" aria-label="Deux plans d’atomes en 3D dessinés comme des oranges ; le plan du dessus glisse sur celui du dessous et monte sur les bosses ; en bas, la courbe de la hauteur pendant le glissement"></canvas><div class="scale" id="s2">bosse 0,012 nm</div></div>
+      <div class="lc">
+        <div class="seg" role="group" aria-label="Structure" id="st2"><button type="button" data-s="cfc" aria-pressed="true">CFC (austénite)</button><button type="button" data-s="cc" aria-pressed="false">CC (ferrite)</button></div>
+        <div class="seg" role="group" aria-label="Chemin" id="ch2"><button type="button" data-c="zig" aria-pressed="true">En zigzag</button><button type="button" data-c="droit" aria-pressed="false">En ligne droite</button></div>
+        <div class="seg" role="group" aria-label="Façon de glisser" id="mo2"><button type="button" data-o="plan" aria-pressed="true">Tout le plan</button><button type="button" data-o="rang" aria-pressed="false">Une rangée à la fois</button></div>
+        <div class="seg" role="group" aria-label="Hauteur" id="ex2"><button type="button" data-x="1" aria-pressed="true">Hauteur réelle</button><button type="button" data-x="3" aria-pressed="false">Hauteur × 3</button></div>
+        <button type="button" id="play2" class="primary">Pause</button>
+        <label class="slider"><span>Avancement</span><input id="p2" type="range" min="0" max="1000" value="0"><strong id="p2v">0 %</strong></label>
+      </div>
+      <div class="caption"><b id="c2b"></b><span id="c2s"></span></div>
+      <div class="infobar" id="ib2"></div><div class="infobox" id="ibx2" hidden></div>
+    </div>
+    <p class="sources">Sources : hauteurs calculées ici avec des sphères dures de rayon R = 0,124 nm (rayon atomique du fer) ; distance entre plans 0,203 nm pour les deux structures. Plans et directions de glissement, dislocations partielles de Shockley : D. Hull et D. J. Bacon, <i>Introduction to Dislocations</i>, 5ᵉ éd. (2011), chapitres 3 et 5.</p>
+  </section>
+
+  <!-- ============ ÉTAPE 3 : LE FROID ============ -->
+  <section id="froid">
+    <div class="step">Étape 3</div>
+    <h2>Pourquoi l’acier ordinaire casse au froid, et pas l’inox</h2>
+    <p class="note">Les bosses de l’étape 2 sont presque aussi hautes dans les deux structures. La vraie différence est ailleurs. Une dislocation, c’est la limite de la zone déjà glissée. Dans le CC, elle reste coincée dans des creux profonds, et seule l’agitation des atomes l’aide à en sortir. On tire sur les deux métaux : baisse la température et regarde ce qui casse.</p>
+    <div class="panel">
+      <div class="view"><canvas id="cv3" style="aspect-ratio:400/260" aria-label="Deux dislocations, dans le fer CC et dans l’inox CFC, poussées par la traction ; selon la température, celle du CC reste coincée et le métal casse"></canvas><div class="scale" id="s3">20 °C</div></div>
+      <div class="lc">
+        <label class="slider"><span>Température</span><input id="t3" type="range" min="-196" max="200" step="1" value="20"><strong id="t3v">20 °C</strong></label>
+        <button type="button" id="r3" class="primary">Tirer à nouveau</button>
+      </div>
+      <div class="caption"><b id="c3b"></b><span id="c3s"></span></div>
+      <div class="infobar" id="ib3"></div><div class="infobox" id="ibx3" hidden></div>
+    </div>
+    <p class="sources">Sources : contrainte de Peierls du fer (plusieurs centaines de MPa pour une dislocation vis vers 0 K) et du cuivre (moins de 1 MPa) ; cœur étalé des dislocations vis dans les métaux CC : Hull et Bacon (2011), chapitre 10. Transition ductile-fragile des aciers ferritiques et ruptures des cargos Liberty : Callister, chapitre 8. Acier à 9 % de nickel pour le GNL : norme ASTM A553.</p>
+  </section>
+
+  <section id="retenir">
+    <div class="step">À retenir</div>
+    <h2>Ce que fait le nickel</h2>
+    <ul class="retenir">
+      <li><b>Il garde le fer en CFC (austénite) jusqu’à température ambiante</b>, et même bien en dessous. Sans lui, le fer repasse en CC (ferrite) sous 912 °C.</li>
+      <li><b>Le CFC a 12 façons de glisser, toutes sur des plans très serrés</b>, et ses dislocations avancent presque sans effort. Le métal se plie, s’emboutit, s’étire.</li>
+      <li><b>Le CFC ne devient pas fragile au froid</b> : ses dislocations n’ont pas besoin de l’agitation des atomes pour avancer. D’où les cuves de GNL en inox ou en acier au nickel.</li>
+      <li><b>L’austénite n’est pas magnétique</b> : un aimant n’accroche pas sur un inox 18-8. C’est un test simple pour le reconnaître.</li>
+      <li><b>Contre la rouille, c’est le chrome qui fait l’essentiel</b> : il forme une couche d’oxyde de quelques nanomètres. Le nickel aide la couche à se reformer après une rayure et freine l’attaque des acides, par un mécanisme encore discuté.</li>
+    </ul>
+  </section>
+</div>
+<script src="../../../assets/js/labo.js"></script>
+<script>
+(function(){
+const L=Labo, C=L.C, clamp=L.clamp;
+const ORANGE='#E9822B', ORANGE2='#FFC15A', RFE=0.124; /* rayon atomique du fer, nm */
+const nf=(v,d)=>v.toFixed(d).replace('.',',');
+const tC=v=>(v<0?'−'+Math.abs(v):String(v))+' °C';
+
+/* ---------- 3D commune : rotation, projection, glisser pour tourner ---------- */
+function cam3(cv,yaw,pitch){ const c={yaw,pitch,yaw0:yaw,drag:null,user:false};
+  cv.addEventListener('pointerdown',e=>{ c.drag=[e.clientX,e.clientY]; c.user=true; cv.setPointerCapture(e.pointerId); cv.style.cursor='grabbing'; });
+  cv.addEventListener('pointermove',e=>{ if(!c.drag) return; c.yaw+=(e.clientX-c.drag[0])*.01; c.pitch=clamp(c.pitch+(e.clientY-c.drag[1])*.01,-.2,1.45); c.drag=[e.clientX,e.clientY]; });
+  ['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>{ c.drag=null; cv.style.cursor='grab'; }));
+  return c; }
+/* z vers le haut ; renvoie [x écran, y écran, échelle, profondeur] */
+function proj(c,p,cx,cy,S,F){ const cy_=Math.cos(c.yaw), sy=Math.sin(c.yaw), x1=p[0]*cy_-p[1]*sy, y1=p[0]*sy+p[1]*cy_;
+  const cp=Math.cos(c.pitch), sp=Math.sin(c.pitch), depth=y1*cp-p[2]*sp, up=p[2]*cp+y1*sp, k=F/(F+depth);
+  return [cx+x1*S*k, cy-up*S*k, k, depth]; }
+function seg(id,key,fn){ const bs=document.querySelectorAll('#'+id+' button'); bs.forEach(b=>b.onclick=()=>{ bs.forEach(c=>c.setAttribute('aria-pressed',c===b)); fn(b.dataset[key]); }); }
+
+/* =====================================================================
+   ÉTAPE 1 : la maille CC ou CFC selon le métal et la température
+   ===================================================================== */
+{
+  const V=L.setup('cv1',400,280), cam=cam3(V.cv,-.55,.42);
+  let mat='fer', T=20, taille=1, rTaille=1, plan=false, mixCFC=0, t=0;
+  function maille(type){ const R=1, a=type==='cfc'?2*Math.SQRT2*R:4*R/Math.sqrt(3), at=[];
+    for(const x of [0,1]) for(const y of [0,1]) for(const z of [0,1]) at.push([x,y,z]);
+    if(type==='cc') at.push([.5,.5,.5]); else at.push([.5,.5,0],[.5,.5,1],[.5,0,.5],[.5,1,.5],[0,.5,.5],[1,.5,.5]);
+    const inPlan=type==='cfc'?(p=>Math.abs(p[0]+p[1]+p[2]-1)<1e-6):(p=>Math.abs(p[0]-p[1])<1e-6);
+    const poly=type==='cfc'?[[1,0,0],[0,1,0],[0,0,1]]:[[0,0,0],[1,1,0],[1,1,1],[0,0,1]];
+    return {a,atomes:at.map(p=>({p:p.map(v=>(v-.5)*a),plan:inPlan(p)})),poly:poly.map(p=>p.map(v=>(v-.5)*a))}; }
+  const M={cc:maille('cc'),cfc:maille('cfc')};
+  function structure(){ if(mat==='inox') return 'cfc'; return (T>=912&&T<1394)?'cfc':'cc'; }
+  function legende(){ const s=structure(), b=document.getElementById('c1b'), sp=document.getElementById('c1s');
+    if(mat==='fer'&&s==='cc'){ b.textContent='Fer pur à '+tC(T)+' : cube centré (ferrite α)';
+      sp.textContent='9 atomes dessinés, 2 qui appartiennent vraiment à ce cube (les coins sont partagés entre 8 cubes). Côté du cube : 0,287 nm. Les atomes remplissent 68 % de l’espace. Monte au-delà de 912 °C pour voir le fer changer de rangement.'; }
+    else if(mat==='fer'){ b.textContent='Fer pur à '+tC(T)+' : cube à faces centrées (austénite γ)';
+      sp.textContent='Au-dessus de 912 °C, le fer se réarrange de lui-même. Côté du cube : 0,365 nm, 4 atomes par cube, 74 % de l’espace rempli : c’est le rangement le plus serré possible pour des sphères. Redescends sous 912 °C : il repasse en cube centré.'; }
+    else { b.textContent='Inox 18-8 à '+tC(T)+' : cube à faces centrées (austénite)';
+      sp.textContent='Avec 8 % de nickel, l’austénite reste stable à toutes les températures du curseur, de −196 °C jusqu’à la fusion vers 1 400 °C. Côté du cube : 0,359 nm. Le nickel, lui-même CFC, « tient » le rangement en place.'; }
+    if(plan) sp.textContent+=s==='cfc'?' Le triangle est un plan {111}, le plus serré du CFC : c’est sur lui que le métal glisse.':' Le rectangle est un plan {110}, le plus serré du CC, un peu moins serré que le {111} du CFC.'; }
+  seg('mat1','m',v=>{ mat=v; legende(); });
+  seg('taille1','t',v=>{ taille=+v; });
+  const pb=document.getElementById('plan1'); pb.onclick=()=>{ plan=!plan; pb.setAttribute('aria-pressed',plan); legende(); };
+  const ts=document.getElementById('t1'); ts.oninput=()=>{ T=+ts.value; document.getElementById('t1v').textContent=tC(T); document.getElementById('s1').textContent=tC(T); legende(); };
+  const INFO={
+    maille:['La maille','Le petit cube qui, répété dans les trois directions, redonne tout le cristal. Un morceau de fer de 1 mm contient environ 3,5 millions de mailles mises bout à bout.'],
+    austenite:['Austénite et ferrite','Deux noms pour deux rangements du même fer. Ferrite : cube centré, stable sous 912 °C et entre 1 394 °C et la fusion (1 538 °C). Austénite : cube à faces centrées, stable entre 912 °C et 1 394 °C. Les noms viennent de deux métallurgistes : William Roberts-Austen (austénite) et le latin ferrum (ferrite).'],
+    nickel:['Pourquoi le nickel garde l’austénite','Le nickel pur est lui-même CFC à toutes les températures. Dissous dans le fer, il rend le CFC plus favorable en énergie et abaisse la température où le fer repasse en CC. Avec assez de nickel (et l’aide du chrome et du carbone), cette température passe sous l’ambiante : le CFC reste. Le manganèse et l’azote font la même chose, et remplacent une partie du nickel dans les inox de la série 200, moins chers.'],
+    aimant:['Pourquoi l’aimant n’accroche pas','Le fer CC est ferromagnétique : les petits aimants de ses atomes s’alignent tous ensemble. Dans le CFC de l’inox, les atomes sont un peu plus serrés et leurs aimants ne s’alignent plus à température ambiante : l’austénite est paramagnétique.'],
+    simplif:['Ce qui est simplifié','Les atomes sont des sphères dures qui se touchent : dans le CC, ils se touchent le long de la grande diagonale du cube, dans le CFC le long de la diagonale d’une face. Un vrai atome n’a pas de bord net. Le passage de CC à CFC est montré d’un coup ; en vrai il démarre en certains points du métal et avance. Un inox 304 très déformé ou très refroidi peut se transformer en partie en martensite, légèrement magnétique.']
+  };
+  L.infoBar(document.getElementById('ib1'),document.getElementById('ibx1'),['maille','austenite','nickel','aimant','simplif'],INFO);
+  legende();
+  L.onFrame(dt=>{ t+=dt; const x=V.ctx, W=400, H=280; V.base(); L.bgLab(x,W,H);
+    if(!cam.user&&!cam.drag&&!L.reduce) cam.yaw=cam.yaw0+.5*Math.sin(t*.25);
+    const cible=structure()==='cfc'?1:0; mixCFC+=(cible-mixCFC)*Math.min(1,dt*5); rTaille+=(taille-rTaille)*Math.min(1,dt*6);
+    const S=34, list=[];
+    [['cc',1-mixCFC],['cfc',mixCFC]].forEach(([k,al])=>{ if(al<.02) return; const m=M[k];
+      /* arêtes du cube */
+      const e=[[0,1],[0,2],[0,4],[1,3],[1,5],[2,3],[2,6],[3,7],[4,5],[4,6],[5,7],[6,7]];
+      x.save(); x.globalAlpha=al*.5; e.forEach(([i,j])=>{ const a=proj(cam,m.atomes[i].p,200,140,S,14), b=proj(cam,m.atomes[j].p,200,140,S,14); L.line(x,a[0],a[1],b[0],b[1],'rgba(232,238,244,.6)',1,[4,3]); }); x.restore();
+      m.atomes.forEach(o=>{ const q=proj(cam,o.p,200,140,S,14); list.push({q,al,col:plan&&o.plan?'#FFB04A':ORANGE,plan:plan&&o.plan}); });
+      if(plan){ const pts=m.poly.map(p=>proj(cam,p,200,140,S,14)); x.save(); x.globalAlpha=al; L.poly(x,pts.flatMap(p=>[p[0],p[1]]),'rgba(255,193,90,.10)','rgba(255,193,90,.65)',1.2); x.restore(); }
+    });
+    list.sort((a,b)=>b.q[3]-a.q[3]);
+    list.forEach(o=>{ const r=rTaille*S*o.q[2]; x.save(); x.globalAlpha=o.al*(plan&&!o.plan?.45:1); L.sph(x,o.q[0],o.q[1],r,o.col); x.restore(); });
+    if(plan){ const m=M[structure()], pts=m.poly.map(p=>proj(cam,p,200,140,S,14)); L.poly(x,pts.flatMap(p=>[p[0],p[1]]),null,'rgba(255,193,90,.8)',1.2); }
+    const s=structure(); L.tag(x,s==='cfc'?'CFC · austénite':'CC · ferrite',12,20,'left',s==='cfc'?'#FFC15A':C.ink);
+    L.tag(x,'1 orange = 1 atome de fer, rayon 0,124 nm',12,H-16,'left',C.muted);
+    L.vignette(x,W,H); }, V.cv);
+}
+
+/* =====================================================================
+   ÉTAPE 2 : un plan d'oranges glisse sur un autre ; hauteur des bosses
+   ===================================================================== */
+{
+  const V=L.setup('cv2',400,350), cam=cam3(V.cv,-.35,.62), R=1;
+  /* hauteur d'une sphère posée en (x,y) sur un plan de sphères dures */
+  const hAt=(p,low)=>{ let h=0; for(const q of low){ const dx=p[0]-q[0], dy=p[1]-q[1], d2=dx*dx+dy*dy; if(d2<4*R*R) h=Math.max(h,Math.sqrt(4*R*R-d2)); } return h; };
+  function reseau(type){
+    let pts=[], site, chemins;
+    if(type==='cfc'){ const a1=[2,0], a2=[1,Math.sqrt(3)];
+      for(let i=-9;i<=9;i++) for(let j=-9;j<=9;j++) pts.push([i*a1[0]+j*a2[0],i*a1[1]+j*a2[1]]);
+      site=[1,1/Math.sqrt(3)]; const Cc=[2,2/Math.sqrt(3)], B2=[3,1/Math.sqrt(3)];
+      chemins={zig:[site,Cc,B2],droit:[site,B2]};
+      return {pts,site,chemins,vec:[a1,a2]}; }
+    /* CC (110) : rectangle a × a√2 avec un atome au centre ; glissement le long de <111> */
+    const a=4/Math.sqrt(3), b1=[a,0], b2=[a/2,a*Math.SQRT2/2], th=Math.atan2(b2[1],b2[0]);
+    const rot=p=>[p[0]*Math.cos(-th)-p[1]*Math.sin(-th),p[0]*Math.sin(-th)+p[1]*Math.cos(-th)];
+    for(let i=-9;i<=9;i++) for(let j=-9;j<=9;j++) pts.push(rot([i*b1[0]+j*b2[0],i*b1[1]+j*b2[1]]));
+    site=rot([a/2,0]); const fin=[site[0]+2,site[1]];
+    chemins={droit:[site,fin]};
+    return {pts,site,chemins,vec:[rot(b1),rot(b2)]}; }
+  const RES={cfc:reseau('cfc'),cc:reseau('cc')};
+  /* point du chemin pour s dans [0,1] (longueur parcourue uniforme) */
+  function point(ch,s){ const n=ch.length-1, u=clamp(s,0,1)*n, i=Math.min(n-1,Math.floor(u)), f=u-i; return [ch[i][0]+(ch[i+1][0]-ch[i][0])*f, ch[i][1]+(ch[i+1][1]-ch[i][1])*f]; }
+  const N=240, PROF={};
+  [['cfc','zig'],['cfc','droit'],['cc','droit']].forEach(([s,c])=>{ const r=RES[s], ch=r.chemins[c], low=r.pts.filter(p=>Math.hypot(p[0]-r.site[0],p[1]-r.site[1])<6);
+    const h=[]; for(let k=0;k<=N;k++) h.push(hAt(point(ch,k/N),low));
+    const h0=h[0], max=Math.max(...h); PROF[s+'-'+c]={h,h0,bosse:max-h0}; });
+  const H0=PROF['cfc-zig'].h0; /* 1,633 R pour les deux structures */
+  const hS=(key,s)=>{ const P=PROF[key].h, u=clamp(s,0,1)*N, i=Math.min(N-1,Math.floor(u)), f=u-i; return P[i]+(P[i+1]-P[i])*f; };
+  let st='cfc', ch='zig', mode='plan', ex=1, prog=0, play=!L.reduce, pause=0;
+  const key=()=>st+'-'+(st==='cc'?'droit':ch);
+  function patchs(){ const r=RES[st], c0=[r.site[0]+1,r.site[1]];
+    const low=r.pts.filter(p=>Math.hypot(p[0]-c0[0],(p[1]-c0[1])*1.15)<6.6);
+    const up=r.pts.map(p=>[p[0]+r.site[0],p[1]+r.site[1]]).filter(p=>Math.abs(p[0]-r.site[0])<3.3&&Math.abs(p[1]-r.site[1])<2.6);
+    const xs=up.map(p=>p[0]), xmin=Math.min(...xs), xmax=Math.max(...xs);
+    return {low,up,c0,xmin,xmax}; }
+  let P=patchs();
+  const chBtns=document.getElementById('ch2');
+  function legende(){ const pr=PROF[key()], bR=nf(pr.bosse,2), bnm=nf(pr.bosse*RFE,3), b=document.getElementById('c2b'), sp=document.getElementById('c2s');
+    document.getElementById('s2').textContent='bosse '+bnm+' nm';
+    chBtns.style.display=st==='cfc'?'':'none';
+    if(st==='cfc'&&ch==='zig'){ b.textContent='CFC, en zigzag : une bosse de '+bR+' R, soit '+bnm+' nm';
+      sp.textContent='Chaque orange du dessus quitte son creux, passe le col entre deux oranges du dessous, tombe dans le creux voisin, puis repart en biais vers le creux suivant. Elle monte de moins d’un dixième de son rayon. C’est le chemin que prend vraiment le cristal.'; }
+    else if(st==='cfc'){ b.textContent='CFC, en ligne droite : une bosse de '+bR+' R, soit '+bnm+' nm';
+      sp.textContent='Tout droit, l’orange passe presque par-dessus une orange du dessous : une bosse près de trois fois plus haute. Le cristal évite ce chemin et coupe le trajet en deux pas en biais (le zigzag).'; }
+    else { b.textContent='CC, le long de la diagonale du cube : une bosse de '+bR+' R, soit '+bnm+' nm';
+      sp.textContent='Le plan {110} est un peu moins serré (83 % contre 91 % pour le {111} du CFC), et l’orange ne repose que sur deux oranges du dessous. La bosse est un peu plus haute, mais pas beaucoup : en sphères dures, les deux structures se ressemblent. La vraie différence vient de la dislocation (étape 3).'; }
+    if(mode==='rang') sp.textContent+=' Ici, une rangée glisse après l’autre : c’est une dislocation qui traverse le plan, et il ne faut soulever qu’une rangée à la fois.'; }
+  seg('st2','s',v=>{ st=v; P=patchs(); legende(); });
+  seg('ch2','c',v=>{ ch=v; legende(); });
+  seg('mo2','o',v=>{ mode=v; legende(); });
+  seg('ex2','x',v=>{ ex=+v; });
+  const pbtn=document.getElementById('play2'), ps=document.getElementById('p2');
+  const majPlay=()=>{ pbtn.textContent=play?'Pause':'Glisser'; };
+  pbtn.onclick=()=>{ play=!play; if(play&&prog>=1) prog=0; majPlay(); }; majPlay();
+  ps.oninput=()=>{ prog=ps.value/1000; play=false; majPlay(); };
+  const INFO={
+    plan:['Plan et direction de glissement','Un métal glisse sur ses plans les plus serrés, dans la direction où les atomes se touchent. CFC : plans {111} (4 orientations) × 3 directions = 12 façons de glisser. CC : surtout les plans {110}, direction <111>, aussi 12 systèmes, sur des plans moins serrés, et d’autres plans s’y ajoutent quand il fait chaud.'],
+    hauteur:['Comment la hauteur est calculée','On pose une sphère dure sur le plan du dessous et on cherche, à chaque position, la plus basse hauteur où elle ne pénètre aucune sphère. Au repos, le centre est à 1,633 R au-dessus du plan du dessous, soit 0,203 nm, dans les deux structures. La courbe montre ce qu’elle monte en plus pendant le trajet.'],
+    zigzag:['Pourquoi en zigzag','Dans le CFC, le pas complet (0,248 nm) se fait en deux demi-pas en biais de 0,143 nm, par deux dislocations dites partielles de Shockley. Entre elles, les plans sont empilés « de travers » sur une petite bande : c’est une faute d’empilement. Le nickel élève l’énergie de cette faute, ce qui garde les deux partielles proches.'],
+    disloc:['Une rangée à la fois : la dislocation','Faire glisser tout un plan d’un coup demanderait une force énorme, des milliers de fois trop grande par rapport à ce qu’on mesure. Le métal glisse rangée par rangée, comme on déplace un tapis en y poussant une ride. La limite entre la partie glissée et la partie pas encore glissée s’appelle une dislocation.'],
+    simplif:['Ce qui est simplifié','Les atomes sont des sphères dures : un vrai atome est un nuage d’électrons sans bord, et la bosse est en vrai une barrière d’énergie, pas seulement une hauteur. Seuls deux plans sont dessinés ; les autres suivent. Le mouvement est très ralenti : une dislocation peut avancer à plus de 1 000 m/s. Dans le CC, une sphère pourrait faire un petit détour et passer à 0,105 R ; on montre le trajet en ligne droite le long de <111>, celui du glissement observé.'],
+  };
+  L.infoBar(document.getElementById('ib2'),document.getElementById('ibx2'),['plan','hauteur','zigzag','disloc','simplif'],INFO);
+  legende();
+  let t=0;
+  L.onFrame(dt=>{ t+=dt; const x=V.ctx, W=400, H=350; V.base(); L.bgLab(x,W,H);
+    if(play){ if(prog>=1){ pause+=dt; if(pause>1.2){ prog=0; pause=0; } } else prog=Math.min(1,prog+dt/(mode==='rang'?7:4.5)); ps.value=Math.round(prog*1000); }
+    document.getElementById('p2v').textContent=Math.round(prog*100)+' %';
+    if(!cam.user&&!cam.drag&&!L.reduce) cam.yaw=cam.yaw0+.35*Math.sin(t*.2);
+    const r=RES[st], k=key(), ch_=r.chemins[st==='cc'?'droit':ch], S=21, cx=200, cy=128, F=16;
+    const c0=P.c0, Pw=p=>[p[0]-c0[0],p[1]-c0[1],p[2]];
+    const sOf=px=>mode==='plan'?prog:clamp(prog*3-2*(1-(px-P.xmin)/((P.xmax-P.xmin)||1)),0,1);
+    const list=[];
+    P.low.forEach(p=>list.push({q:proj(cam,Pw([p[0],p[1],0]),cx,cy,S,F),col:ORANGE,a:1}));
+    let trk=null;
+    P.up.forEach(p=>{ const s=sOf(p[0]), d=point(ch_,s), off=[d[0]-r.site[0],d[1]-r.site[1]], h=H0+(hS(k,s)-H0)*ex;
+      const pos=[p[0]+off[0],p[1]+off[1],h], suivie=Math.abs(p[0]-r.site[0])<1e-6&&Math.abs(p[1]-r.site[1])<1e-6;
+      if(suivie) trk={s,h};
+      list.push({q:proj(cam,Pw(pos),cx,cy,S,F),col:suivie?'#FFE08A':ORANGE2,a:.97}); });
+    list.sort((a,b)=>b.q[3]-a.q[3]);
+    list.forEach(o=>{ x.save(); x.globalAlpha=o.a; L.sph(x,o.q[0],o.q[1],R*S*o.q[2],o.col); x.restore(); });
+    /* trajet du centre de l'orange suivie */
+    x.save(); x.beginPath(); for(let i=0;i<=60;i++){ const s=i/60, d=point(ch_,s), hh=H0+(hS(k,s)-H0)*ex, q=proj(cam,Pw([d[0],d[1],hh+.02]),cx,cy,S,F); i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]); }
+    x.strokeStyle='rgba(255,255,255,.75)'; x.lineWidth=1.4; x.setLineDash([4,3]); x.stroke(); x.restore();
+    if(trk){ const d=point(ch_,trk.s), q=proj(cam,Pw([d[0],d[1],trk.h]),cx,cy,S,F); x.beginPath(); x.arc(q[0],q[1],2.6,0,7); x.fillStyle='#fff'; x.fill(); }
+    /* flèche de glissement */
+    const a0=proj(cam,Pw([c0[0]-3.4,c0[1]-3.6,0]),cx,cy,S,F), a1=proj(cam,Pw([c0[0]-1.2,c0[1]-3.6,0]),cx,cy,S,F);
+    L.arrow(x,a0[0],a0[1],a1[0],a1[1],'#FFC15A',1.6);
+    L.tag(x,st==='cfc'?'plan {111} · CFC':'plan {110} · CC',12,18,'left',ORANGE2);
+    L.tag(x,'pointillés : trajet du centre',12,232,'left',C.muted);
+    if(ex>1) L.tag(x,'hauteur exagérée × 3',12,40,'left','#FFC15A');
+    L.vignette(x,W,250);
+    /* ---- courbe de hauteur ---- */
+    const gx=46, gy=262, gw=W-66, gh=72, ymax=.04;
+    L.rr(x,0,248,W,H-248,0,'#0A1016');
+    L.line(x,gx,gy+gh,gx+gw,gy+gh,'rgba(232,238,244,.35)',1); L.line(x,gx,gy,gx,gy+gh,'rgba(232,238,244,.35)',1);
+    [0,.01,.02,.03,.04].forEach(v=>{ const y=gy+gh-v/ymax*gh; L.line(x,gx-3,y,gx+gw,y,'rgba(232,238,244,.08)',1); L.txt(x,nf(v,2),gx-6,y,'right',C.muted); });
+    L.txt(x,'hauteur gagnée (nm)',gx+8,gy+6,'left',C.muted);
+    L.txt(x,'0',gx,gy+gh+10,'center',C.muted); L.txt(x,'0,248 nm : un pas complet',gx+gw,gy+gh+10,'right',C.muted);
+    const courbes=[['cfc-zig','CFC zigzag','#FFC15A'],['cfc-droit','CFC tout droit','#C9875A'],['cc-droit','CC','#9FB6CC']];
+    courbes.forEach(([kk,nom,col],i)=>{ const pr=PROF[kk], cur=kk===k; x.beginPath();
+      for(let j=0;j<=N;j+=2){ const px=gx+j/N*gw, py=gy+gh-(pr.h[j]-pr.h0)*RFE/ymax*gh; j?x.lineTo(px,py):x.moveTo(px,py); }
+      x.strokeStyle=col; x.globalAlpha=cur?1:.35; x.lineWidth=cur?2.2:1.2; x.setLineDash(kk==='cfc-droit'?[4,3]:[]); x.stroke(); x.setLineDash([]); x.globalAlpha=1;
+      L.txt(x,nom,gx+gw-4,gy+8+i*13,'right',cur?col:'rgba(147,161,176,.7)',cur); });
+    if(trk){ const px=gx+trk.s*gw, py=gy+gh-(hS(k,trk.s)-H0)*RFE/ymax*gh; x.beginPath(); x.arc(px,py,4,0,7); x.fillStyle='#fff'; x.fill(); }
+  }, V.cv);
+}
+
+/* =====================================================================
+   ÉTAPE 3 : dislocation coincée dans les vallées de Peierls, selon T
+   ===================================================================== */
+{
+  const V=L.setup('cv3',400,260);
+  /* modèle illustratif : taux de saut = 30 /s × exp(−Eb(1−σ)/T), σ = contrainte relative.
+     Rupture si σ atteint 0,85. Eb choisi pour que la transition du CC tombe vers −40 °C. */
+  const PIST=[{nom:'Fer CC (acier ordinaire)',Eb:3860,amp:16,y:78,col:'#9FB6CC'},{nom:'Inox 18-8, CFC',Eb:40,amp:1.6,y:188,col:'#FFC15A'}];
+  const LAM=46, CHARGE=.3, RELAX=.12, SEUIL=.85;
+  let T=20, P;
+  function reset(){ P=PIST.map(p=>({...p,s:0,acc:0,x:0,saut:0,casse:false,sauts:0})); }
+  reset();
+  function legende(){ const K=T+273.15, sEq=1-K*Math.log(30/(CHARGE/RELAX))/3860, b=document.getElementById('c3b'), sp=document.getElementById('c3s');
+    if(sEq<SEUIL){ b.textContent='À '+tC(T)+', les deux métaux se déforment';
+      sp.textContent='Les atomes s’agitent assez pour aider la dislocation du fer à franchir ses vallées : elle avance par à-coups, le métal se plie. Celle de l’inox glisse sans effort. Baisse la température.'; }
+    else { b.textContent='À '+tC(T)+', l’acier ordinaire casse net, l’inox se plie';
+      sp.textContent='L’agitation ne suffit plus : la dislocation du fer reste coincée, la tension monte jusqu’à ouvrir une fissure. C’est la rupture fragile. Dans l’inox, les vallées sont si peu profondes que le froid ne change rien : il reste ductile, même à −196 °C.'; } }
+  const ts=document.getElementById('t3'); ts.oninput=()=>{ T=+ts.value; document.getElementById('t3v').textContent=tC(T); document.getElementById('s3').textContent=tC(T); legende(); reset(); };
+  document.getElementById('r3').onclick=reset;
+  const INFO={
+    vallees:['Les vallées de Peierls','Une dislocation n’est à l’aise que dans certaines positions du réseau : entre deux, son énergie monte. Ce relief en vallées s’appelle le relief de Peierls. Dans le cuivre ou l’inox (CFC), il est presque plat : moins de 1 MPa suffit pour avancer. Dans le fer (CC), les vallées des dislocations vis sont profondes : plusieurs centaines de MPa vers −273 °C.'],
+    coeur:['Pourquoi les vallées sont profondes en CC','Le cœur d’une dislocation vis du CC ne reste pas dans un seul plan : il s’étale sur trois plans {110} qui se croisent le long de la direction <111>. Pour avancer, il doit d’abord se resserrer dans un seul plan, ce qui coûte de l’énergie. En CFC, le cœur reste plat dans son plan {111} et glisse directement.'],
+    agitation:['Le rôle de la température','Les atomes vibrent d’autant plus fort qu’il fait chaud. Ces vibrations aident la dislocation à sauter d’une vallée à la suivante, un petit morceau à la fois (une « paire de crans »), puis le reste suit. Au froid, il faut tout fournir par la force, la tension monte et une fissure part avant que le métal ait pu se plier.'],
+    vrai:['Dans la vraie vie','Un acier ordinaire passe de ductile à fragile autour de −40 à 0 °C selon sa nuance. Pendant la Seconde Guerre mondiale, plusieurs cargos Liberty se sont cassés en deux par temps froid, comme le Schenectady en 1943, à quai. Pour le gaz naturel liquéfié (−162 °C), on utilise de l’inox austénitique ou un acier à 9 % de nickel.'],
+    simplif:['Ce qui est simplifié','La bille représente un petit bout de ligne de dislocation, et la courbe son énergie, pas un vrai relief. Les vitesses, la hauteur des vallées et le seuil de rupture sont choisis pour que la transition du fer tombe vers −40 °C, un ordre de grandeur réaliste ; le vrai calcul dépend aussi de la vitesse de traction, des impuretés et de la taille des grains. L’acier à 9 % de nickel reste CC : le nickel y abaisse la transition par d’autres effets.']
+  };
+  L.infoBar(document.getElementById('ib3'),document.getElementById('ibx3'),['vallees','coeur','agitation','vrai','simplif'],INFO);
+  legende();
+  let t=0;
+  L.onFrame(dt=>{ t+=dt; const x=V.ctx, W=400, H=260, K=T+273.15; V.base(); L.bgLab(x,W,H);
+    P.forEach((p,i)=>{
+      if(!p.casse){ p.s+=CHARGE*dt; p.acc+=30*Math.exp(-p.Eb*(1-Math.min(p.s,1))/K)*dt;
+        while(p.acc>=1&&p.s>RELAX*.5){ p.acc-=1; p.s=Math.max(0,p.s-RELAX); p.saut=1; p.sauts++; }
+        if(p.acc>=1) p.acc=0;
+        if(p.s>=SEUIL){ p.casse=true; p.s=SEUIL; } }
+      p.saut=Math.max(0,p.saut-dt*4); p.x+=(p.sauts*LAM-p.x)*Math.min(1,dt*10);
+      /* relief d'énergie : il défile pour garder la bille au centre */
+      const bx=150, y0=p.y, ph=p.x%LAM;
+      L.txt(x,p.nom,14,y0-46,'left',p.col,true);
+      x.beginPath(); for(let X=14;X<=300;X+=2){ const yy=y0-p.amp*(1-Math.cos(2*Math.PI*(X-bx+ph)/LAM))/2; X===14?x.moveTo(X,yy):x.lineTo(X,yy); }
+      x.strokeStyle=L.rgba(p.col,.75); x.lineWidth=1.6; x.stroke();
+      const agit=L.reduce?0:Math.sqrt(K/293)*1.3*Math.sin(t*37+i*2.1), pousse=p.s*.32*LAM*(p.amp>4?1:.15);
+      const xb=bx+pousse+agit, yb=y0-p.amp*(1-Math.cos(2*Math.PI*(xb-bx+ph)/LAM))/2-7;
+      L.glow(x,xb,yb,16,'#FFFFFF',.08+.1*p.saut); L.sph(x,xb,yb,7,p.col);
+      L.arrow(x,xb+12,yb,xb+12+18*Math.min(1,p.s/SEUIL),yb,'rgba(232,238,244,.7)',1.4);
+      /* jauge de tension */
+      const gx=312, gw=60, gy=y0-20;
+      L.txt(x,'tension',gx,gy-10,'left',C.muted);
+      L.rr(x,gx,gy,gw,10,3,'rgba(232,238,244,.08)');
+      const gl=gw*Math.min(1,p.s/SEUIL*.92); if(gl>6) L.rr(x,gx,gy,gl,10,3,p.casse?'#FF4A40':L.rgba(p.col,.8));
+      L.line(x,gx+gw*.92,gy-3,gx+gw*.92,gy+13,'#FF8A80',1.4);
+      L.txt(x,'rupture',gx+gw*.92,gy+22,'center','#FF8A80');
+      if(p.casse){ x.beginPath(); let X=24, Y=y0+12; x.moveTo(X,Y); for(let k=0;k<12;k++){ X+=22; Y=y0+12+(k%2?-6:6); x.lineTo(X,Y); }
+        x.strokeStyle='#FF4A40'; x.lineWidth=2; x.stroke(); L.tag(x,'casse net : rupture fragile',150,y0+30,'center','#FF8A80'); }
+      else if(p.sauts>2) L.tag(x,'se déforme : '+p.sauts+' sauts',150,y0+30,'center',C.ink);
+    });
+    L.line(x,10,133,W-10,133,'rgba(232,238,244,.1)',1);
+    L.vignette(x,W,H); }, V.cv);
+}
+
+L.mountBlocs();
+})();
+</script>
+<script src="../../../assets/js/retouche.js" defer></script>
+</body>
+</html>

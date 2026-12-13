@@ -52,6 +52,12 @@
 - Sections (ancres utilisables dans `notions.js`) : `#froid` Presser deux blocs à froid · `#chauffer` Chauffer : les atomes sautent de trou en trou · `#fondre` Comment on fait vraiment : fondre, mélanger, refroidir · `#retenir` Coller, souder, allier
 - Modèles utilisés : aucun
 
+### Le nickel dans l’acier : des plans d’atomes qui glissent  (`nickel`)
+- Domaine : chimie · niveaux : lycée, supérieur · ajout : 2026-12-13
+- Dossier : `animations/chimie/nickel/index.html`
+- Sections (ancres utilisables dans `notions.js`) : `#usages` À quoi sert le nickel dans les alliages · `#austenite` Deux façons de ranger les atomes de fer · `#glissement` Un plan d’oranges qui glisse sur un autre · `#froid` Pourquoi l’acier ordinaire casse au froid, et pas l’inox · `#retenir` Ce que fait le nickel
+- Modèles utilisés : aucun
+
 ## Modèles réutilisables (blocs)
 | id | titre | domaines | fichier | utilisé par |
 |---|---|---|---|---|
@@ -140,8 +146,11 @@
     - `atome-lumiere-diode` La lumière des LED et du laser — application
 
 ### Chimie (`chimie`)
-- `solides` Solides et cristaux — 4 ressources
+- `solides` Solides et cristaux — 7 ressources
   - `cristaux` Cristaux et réseaux — **à venir** · 1 application
+  - `cc-cfc` Cube centré et cube à faces centrées — 1 ressource · 1 application
+  - `dislocations` Glissement et dislocations — 1 ressource
+  - `ductile-fragile` Ductile ou fragile au froid — 1 ressource
   - `alliage-metal` Fabriquer un alliage — 2 ressources
   - `diffusion-solide` Diffusion dans les solides — 1 ressource
   - `alliages` Alliages III-V et couleur — 1 ressource
@@ -172,4 +181,4 @@
 - `sinus` Fonctions sinus et ondes (sous `fonctions`) : La forme de toutes les ondes, et leurs additions.
 - `exponentielle` Exponentielle (sous `fonctions`) : Ce qui décroît en gardant la même proportion : nuages électroniques, absorption.
 
-_8 animations · 19 modèles · 77 notions · 53 liens._
+_9 animations · 19 modèles · 80 notions · 57 liens._

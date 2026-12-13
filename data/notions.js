@@ -10,7 +10,7 @@
      même si elle a des applications.
    - liens : [idA, idB, 'nature du lien'] : relations transversales, souvent entre domaines.
    Les domaines eux-mêmes sont définis dans catalogue.js. */
-const D='diode-laser', AEL='atome-et-liaisons', TA='toucher-atomes', AL='alliage', VL='vitesse-lumiere', CD='ciel-et-diffusion', OC='oeil-cones', NQ='nombres-quantiques';
+const D='diode-laser', AEL='atome-et-liaisons', TA='toucher-atomes', AL='alliage', VL='vitesse-lumiere', CD='ciel-et-diffusion', OC='oeil-cones', NQ='nombres-quantiques', NI='nickel';
 window.NOTIONS={
   noeuds:[
     /* ================= PHYSIQUE ================= */
@@ -125,6 +125,13 @@ window.NOTIONS={
     {id:'solides', titre:'Solides et cristaux', parent:'chimie', resume:'Des atomes rangés en réseau, et des propriétés qui en découlent.'},
       {id:'cristaux', titre:'Cristaux et réseaux', parent:'solides', resume:'Un empilement régulier d’atomes.',
        applications:[{type:'animation',id:D,ancre:'couleur',titre:'Le réseau d’un cristal III-V'}]},
+      {id:'cc-cfc', titre:'Cube centré et cube à faces centrées', parent:'solides', resume:'Les deux rangements du fer : ferrite (CC) sous 912 °C, austénite (CFC) au-dessus. Le nickel garde l’austénite à température ambiante.',
+       ressources:[{type:'animation',id:NI,ancre:'austenite',titre:'Deux façons de ranger les atomes de fer'}],
+       applications:[{type:'animation',id:NI,ancre:'usages',titre:'À quoi sert le nickel dans les alliages'}]},
+      {id:'dislocations', titre:'Glissement et dislocations', parent:'solides', resume:'Un métal se plie parce que ses plans d’atomes les plus serrés glissent, une rangée à la fois.',
+       ressources:[{type:'animation',id:NI,ancre:'glissement',titre:'Un plan d’oranges qui glisse sur un autre'}]},
+      {id:'ductile-fragile', titre:'Ductile ou fragile au froid', parent:'solides', resume:'Le fer CC devient cassant au froid, l’austénite CFC non : ses dislocations n’ont pas besoin de l’agitation des atomes.',
+       ressources:[{type:'animation',id:NI,ancre:'froid',titre:'Pourquoi l’acier ordinaire casse au froid'}]},
       {id:'alliage-metal', titre:'Fabriquer un alliage', parent:'solides', resume:'Un alliage mélange les atomes dans un même cristal : on fait fondre, on mélange, on refroidit. Presser à froid ne suffit pas.',
        ressources:[{type:'animation',id:AL,ancre:'fondre',titre:'Fondre, mélanger, refroidir'},{type:'animation',id:AL,ancre:'froid',titre:'Soudé n’est pas mélangé'}]},
       {id:'diffusion-solide', titre:'Diffusion dans les solides', parent:'solides', resume:'Les atomes d’un solide ne bougent qu’en sautant dans une place vide, de plus en plus souvent quand on chauffe (loi d’Arrhenius).',
@@ -196,6 +203,10 @@ window.NOTIONS={
     ['adhesion','alliage-metal','soudé n’est pas mélangé'],
     ['alliage-metal','diffusion-solide','il faut que les atomes bougent'],
     ['diffusion-solide','cristaux','des sauts dans le réseau'],
+    ['cristaux','cc-cfc','deux réseaux du fer'],
+    ['cc-cfc','dislocations','les plans les plus serrés glissent'],
+    ['dislocations','ductile-fragile','une dislocation coincée, le métal casse'],
+    ['alliage-metal','cc-cfc','le nickel dissous garde l’austénite'],
     ['oscillateurs-couples','orbitales-mol','les mêmes équations'],
     ['nq-n','longueur-onde','le photon émis a l’énergie de l’écart entre deux niveaux'],
     ['nq-n','onde-stationnaire','n entier = onde stationnaire'],

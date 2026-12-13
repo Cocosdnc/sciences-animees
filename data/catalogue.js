@@ -56,7 +56,11 @@ window.CATALOGUE={
     {id:'alliage', titre:'Coller deux métaux, est-ce faire un alliage ?', domaine:'chimie', niveaux:['collège','lycée','supérieur'],
      themes:['alliage','métal','cuivre','nickel','diffusion','lacune','température','fusion','soudure à froid','oxyde','cristal','mélange'],
      resume:'Presser du cuivre contre du nickel ne les mélange pas : oxyde à l\u2019air, soudure à froid dans le vide, atomes qui sautent de trou en trou quand on chauffe, et fusion pour faire un vrai alliage.',
-     chemin:'animations/chimie/alliage/', signe:'256 kJ/mol', ajout:'2026-11-12'}
+     chemin:'animations/chimie/alliage/', signe:'256 kJ/mol', ajout:'2026-11-12'},
+    {id:'nickel', titre:'Le nickel dans l\u2019acier : des plans d\u2019atomes qui glissent', domaine:'chimie', niveaux:['lycée','supérieur'],
+     themes:['nickel','acier','inox','austénite','ferrite','cubique à faces centrées','cubique centré','cristal','maille','glissement','dislocation','ductile','fragile','Peierls','alliage','fer'],
+     resume:'Pourquoi 8 % de nickel rendent l\u2019inox ductile même à −196 °C : les deux rangements du fer en 3D, un plan d\u2019oranges qui glisse sur un autre avec la hauteur réelle des bosses, et l\u2019acier ordinaire qui casse au froid.',
+     chemin:'animations/chimie/nickel/', signe:'0,012 nm', ajout:'2026-12-13'}
   ],
   /* Blocs : modèles réutilisables, insérables dans n'importe quelle page avec <div data-bloc="id"></div>.
      - domaines : tous les domaines où le bloc sert (il apparaît dans chacun)

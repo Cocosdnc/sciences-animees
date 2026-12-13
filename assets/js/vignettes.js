@@ -3,6 +3,14 @@
    sujet placé plutôt au centre et à droite : le texte « signe » de la carte est en bas à gauche.
    Couleurs : mêmes conventions que le reste du site (voir docs/CONVENTIONS.md, « Dessin »). */
 window.VIGNETTES={
+/* nickel : un plan d'oranges qui glisse sur un autre, flèche de glissement */
+'nickel':`<svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><radialGradient id="ni1" cx=".35" cy=".3"><stop offset="0" stop-color="#FFD7A8"/><stop offset=".4" stop-color="#E9822B"/><stop offset="1" stop-color="#7A3E0C"/></radialGradient>
+<radialGradient id="ni2" cx=".35" cy=".3"><stop offset="0" stop-color="#FFF1CC"/><stop offset=".4" stop-color="#FFC15A"/><stop offset="1" stop-color="#8A5A12"/></radialGradient></defs>
+<g fill="url(#ni1)"><circle cx="96" cy="92" r="14"/><circle cx="124" cy="92" r="14"/><circle cx="152" cy="92" r="14"/><circle cx="180" cy="92" r="14"/><circle cx="208" cy="92" r="14"/><circle cx="236" cy="92" r="14"/></g>
+<g fill="url(#ni2)"><circle cx="124" cy="66" r="14"/><circle cx="152" cy="66" r="14"/><circle cx="184" cy="62" r="14"/></g>
+<path d="M120 36 q32 -10 64 0" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-dasharray="4 3"/>
+<path d="M200 30 H244" stroke="#FFC15A" stroke-width="2"/><path d="M244 30 l-7 -4 v8 z" fill="#FFC15A"/></svg>`,
 /* LED/laser : jonction p-n, électrons et trous qui se rencontrent, faisceau rouge qui sort vers la droite */
 'diode-laser':`<svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs><linearGradient id="vl1" x1="0" x2="1"><stop offset="0" stop-color="#FF3D33" stop-opacity=".95"/><stop offset="1" stop-color="#FF3D33" stop-opacity="0"/></linearGradient>
