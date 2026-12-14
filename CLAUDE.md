@@ -51,4 +51,4 @@ Publié par GitHub Pages depuis `main` : https://cocosdnc.github.io/sciences-ani
 - Hors ligne : `sw.js` lit la liste des pages dans `catalogue.js` (champs `chemin` et `script`) ; rien à déclarer ailleurs. Ne pas changer ces noms de champs sans adapter `sw.js`. Ne monter `NUMERO` dans `sw.js` que si sa logique change.
 
 ## Chantiers en cours
-- Aucun. Dernier ajout : page `nombres-quantiques` (n, l, m, spin / Stern et Gerlach). Idées pour la suite : orbitales f, structure fine et couplage spin-orbite, règles de Hund et de Klechkowski (ordre de remplissage), tableau périodique interactif relié aux cases.
+- Aucun. Dernière modification : page `nickel` (photos, étape « pourquoi l’ion nickel est vert », fer/nickel/inox en 3D avec Cr, Mn, Si, C). Avant : page `nombres-quantiques` (n, l, m, spin / Stern et Gerlach). Idées pour la suite : orbitales f, structure fine et couplage spin-orbite, règles de Hund et de Klechkowski (ordre de remplissage), tableau périodique interactif relié aux cases.

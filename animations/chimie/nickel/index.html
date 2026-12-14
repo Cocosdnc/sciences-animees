@@ -15,6 +15,16 @@
 .chiffres{margin:0;padding-left:1.2em;max-width:66ch;display:flex;flex-direction:column;gap:6px;font-size:15px}
 .chiffres b{color:var(--ink)}
 .lc .seg{flex:none}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}
+figure img{width:100%;height:220px;object-fit:contain;background:#fff;border-radius:8px}
+figure.sombre img{background:#000}
+figcaption{font-size:13px;color:var(--muted);line-height:1.5}
+figcaption b{color:var(--ink);font-weight:500}
+figcaption .cr{display:block;margin-top:4px;font-size:12px}
+.legende-el{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin:6px 0 0}
+.legende-el span{display:inline-flex;align-items:center;gap:5px}
+.legende-el i{width:11px;height:11px;border-radius:50%;display:inline-block}
 </style>
 <link rel="manifest" href="../../../manifest.webmanifest">
 <meta name="theme-color" content="#090D12">
@@ -28,7 +38,7 @@
   <header class="page">
     <div class="kicker">Chimie · fer + nickel</div>
     <h1>Le nickel dans l’acier : des plans d’atomes qui glissent</h1>
-    <p class="lead">Ajouter 8 % de nickel à un acier au chrome change la façon dont ses atomes sont rangés. Cet acier se plie alors sans casser, même à −196 °C, et un aimant n’accroche plus dessus. On va voir pourquoi, avec des atomes empilés comme des oranges.</p>
+    <p class="lead">Le minerai de nickel est vert, le métal gris. Ajouter 8 % de nickel à un acier au chrome change la façon dont ses atomes sont rangés. Cet acier se plie alors sans casser, même à −196 °C, et un aimant n’accroche plus dessus. On va voir pourquoi, avec des atomes empilés comme des oranges.</p>
   </header>
 
   <!-- ============ À QUOI SERT LE NICKEL ============ -->
@@ -46,28 +56,67 @@
     <p class="note">Le point commun de beaucoup de ces usages, c’est une structure d’atomes appelée <em>austénite</em>. Le nickel la rend stable à température ambiante.</p>
   </section>
 
-  <!-- ============ ÉTAPE 1 : DEUX RANGEMENTS ============ -->
-  <section id="austenite">
+  <!-- ============ EN VRAI : IMAGES ============ -->
+  <section id="images">
+    <div class="step">En vrai</div>
+    <h2>Le nickel, du minerai vert au métal gris</h2>
+    <p class="note">Le minerai de nickel de Nouvelle-Calédonie est souvent vert vif. Le métal qu’on en tire est gris argenté. Et les sels de nickel redeviennent verts dès qu’on les met dans l’eau. Le vert vient donc de l’ion nickel, pas du métal : c’est l’objet de l’étape 1. Les images viennent de Wikimedia Commons ; l’auteur et la licence de chacune sont sur la page du fichier.</p>
+    <div class="figs">
+      <figure class="sombre"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Garni%C3%A9rite_Camp_Des_Sapins.jpg?width=700" alt="Bloc de garniérite vert vif, minerai de nickel de Thio, Nouvelle-Calédonie" loading="lazy" onerror="this.closest('figure').hidden=true">
+        <figcaption><b>La garniérite, minerai de Thio (Nouvelle-Calédonie).</b> C’est un mélange de silicates de nickel et de magnésium, formé quand l’eau de pluie altère la roche du sol (la péridotite) pendant des millions d’années. Le nickel y est sous forme d’ions Ni²⁺, chacun entouré de six atomes d’oxygène : c’est ce qui le rend vert. Le nom vient de Jules Garnier, qui a découvert le nickel calédonien en 1864.<span class="cr">Photo Didier Descouens. <a href="https://commons.wikimedia.org/wiki/File:Garni%C3%A9rite_Camp_Des_Sapins.jpg" target="_blank" rel="noopener">Fichier et licence sur Wikimedia Commons</a>.</span></figcaption></figure>
+      <figure class="sombre"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nickel_electrolytic_and_1cm3_cube.jpg?width=700" alt="Nodules de nickel pur affiné par électrolyse, gris argenté, à côté d’un cube de nickel de 1 cm de côté" loading="lazy" onerror="this.closest('figure').hidden=true">
+        <figcaption><b>Le nickel métal.</b> Des nodules de nickel pur à 99,9 % (affiné par électrolyse) et un cube de 1 cm³ (8,9 g). Dans le métal, les atomes de nickel partagent leurs électrons avec tout le cristal : ils renvoient toutes les couleurs presque pareil, d’où le gris brillant, avec une pointe de jaune.<span class="cr">Photo Alchemist-hp. <a href="https://commons.wikimedia.org/wiki/File:Nickel_electrolytic_and_1cm3_cube.jpg" target="_blank" rel="noopener">Fichier et licence sur Wikimedia Commons</a>.</span></figcaption></figure>
+      <figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nickel(II)-sulfate-hexahydrate-sample.jpg?width=700" alt="Cristaux de sulfate de nickel hexahydraté, bleu-vert" loading="lazy" onerror="this.closest('figure').hidden=true">
+        <figcaption><b>Sulfate de nickel, NiSO₄·6H₂O.</b> Chaque ion Ni²⁺ y est entouré de six molécules d’eau, comme dans une solution. Même entourage que dans la garniérite (six oxygènes), donc presque la même couleur. C’est le sel qui sert au nickelage et aux batteries. Il est toxique et allergisant : pas de manipulation à mains nues.<span class="cr">Photo Ben Mills (domaine public). <a href="https://commons.wikimedia.org/wiki/File:Nickel(II)-sulfate-hexahydrate-sample.jpg" target="_blank" rel="noopener">Fichier sur Wikimedia Commons</a>.</span></figcaption></figure>
+      <figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Colour_of_various_Ni(II)_complexes_in_aqueous_solution.jpg?width=700" alt="Quatre tubes de solutions de nickel(II) : bleu-violet, violet, jaune et vert" loading="lazy" onerror="this.closest('figure').hidden=true">
+        <figcaption><b>Le même ion, quatre couleurs.</b> De gauche à droite : Ni²⁺ entouré de 6 ammoniacs (bleu-violet), de 3 éthylènediamines (violet), de 4 chlorures (jaune) et de 6 molécules d’eau (vert). Ce qui entoure l’ion change l’écart d’énergie entre ses électrons, donc la couleur absorbée. Tu peux le vérifier avec le bouton « Ammoniac » de l’étape 1.<span class="cr">Photo LHcheM. <a href="https://commons.wikimedia.org/wiki/File:Colour_of_various_Ni(II)_complexes_in_aqueous_solution.jpg" target="_blank" rel="noopener">Fichier et licence sur Wikimedia Commons</a>.</span></figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ============ ÉTAPE 1 : LE VERT ============ -->
+  <section id="vert">
     <div class="step">Étape 1</div>
-    <h2>Deux façons de ranger les atomes de fer</h2>
-    <p class="note">Le fer pur, à 20 °C, range ses atomes en <em>cube centré</em> (CC) : un atome à chaque coin et un au centre. C’est la ferrite. Chauffe-le au-delà de 912 °C : il se réarrange en <em>cube à faces centrées</em> (CFC), un atome à chaque coin et un au milieu de chaque face. C’est l’austénite. Compare avec l’inox 18-8. Glisse sur l’image pour tourner.</p>
+    <h2>Pourquoi l’ion nickel est vert</h2>
+    <p class="note">L’ion Ni²⁺ ne produit pas de lumière verte. Il <em>mange</em> une partie de la lumière blanche : le rouge et le violet. Ce qui reste, et arrive dans ton œil, est vert. Il mange une couleur quand l’énergie de sa lumière est juste celle qu’il faut pour faire sauter un de ses électrons d’une place à une autre. Choisis une couleur de lumière avec le curseur et regarde si elle passe.</p>
     <div class="panel">
-      <div class="view"><canvas id="cv1" style="aspect-ratio:400/280;cursor:grab;touch-action:none" aria-label="Maille du fer en 3D, cube centré ou cube à faces centrées selon le métal et la température, avec les atomes dessinés comme des oranges"></canvas><div class="scale" id="s1">20 °C</div></div>
+      <div class="view"><canvas id="cv4" style="aspect-ratio:400/340;cursor:grab;touch-action:none" aria-label="Ion nickel entouré de six molécules en 3D avec une orbitale d, diagramme des niveaux d’énergie des électrons d, échelle des états de l’ion, et en bas le spectre de la part de lumière absorbée avec la couleur de la solution"></canvas><div class="scale" id="s4">Ni–O 0,205 nm</div></div>
       <div class="lc">
-        <div class="seg" role="group" aria-label="Métal" id="mat1"><button type="button" data-m="fer" aria-pressed="true">Fer pur</button><button type="button" data-m="inox" aria-pressed="false">Inox 18-8</button></div>
+        <div class="seg" role="group" aria-label="Ce qui entoure l’ion" id="lig4"><button type="button" data-l="eau" aria-pressed="true">Eau ou oxygènes</button><button type="button" data-l="nh3" aria-pressed="false">Ammoniac</button></div>
+        <div class="seg" role="group" aria-label="Orbitale montrée" id="orb4"><button type="button" data-o="eg" aria-pressed="true">Orbitale eg</button><button type="button" data-o="t2g" aria-pressed="false">Orbitale t2g</button></div>
+        <label class="slider"><span>Lumière</span><input id="l4" type="range" min="350" max="1250" step="1" value="720"><strong id="l4v">720 nm</strong></label>
+        <label class="slider"><span>Concentration</span><input id="c4" type="range" min="2" max="150" step="1" value="50"><strong id="c4v">0,50 mol/L</strong></label>
+      </div>
+      <div class="caption"><b id="c4b"></b><span id="c4s"></span></div>
+      <div class="infobar" id="ib4"></div><div class="infobox" id="ibx4" hidden></div>
+    </div>
+    <p class="sources">Sources : positions et intensités des bandes de [Ni(H₂O)₆]²⁺ (8 500, 13 800 et 25 300 cm⁻¹, ε ≈ 2 à 5 L·mol⁻¹·cm⁻¹) et de [Ni(NH₃)₆]²⁺ (10 750, 17 500 et 28 200 cm⁻¹) : A. B. P. Lever, <i>Inorganic Electronic Spectroscopy</i>, 2ᵉ éd. (1984) ; distance Ni–O 0,205 nm : N. N. Greenwood et A. Earnshaw, <i>Chemistry of the Elements</i>, 2ᵉ éd., chapitre 27. Couleur calculée avec les fonctions de l’observateur CIE 1931 (ajustement de Wyman, Sloan et Shirley, 2013). Garniérite : M. Cathelineau et coll., <i>Mineralium Deposita</i> 51 (2016).</p>
+  </section>
+
+  <!-- ============ ÉTAPE 2 : DEUX RANGEMENTS ============ -->
+  <section id="austenite">
+    <div class="step">Étape 2</div>
+    <h2>Fer en cube centré, nickel en cube à faces centrées</h2>
+    <p class="note">Le fer pur, à 20 °C, range ses atomes en <em>cube centré</em> (CC) : un atome à chaque coin et un au centre. C’est la ferrite. Le nickel pur, lui, les range en <em>cube à faces centrées</em> (CFC) : un atome à chaque coin et un au milieu de chaque face. Chauffe le fer au-delà de 912 °C : il passe lui aussi en CFC, c’est l’austénite. Dans l’inox, le chrome, le nickel, le manganèse et le silicium prennent la place d’atomes de fer, et le carbone se glisse dans les trous. Passe en « Bloc » pour les voir tous. Glisse sur l’image pour tourner.</p>
+    <div class="panel">
+      <div class="view"><canvas id="cv1" style="aspect-ratio:400/280;cursor:grab;touch-action:none" aria-label="Maille ou bloc de mailles en 3D du fer, du nickel ou de l’inox, cube centré ou cube à faces centrées selon le métal et la température ; dans l’inox, chaque élément a sa couleur"></canvas><div class="scale" id="s1">20 °C</div></div>
+      <div class="lc">
+        <div class="seg" role="group" aria-label="Métal" id="mat1"><button type="button" data-m="fer" aria-pressed="true">Fer pur</button><button type="button" data-m="nickel" aria-pressed="false">Nickel pur</button><button type="button" data-m="inox" aria-pressed="false">Inox 18-8</button></div>
+        <div class="seg" role="group" aria-label="Vue" id="vue1"><button type="button" data-v="maille" aria-pressed="true">Une maille</button><button type="button" data-v="bloc" aria-pressed="false">Bloc 3 × 3 × 3</button></div>
         <div class="seg" role="group" aria-label="Taille des atomes" id="taille1"><button type="button" data-t="1" aria-pressed="true">Oranges</button><button type="button" data-t=".3" aria-pressed="false">Petites billes</button></div>
         <button type="button" id="plan1" aria-pressed="false">Plan de glissement</button>
+        <button type="button" id="carb1" aria-pressed="false">Trou du carbone</button>
         <label class="slider"><span>Température</span><input id="t1" type="range" min="-196" max="1380" step="2" value="20"><strong id="t1v">20 °C</strong></label>
       </div>
+      <div class="legende-el" id="leg1" aria-label="Couleurs des éléments"></div>
       <div class="caption"><b id="c1b"></b><span id="c1s"></span></div>
       <div class="infobar" id="ib1"></div><div class="infobox" id="ibx1" hidden></div>
     </div>
-    <p class="sources">Sources : paramètres de maille du fer α (0,2866 nm à 20 °C) et γ (0,3647 nm vers 912 °C), températures de transformation 912 °C et 1 394 °C ; austénite de l’inox 304 (a ≈ 0,359 nm). W. D. Callister, <i>Materials Science and Engineering</i>, chapitres 3 et 9 ; ASM Handbook, vol. 1.</p>
+    <p class="sources">Sources : paramètres de maille du fer α (0,2866 nm à 20 °C) et γ (0,3647 nm vers 912 °C), du nickel (0,3524 nm), températures de transformation 912 °C et 1 394 °C ; austénite de l’inox 304 (a ≈ 0,359 nm) ; solubilité du carbone (2,14 % dans l’austénite à 1 147 °C, 0,022 % dans la ferrite à 727 °C) : W. D. Callister, <i>Materials Science and Engineering</i>, chapitres 3, 4 et 9 ; ASM Handbook, vol. 1. Composition de l’inox 304 : norme EN 10088 (1.4301). Rôle du magnétisme dans le CC du fer : H. Hasegawa et D. G. Pettifor, <i>Physical Review Letters</i> 50, 130 (1983) ; D. G. Pettifor, <i>Bonding and Structure of Molecules and Solids</i> (1995).</p>
   </section>
 
-  <!-- ============ ÉTAPE 2 : LE GLISSEMENT ============ -->
+  <!-- ============ ÉTAPE 3 : LE GLISSEMENT ============ -->
   <section id="glissement">
-    <div class="step">Étape 2</div>
+    <div class="step">Étape 3</div>
     <h2>Un plan d’oranges qui glisse sur un autre</h2>
     <p class="note">Quand on plie un métal, ses atomes ne s’écartent pas : des plans entiers glissent les uns sur les autres. Voici le plan le plus serré de chaque structure (en orange foncé) et le plan du dessus (en orange clair) qui glisse dessus. Chaque orange du dessus doit passer par-dessus celles du dessous : en bas, la hauteur de la bosse, calculée avec des sphères dures.</p>
     <div class="panel">
@@ -86,11 +135,11 @@
     <p class="sources">Sources : hauteurs calculées ici avec des sphères dures de rayon R = 0,124 nm (rayon atomique du fer) ; distance entre plans 0,203 nm pour les deux structures. Plans et directions de glissement, dislocations partielles de Shockley : D. Hull et D. J. Bacon, <i>Introduction to Dislocations</i>, 5ᵉ éd. (2011), chapitres 3 et 5.</p>
   </section>
 
-  <!-- ============ ÉTAPE 3 : LE FROID ============ -->
+  <!-- ============ ÉTAPE 4 : LE FROID ============ -->
   <section id="froid">
-    <div class="step">Étape 3</div>
+    <div class="step">Étape 4</div>
     <h2>Pourquoi l’acier ordinaire casse au froid, et pas l’inox</h2>
-    <p class="note">Les bosses de l’étape 2 sont presque aussi hautes dans les deux structures. La vraie différence est ailleurs. Une dislocation, c’est la limite de la zone déjà glissée. Dans le CC, elle reste coincée dans des creux profonds, et seule l’agitation des atomes l’aide à en sortir. On tire sur les deux métaux : baisse la température et regarde ce qui casse.</p>
+    <p class="note">Les bosses de l’étape 3 sont presque aussi hautes dans les deux structures. La vraie différence est ailleurs. Une dislocation, c’est la limite de la zone déjà glissée. Dans le CC, elle reste coincée dans des creux profonds, et seule l’agitation des atomes l’aide à en sortir. On tire sur les deux métaux : baisse la température et regarde ce qui casse.</p>
     <div class="panel">
       <div class="view"><canvas id="cv3" style="aspect-ratio:400/260" aria-label="Deux dislocations, dans le fer CC et dans l’inox CFC, poussées par la traction ; selon la température, celle du CC reste coincée et le métal casse"></canvas><div class="scale" id="s3">20 °C</div></div>
       <div class="lc">
@@ -107,9 +156,12 @@
     <div class="step">À retenir</div>
     <h2>Ce que fait le nickel</h2>
     <ul class="retenir">
+      <li><b>Le vert vient de l’ion Ni²⁺, pas du métal</b> : entouré de six oxygènes (eau, garniérite), il absorbe le rouge (725 nm) et le violet (395 nm) en faisant sauter un électron d. Il reste le vert. Le nickel métal, lui, est gris.</li>
+      <li><b>Le fer pur est CC, le nickel pur est CFC</b>, à cause du nombre d’électrons d et, pour le fer, de son magnétisme.</li>
       <li><b>Il garde le fer en CFC (austénite) jusqu’à température ambiante</b>, et même bien en dessous. Sans lui, le fer repasse en CC (ferrite) sous 912 °C.</li>
       <li><b>Le CFC a 12 façons de glisser, toutes sur des plans très serrés</b>, et ses dislocations avancent presque sans effort. Le métal se plie, s’emboutit, s’étire.</li>
       <li><b>Le CFC ne devient pas fragile au froid</b> : ses dislocations n’ont pas besoin de l’agitation des atomes pour avancer. D’où les cuves de GNL en inox ou en acier au nickel.</li>
+      <li><b>Dans l’inox, chrome, nickel, manganèse et silicium remplacent des atomes de fer</b> (même taille) ; <b>le carbone se glisse dans les trous</b>, plus grands dans le CFC (0,053 nm) que dans le CC (0,019 nm). C’est pourquoi le carbone aide aussi à garder l’austénite.</li>
       <li><b>L’austénite n’est pas magnétique</b> : un aimant n’accroche pas sur un inox 18-8. C’est un test simple pour le reconnaître.</li>
       <li><b>Contre la rouille, c’est le chrome qui fait l’essentiel</b> : il forme une couche d’oxyde de quelques nanomètres. Le nickel aide la couche à se reformer après une rayure et freine l’attaque des acides, par un mécanisme encore discuté.</li>
     </ul>
@@ -119,7 +171,7 @@
 <script>
 (function(){
 const L=Labo, C=L.C, clamp=L.clamp;
-const ORANGE='#E9822B', ORANGE2='#FFC15A', RFE=0.124; /* rayon atomique du fer, nm */
+const ORANGE='#E9822B', ORANGE2='#FFC15A', NICKEL='#4FD08A', RFE=0.124; /* rayon atomique du fer, nm */
 const nf=(v,d)=>v.toFixed(d).replace('.',',');
 const tC=v=>(v<0?'−'+Math.abs(v):String(v))+' °C';
 
@@ -136,61 +188,229 @@ function proj(c,p,cx,cy,S,F){ const cy_=Math.cos(c.yaw), sy=Math.sin(c.yaw), x1=
 function seg(id,key,fn){ const bs=document.querySelectorAll('#'+id+' button'); bs.forEach(b=>b.onclick=()=>{ bs.forEach(c=>c.setAttribute('aria-pressed',c===b)); fn(b.dataset[key]); }); }
 
 /* =====================================================================
-   ÉTAPE 1 : la maille CC ou CFC selon le métal et la température
+   ÉTAPE 1 : pourquoi l'ion Ni²⁺ est vert (bandes d-d, couleur calculée)
+   ===================================================================== */
+{
+  const V=L.setup('cv4',400,340), cam=cam3(V.cv,-.5,.72);
+  /* fonctions colorimétriques CIE 1931 (ajustement Wyman, Sloan et Shirley 2013) */
+  const gg=(l,mu,s1,s2)=>{ const q=(l-mu)/(l<mu?s1:s2); return Math.exp(-.5*q*q); };
+  const xb=l=>1.056*gg(l,599.8,37.9,31)+.362*gg(l,442,16,26.7)-.065*gg(l,501.1,20.4,26.2);
+  const yb=l=>.821*gg(l,568.8,46.9,40.5)+.286*gg(l,530.9,16.3,31.1);
+  const zb=l=>1.217*gg(l,437,11.8,36)+.681*gg(l,459,26,13.8);
+  const lin=(X,Y,Z)=>[3.2406*X-1.5372*Y-.4986*Z,-.9689*X+1.8758*Y+.0415*Z,.0557*X-.204*Y+1.057*Z];
+  const gam=u=>{ u=clamp(u,0,1); return u<=.0031308?12.92*u:1.055*Math.pow(u,1/2.4)-.055; };
+  const hex=c=>'#'+c.map(v=>('0'+Math.round(255*gam(v)).toString(16)).slice(-2)).join('');
+  /* blanc de référence : même énergie à toutes les longueurs d'onde ; l'œil s'y adapte (il le voit blanc) */
+  const W0=(()=>{ let X=0,Y=0,Z=0; for(let l=380;l<=750;l+=5){ X+=xb(l); Y+=yb(l); Z+=zb(l); } return lin(X,Y,Z); })();
+  const couleurT=Tf=>{ let X=0,Y=0,Z=0; for(let l=380;l<=750;l+=5){ const q=Tf(l); X+=q*xb(l); Y+=q*yb(l); Z+=q*zb(l); } return hex(lin(X,Y,Z).map((v,i)=>v/W0[i])); };
+  const PURE={}; const pure=l=>{ l=Math.round(l); if(PURE[l]) return PURE[l]; const L2=clamp(l,385,660), c=lin(xb(L2),yb(L2),zb(L2)).map(v=>Math.max(0,v)), m=Math.max(...c);
+    let r=c.map(v=>v/m+(1-v/m)*.12); if(l>660){ const f=Math.max(.25,1-(l-660)/100*.75); r=r.map(v=>v*f); } return PURE[l]=hex(r); };
+  const NOMC=l=>l<380?'ultraviolet, invisible':l<450?'violet':l<490?'bleu':l<520?'bleu-vert':l<565?'vert':l<590?'jaune':l<625?'orange':l<=750?'rouge':'infrarouge, invisible';
+  /* bandes d'absorption mesurées : nombre d'onde (cm⁻¹), ε (L·mol⁻¹·cm⁻¹), largeur à mi-hauteur (cm⁻¹) */
+  const LIG={
+    eau:{nom:'[Ni(H₂O)₆]²⁺',lig:'O',d:'0,205',bandes:[{nu:8500,eps:2,w:3000,etat:'³T₂g',saut:'simple'},{nu:13800,eps:2,w:2600,etat:'³T₁g(F)',saut:'reorg'},{nu:15400,eps:1.2,w:1800,etat:'¹Eg',saut:'spin'},{nu:25300,eps:5.2,w:3000,etat:'³T₁g(P)',saut:'reorg'}]},
+    nh3:{nom:'[Ni(NH₃)₆]²⁺',lig:'N',d:'0,213',bandes:[{nu:10750,eps:4,w:3000,etat:'³T₂g',saut:'simple'},{nu:17500,eps:5,w:3200,etat:'³T₁g(F)',saut:'reorg'},{nu:28200,eps:6,w:3500,etat:'³T₁g(P)',saut:'reorg'}]}};
+  const EV=8065.54, eV=nu=>nu/EV, fr2=v=>nf(v,2);
+  let lig='eau', orb='eg', lam=720, conc=.5, t=0;
+  const contrib=(b,l)=>{ const s=b.w/2.3548, d=1e7/l-b.nu; return b.eps*Math.exp(-d*d/(2*s*s)); };
+  const absorb=l=>LIG[lig].bandes.reduce((A,b)=>A+contrib(b,l),0)*conc;   /* absorbance pour 1 cm */
+  const part=l=>1-Math.pow(10,-absorb(l));
+  let teinte='#888';
+  const majTeinte=()=>{ teinte=couleurT(l=>Math.pow(10,-absorb(l))); };
+  function bandeActive(){ const bs=LIG[lig].bandes; let best=null, m=0; bs.forEach(b=>{ const c=contrib(b,lam); if(c>m){ m=c; best=b; } }); return part(lam)>.15?best:null; }
+  function legende(){ const p=part(lam), E=1239.84/lam, b=document.getElementById('c4b'), sp=document.getElementById('c4s'), bd=bandeActive(), L_=LIG[lig];
+    document.getElementById('s4').textContent='Ni–'+L_.lig+' '+L_.d+' nm';
+    b.textContent='Lumière à '+lam+' nm ('+NOMC(lam)+', '+fr2(E)+' eV) : '+Math.round(p*100)+' % absorbée';
+    if(!bd) sp.textContent='Aucun saut d’électron de l’ion ne coûte '+fr2(E)+' eV : cette lumière traverse presque sans perte. '+(lam>=480&&lam<=580&&lig==='eau'?'C’est la fenêtre verte : c’est elle qui donne sa couleur à la solution et à la garniérite.':'Cherche les bosses de la courbe.');
+    else if(bd.saut==='simple') sp.textContent='C’est le saut le plus simple : un électron passe d’une orbitale t2g à une orbitale eg. Il coûte l’écart Δ = '+fr2(eV(bd.nu))+' eV, soit '+Math.round(1e7/bd.nu)+' nm, dans l’infrarouge : on ne voit pas cette absorption.';
+    else if(bd.saut==='spin') sp.textContent='Petite bosse : un électron saute en retournant son spin. Ce saut est normalement interdit, il est donc très faible ; il élargit un peu la bande rouge.';
+    else sp.textContent='Un électron saute de t2g vers eg, et les 8 électrons d se réarrangent : l’ion arrive dans un état à '+fr2(eV(bd.nu))+' eV ('+Math.round(1e7/bd.nu)+' nm). Cette couleur est mangée. '+(lig==='eau'?'Le rouge (725 nm) et le violet (395 nm) disparaissent : il reste le vert.':'Avec l’ammoniac, l’ion mange le jaune-vert (570 nm) : il reste le bleu et le rouge, d’où le bleu-violet.');
+  }
+  seg('lig4','l',v=>{ lig=v; majTeinte(); legende(); });
+  seg('orb4','o',v=>{ orb=v; });
+  const ls=document.getElementById('l4'), cs=document.getElementById('c4');
+  ls.oninput=()=>{ lam=+ls.value; document.getElementById('l4v').textContent=lam+' nm'; legende(); };
+  cs.oninput=()=>{ conc=cs.value/100; document.getElementById('c4v').textContent=nf(conc,2)+' mol/L'; majTeinte(); legende(); };
+  const INFO={
+    ion:['L’ion Ni²⁺ et ses six voisins','Un atome de nickel a 28 électrons. L’ion Ni²⁺ en a perdu 2 : il lui en reste 8 dans sa couche externe, la couche 3d. Dans l’eau, il attire six molécules d’eau par leur côté oxygène (légèrement négatif), placées aux six sommets d’un octaèdre, à 0,205 nm. Dans la garniérite, ce sont six atomes d’oxygène du silicate : même forme, même distance à quelques % près, donc presque le même vert. Dans le métal, au contraire, les électrons sont partagés par tout le cristal : pas de places séparées, pas de couleur choisie, le métal est gris.'],
+    orbitales:['Pourquoi les 5 places d se séparent en 3 + 2','Une orbitale d est une onde de probabilité : elle dit où l’électron a des chances d’être trouvé. Le rouge et le bleu des lobes sont les signes + et − de l’onde ; ce n’est pas une probabilité négative, c’est le carré de l’onde qui donne la probabilité. Deux orbitales (eg) pointent droit sur les six voisins, dont les électrons repoussent ceux du nickel : elles coûtent plus d’énergie. Les trois autres (t2g) passent entre les voisins : elles coûtent moins. L’écart, Δ, vaut 1,05 eV avec l’eau, 1,33 eV avec l’ammoniac. Les 8 électrons remplissent d’abord les 3 places basses (6 électrons), puis un dans chaque place haute.'],
+    bandes:['Pourquoi trois bandes, et pas une','Le saut le plus simple, un électron de t2g vers eg, coûte Δ : c’est la bande à 1 180 nm, dans l’infrarouge. Mais les 8 électrons se repoussent entre eux. Selon les orbitales qu’ils occupent après le saut, l’ion peut finir dans plusieurs états d’énergie : d’où une bande à 725 nm (rouge) et une à 395 nm (violet). L’échelle de droite montre ces états. La petite bosse vers 650 nm vient d’un saut où un électron retourne aussi son spin : normalement interdit, il est très faible.'],
+    vert:['Pourquoi on voit du vert','Entre les deux bandes visibles, de 480 à 580 nm environ, presque rien n’est absorbé. La lumière blanche ressort privée de son rouge et de son violet : le reste (vert, un peu de bleu et de jaune) donne le vert. Avec l’ammoniac, Δ est plus grand : toutes les bandes montent en énergie, l’ion mange le jaune-vert vers 570 nm et laisse passer le bleu et le rouge. La solution devient bleu-violet, comme dans la photo des quatre tubes.'],
+    pale:['Pourquoi un vert si pâle','Ces sauts entre orbitales d sont « interdits » par une règle de symétrie : ils ne se font que grâce aux vibrations de l’ion, qui cassent un peu la symétrie. Ils sont donc faibles : ε ≈ 2 à 5 L·mol⁻¹·cm⁻¹, contre plus de 10 000 pour un colorant. Il faut une solution assez concentrée (0,1 mol/L ou plus) pour bien voir le vert : baisse la concentration pour le vérifier. Les bandes sont larges parce que les six voisins vibrent : l’écart Δ change un peu à chaque instant.'],
+    energie:['Énergie et longueur d’onde','Énergie d’un photon : E (eV) ≈ 1 240 ÷ λ (nm). Violet 400 nm : 3,1 eV. Rouge 700 nm : 1,8 eV. L’énergie absorbée ne ressort pas en lumière : l’électron retombe en moins d’une nanoseconde et la rend en chaleur, en faisant vibrer l’ion et ses voisins.'],
+    simplif:['Ce qui est simplifié','Les bandes sont dessinées en cloche (gaussiennes) à partir de leur position, de leur hauteur et de leur largeur mesurées ; les vraies ont des ailes un peu plus longues. La garniérite est traitée comme l’ion dans l’eau : dans le minéral, les bandes sont décalées de quelques %. La lumière blanche est supposée égale à toutes les longueurs d’onde. Le schéma des 8 électrons montre une seule répartition ; les vrais états de l’ion mélangent plusieurs répartitions. La couleur affichée dépend aussi de ton écran.']
+  };
+  L.infoBar(document.getElementById('ib4'),document.getElementById('ibx4'),['ion','orbitales','bandes','vert','pale','energie','simplif'],INFO);
+  majTeinte(); legende();
+  const ROSE='#F6C3CC', FOND='#0A1016';
+  function fleche(x,cx,cy,haut,col,a){ x.save(); x.globalAlpha=a===undefined?1:a; const d=haut?-1:1; L.line(x,cx,cy-6*d,cx,cy+6*d,col,1.6); x.beginPath(); x.moveTo(cx,cy+7*d); x.lineTo(cx-3,cy+3*d); x.lineTo(cx+3,cy+3*d); x.closePath(); x.fillStyle=col; x.fill(); x.restore(); }
+  L.onFrame(dt=>{ t+=dt; const x=V.ctx, W=400, H=340, L_=LIG[lig], bd=bandeActive(), p=part(lam); V.base(); L.bgLab(x,W,H);
+    if(!cam.user&&!cam.drag&&!L.reduce) cam.yaw=cam.yaw0+t*.35;
+    /* ---- l'ion et ses six voisins, avec une orbitale ---- */
+    const S=40, P=q=>proj(cam,q,64,96,S,7);
+    const lob=[]; for(let k=0;k<4;k++){ const ph0=(orb==='eg'?0:Math.PI/4)+k*Math.PI/2, pts=[];
+      for(let i=0;i<=24;i++){ const ph=ph0-Math.PI/4+i/24*Math.PI/2, r=.85*Math.abs(Math.cos(2*(ph-(orb==='eg'?0:Math.PI/4)))); pts.push(P([r*Math.cos(ph),r*Math.sin(ph),0])); }
+      lob.push({pts,pos:k%2===0}); }
+    lob.forEach(o=>{ x.beginPath(); o.pts.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])); x.closePath(); x.fillStyle=L.rgba(o.pos?'#FF8A80':'#6FB6FF',.38); x.fill(); x.strokeStyle=L.rgba(o.pos?'#FF8A80':'#6FB6FF',.8); x.lineWidth=1; x.stroke(); });
+    const c0=P([0,0,0]), vois=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]].map(v=>P(v));
+    vois.forEach(q=>L.line(x,c0[0],c0[1],q[0],q[1],'rgba(232,238,244,.25)',1));
+    const at=vois.map(q=>({q,col:'#C3CDD8',r:8,t:L_.lig})).concat([{q:c0,col:NICKEL,r:10,t:'Ni'}]).sort((a,b)=>b.q[3]-a.q[3]);
+    at.forEach(o=>{ L.sph(x,o.q[0],o.q[1],o.r*o.q[2],o.col); L.txt(x,o.t,o.q[0],o.q[1]+.5,'center','#0A1016',true); });
+    L.tag(x,orb==='eg'?'eg : pointe sur les '+L_.lig:'t2g : passe entre les '+L_.lig,4,166,'left',orb==='eg'?'#FF8A80':'#9FCBFF');
+    L.tag(x,'Ni²⁺ + 6 '+(lig==='eau'?'H₂O':'NH₃'),4,16,'left',NICKEL);
+    /* ---- les 8 électrons d : t2g (3 places basses), eg (2 places hautes) ---- */
+    const ox=133; L.txt(x,'les 8 électrons d',197,16,'center',C.muted);
+    const yE=58, yT=128, bw=18, bh=18, eX=[176,200], tX=[165,187,209];
+    const ph=L.reduce?.5:(t%1.8)/1.8, actif=bd&&bd.saut!=='spin'&&p>.15, sautA=actif?clamp(Math.min(ph/.25,(1-ph)/.25),0,1):0;
+    eX.forEach(bx=>L.rr(x,bx,yE-bh/2,bw,bh,3,'rgba(232,238,244,.06)','rgba(232,238,244,.45)',1));
+    tX.forEach(bx=>L.rr(x,bx,yT-bh/2,bw,bh,3,'rgba(232,238,244,.06)','rgba(232,238,244,.45)',1));
+    L.txt(x,'eg',152,yE,'right',C.ink); L.txt(x,'t2g',160,yT,'right',C.ink);
+    /* électrons : t2g pleins, eg un par place ; le ↓ de la 3ᵉ place t2g saute vers la 1ʳᵉ place eg */
+    tX.forEach((bx,i)=>{ fleche(x,bx+6,yT,true,ROSE); if(!(i===2&&sautA>0)) fleche(x,bx+12,yT,false,ROSE); });
+    eX.forEach(bx=>fleche(x,bx+6,yE,true,ROSE));
+    if(sautA>0){ const e=sautA*sautA*(3-2*sautA), ex=tX[2]+12+(eX[0]+12-tX[2]-12)*e, ey=yT+(yE-yT)*e-Math.sin(e*Math.PI)*10;
+      L.glow(x,ex,ey,14,'#FFFFFF',.25*sautA); fleche(x,ex,ey,false,'#FFFFFF'); }
+    const dE=eV(L_.bandes[0].nu); L.line(x,240,yT,240,yE,'rgba(232,238,244,.5)',1,[3,2]); L.arrow(x,240,yT-2,240,yE+2,'rgba(232,238,244,.7)',1.2);
+    L.txt(x,'Δ',246,yE+22,'left',C.ink,true); L.txt(x,fr2(dE)+' eV',236,yE+36,'left',C.muted);
+    L.txt(x,'repoussées',197,yE-17,'center',C.muted); L.txt(x,'entre les voisins',197,yT+17,'center',C.muted);
+    /* ---- échelle des états de l'ion ---- */
+    const yS=E=>160-E/3.6*128, lx0=320, lx1=352;
+    L.txt(x,'états de l’ion (eV)',296,16,'center',C.muted);
+    L.line(x,lx0,yS(0),lx1,yS(0),C.ink,1.6); L.txt(x,'repos',lx1+4,yS(0),'left',C.muted);
+    L_.bandes.forEach(b=>{ const y=yS(eV(b.nu)), on=bd===b; L.line(x,lx0,y,lx1,y,on?'#FFFFFF':'rgba(232,238,244,.55)',on?2:1.2,b.saut==='spin'?[3,2]:[]);
+      if(b.saut!=='spin'){ L.txt(x,fr2(eV(b.nu)),lx0-3,y,'right',on?C.ink:C.muted); L.txt(x,Math.round(1e7/b.nu)+' nm',lx1+4,y,'left',on?C.ink:C.muted); }
+      if(on){ L.glow(x,(lx0+lx1)/2,y,18,'#FFFFFF',.15*p); L.arrow(x,(lx0+lx1)/2,yS(0)-2,(lx0+lx1)/2,y+3,pure(lam),1.8); } });
+    const Eph=1239.84/lam; if(Eph<3.6) L.line(x,lx0-4,yS(Eph),W-2,yS(Eph),L.rgba(pure(lam),.85),1,[2,3]);
+    /* ---- spectre : part de la lumière absorbée ---- */
+    L.rr(x,0,178,W,H-178,0,FOND);
+    const gx=36, gy=196, gw=280, gh=92, X=l=>gx+(l-350)/900*gw;
+    L.txt(x,'part de la lumière absorbée (1 cm traversé)',gx,186,'left',C.muted);
+    [0,.5,1].forEach(v=>{ const y=gy+gh-v*gh; L.line(x,gx,y,gx+gw,y,'rgba(232,238,244,.08)',1); L.txt(x,v===0?'0':v===1?'100 %':'50 %',gx-4,y,'right',C.muted); });
+    for(let l=380;l<750;l+=4) L.rr(x,X(l),gy+gh+3,X(l+4)-X(l)+.6,7,0,pure(l+2));
+    L.txt(x,'visible',X(565),gy+gh+18,'center',C.muted); L.txt(x,'infrarouge',X(1000),gy+gh+18,'center',C.muted);
+    [400,500,600,700,800,1000,1200].forEach(l=>{ L.line(x,X(l),gy+gh,X(l),gy+gh+3,'rgba(232,238,244,.4)',1); L.txt(x,l===1200?'1200 nm':String(l),X(l),gy+gh+29,'center',C.muted); });
+    x.beginPath(); x.moveTo(gx,gy+gh); for(let l=350;l<=1250;l+=3) x.lineTo(X(l),gy+gh-part(l)*gh); x.lineTo(gx+gw,gy+gh); x.closePath();
+    x.fillStyle='rgba(232,238,244,.12)'; x.fill(); x.strokeStyle='rgba(232,238,244,.85)'; x.lineWidth=1.5; x.stroke();
+    const mx=X(lam), my=gy+gh-p*gh; L.line(x,mx,gy-2,mx,gy+gh+10,pure(lam),1.4); L.glow(x,mx,my,10,pure(lam),.6); x.beginPath(); x.arc(mx,my,3.4,0,7); x.fillStyle='#fff'; x.fill();
+    L.tag(x,'photon '+fr2(1239.84/lam)+' eV',clamp(mx,gx+50,gx+gw-50),gy+gh-12,'center',pure(lam));
+    /* ---- la solution vue en lumière blanche ---- */
+    const tx=350, ty=196, tw=38, th=96;
+    L.txt(x,'couleur',tx+tw/2,186,'center',C.muted);
+    x.save(); L.rr(x,tx,ty,tw,th,10,teinte,'rgba(232,238,244,.6)',1.2);
+    const gr=x.createLinearGradient(tx,0,tx+tw,0); gr.addColorStop(0,'rgba(255,255,255,0)'); gr.addColorStop(.25,'rgba(255,255,255,.28)'); gr.addColorStop(.4,'rgba(255,255,255,0)');
+    L.rr(x,tx,ty,tw,th,10,gr); x.restore();
+    L.txt(x,L_.nom,tx+tw/2,gy+gh+18,'center',C.ink);
+    L.txt(x,nf(conc,2)+' mol/L',tx+tw/2,gy+gh+29,'center',C.muted);
+    L.vignette(x,W,178);
+  }, V.cv);
+}
+/* =====================================================================
+   ÉTAPE 2 : maille (ou bloc de 27 mailles) CC ou CFC selon le métal et la température,
+   avec les éléments de l'inox : Cr, Ni, Mn, Si en substitution, C en insertion
    ===================================================================== */
 {
   const V=L.setup('cv1',400,280), cam=cam3(V.cv,-.55,.42);
-  let mat='fer', T=20, taille=1, rTaille=1, plan=false, mixCFC=0, t=0;
-  function maille(type){ const R=1, a=type==='cfc'?2*Math.SQRT2*R:4*R/Math.sqrt(3), at=[];
-    for(const x of [0,1]) for(const y of [0,1]) for(const z of [0,1]) at.push([x,y,z]);
-    if(type==='cc') at.push([.5,.5,.5]); else at.push([.5,.5,0],[.5,.5,1],[.5,0,.5],[.5,1,.5],[0,.5,.5],[1,.5,.5]);
+  /* couleur choisie pour reconnaître l'élément (pas sa vraie couleur) ; rayon atomique relatif au fer (0,124 nm) */
+  const EL={
+    Fe:{nom:'fer',col:ORANGE,r:1,pc:'70 %'},
+    Cr:{nom:'chrome',col:'#A9B8CC',r:125/124,pc:'19 %'},
+    Ni:{nom:'nickel',col:NICKEL,r:125/124,pc:'7,6 %'},
+    Mn:{nom:'manganèse',col:'#C792EA',r:127/124,pc:'1,5 %'},
+    Si:{nom:'silicium',col:'#7FD6E8',r:117/124,pc:'1 %'},
+    C:{nom:'carbone',col:'#5E6470',r:77/124,pc:'0,2 %'}};
+  /* inox 304 : % d'atomes (calculés depuis 18 % Cr, 8 % Ni, 1,5 % Mn, 0,5 % Si, 0,05 % C en masse) */
+  const COMPO=[['Cr',.192],['Ni',.076],['Mn',.015],['Si',.010]];
+  let mat='fer', vue='maille', T=20, taille=1, rTaille=1, plan=false, carb=false, mixCFC=0, t=0;
+  function rng(seed){ let s=seed>>>0; return ()=>{ s=(s*1664525+1013904223)>>>0; return s/4294967296; }; }
+  function sites(type,n){ const at=[], vu=new Set(), add=p=>{ const k=p.map(v=>Math.round(v*2)).join(','); if(!vu.has(k)){ vu.add(k); at.push(p); } };
+    for(let i=0;i<=n;i++) for(let j=0;j<=n;j++) for(let l=0;l<=n;l++) add([i,j,l]);
+    for(let i=0;i<n;i++) for(let j=0;j<n;j++) for(let l=0;l<n;l++){
+      if(type==='cc') add([i+.5,j+.5,l+.5]);
+      else [[.5,.5,0],[.5,.5,1],[.5,0,.5],[.5,1,.5],[0,.5,.5],[1,.5,.5]].forEach(d=>add([i+d[0],j+d[1],l+d[2]])); }
+    return at; }
+  const CACHE={};
+  function maille(type,n,m){ const key=type+n+m; if(CACHE[key]) return CACHE[key];
+    const a=type==='cfc'?2*Math.SQRT2:4/Math.sqrt(3), s=sites(type,n), els=s.map(()=>m==='nickel'?'Ni':'Fe');
+    if(m==='inox'){ const r=rng(n===1?7:1304), idx=s.map((_,i)=>i);
+      for(let i=idx.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [idx[i],idx[j]]=[idx[j],idx[i]]; }
+      let k=0; COMPO.forEach(([e,f])=>{ const c=Math.round(f*s.length); for(let q=0;q<c;q++) els[idx[k++]]=e; }); }
+    const cen=v=>(v-n/2)*a;
     const inPlan=type==='cfc'?(p=>Math.abs(p[0]+p[1]+p[2]-1)<1e-6):(p=>Math.abs(p[0]-p[1])<1e-6);
-    const poly=type==='cfc'?[[1,0,0],[0,1,0],[0,0,1]]:[[0,0,0],[1,1,0],[1,1,1],[0,0,1]];
-    return {a,atomes:at.map(p=>({p:p.map(v=>(v-.5)*a),plan:inPlan(p)})),poly:poly.map(p=>p.map(v=>(v-.5)*a))}; }
-  const M={cc:maille('cc'),cfc:maille('cfc')};
-  function structure(){ if(mat==='inox') return 'cfc'; return (T>=912&&T<1394)?'cfc':'cc'; }
-  function legende(){ const s=structure(), b=document.getElementById('c1b'), sp=document.getElementById('c1s');
-    if(mat==='fer'&&s==='cc'){ b.textContent='Fer pur à '+tC(T)+' : cube centré (ferrite α)';
-      sp.textContent='9 atomes dessinés, 2 qui appartiennent vraiment à ce cube (les coins sont partagés entre 8 cubes). Côté du cube : 0,287 nm. Les atomes remplissent 68 % de l’espace. Monte au-delà de 912 °C pour voir le fer changer de rangement.'; }
-    else if(mat==='fer'){ b.textContent='Fer pur à '+tC(T)+' : cube à faces centrées (austénite γ)';
-      sp.textContent='Au-dessus de 912 °C, le fer se réarrange de lui-même. Côté du cube : 0,365 nm, 4 atomes par cube, 74 % de l’espace rempli : c’est le rangement le plus serré possible pour des sphères. Redescends sous 912 °C : il repasse en cube centré.'; }
-    else { b.textContent='Inox 18-8 à '+tC(T)+' : cube à faces centrées (austénite)';
-      sp.textContent='Avec 8 % de nickel, l’austénite reste stable à toutes les températures du curseur, de −196 °C jusqu’à la fusion vers 1 400 °C. Côté du cube : 0,359 nm. Le nickel, lui-même CFC, « tient » le rangement en place.'; }
-    if(plan) sp.textContent+=s==='cfc'?' Le triangle est un plan {111}, le plus serré du CFC : c’est sur lui que le métal glisse.':' Le rectangle est un plan {110}, le plus serré du CC, un peu moins serré que le {111} du CFC.'; }
+    const atomes=s.map((p,i)=>({p:p.map(cen),el:els[i],plan:n===1&&inPlan(p)}));
+    /* un carbone dans un trou octaédrique, sur la face avant du bloc d'inox */
+    if(m==='inox'&&n>1) atomes.push({p:[1.5,0,2].map(cen),el:'C',plan:false,carbone:true});
+    const h=n*a/2, coins=[]; for(const x of [-h,h]) for(const y of [-h,h]) for(const z of [-h,h]) coins.push([x,y,z]);
+    const poly=(type==='cfc'?[[1,0,0],[0,1,0],[0,0,1]]:[[0,0,0],[1,1,0],[1,1,1],[0,0,1]]).map(p=>p.map(cen));
+    return CACHE[key]={a,n,atomes,coins,poly}; }
+  const structure=()=>mat!=='fer'?'cfc':((T>=912&&T<1394)?'cfc':'cc');
+  const pb=document.getElementById('plan1'), cb=document.getElementById('carb1'), leg=document.getElementById('leg1');
+  function majLeg(){ const l=mat==='fer'?['Fe']:mat==='nickel'?['Ni']:['Fe','Cr','Ni','Mn','Si','C'];
+    leg.innerHTML=l.map(e=>'<span><i style="background:'+EL[e].col+'"></i>'+EL[e].nom+(mat==='inox'?' '+EL[e].pc:'')+'</span>').join('')+(mat==='inox'?'<span>des atomes (inox 304)</span>':'')+(carb&&vue==='maille'&&mat!=='inox'?'<span><i style="background:'+EL.C.col+'"></i>carbone</span>':''); }
+  function legende(){ const s=structure(), b=document.getElementById('c1b'), sp=document.getElementById('c1s'), nTxt=tC(T);
+    pb.disabled=vue!=='maille'; cb.disabled=vue!=='maille'; majLeg();
+    if(vue==='maille'){
+      if(mat==='fer'&&s==='cc'){ b.textContent='Fer pur à '+nTxt+' : cube centré (ferrite α)';
+        sp.textContent='9 atomes dessinés, 2 qui appartiennent vraiment à ce cube (les coins sont partagés entre 8 cubes). Côté du cube : 0,287 nm. Chaque atome touche 8 voisins, et les atomes remplissent 68 % de l’espace. Monte au-delà de 912 °C pour voir le fer changer de rangement.'; }
+      else if(mat==='fer'){ b.textContent='Fer pur à '+nTxt+' : cube à faces centrées (austénite γ)';
+        sp.textContent='Au-dessus de 912 °C, le fer se réarrange de lui-même. Côté du cube : 0,365 nm, 4 atomes par cube, 12 voisins pour chaque atome, 74 % de l’espace rempli : c’est le rangement le plus serré possible pour des sphères. Redescends sous 912 °C : il repasse en cube centré.'; }
+      else if(mat==='nickel'){ b.textContent='Nickel pur à '+nTxt+' : cube à faces centrées';
+        sp.textContent='Le nickel reste CFC à toutes les températures, jusqu’à sa fusion à 1 455 °C. Côté du cube : 0,352 nm, presque celui de l’austénite du fer, et des atomes de même taille : c’est pour ça que le nickel se dissout si bien dans le fer CFC. Pourquoi le nickel est CFC et le fer CC : bouton « i » plus bas.'; }
+      else { b.textContent='Inox 18-8 à '+nTxt+' : cube à faces centrées (austénite)';
+        sp.textContent='Sur les 14 atomes dessinés : 10 fer, 3 chrome, 1 nickel, à des places tirées au hasard. Le chrome et le nickel ont presque la taille du fer (à 1 % près) : ils prennent simplement la place d’un atome de fer. Avec 8 % de nickel, l’austénite reste stable de −196 °C jusqu’à la fusion vers 1 400 °C. Côté du cube : 0,359 nm. Passe en « Bloc » pour voir aussi le manganèse, le silicium et le carbone.'; }
+      if(plan) sp.textContent+=s==='cfc'?' Le triangle est un plan {111}, le plus serré du CFC : c’est sur lui que le métal glisse.':' Le rectangle est un plan {110}, le plus serré du CC, un peu moins serré que le {111} du CFC.';
+      if(carb) sp.textContent+=s==='cfc'
+        ?' Le cercle en pointillés est le plus grand trou du CFC, au centre du cube : une place de 0,053 nm de rayon. Le carbone (0,077 nm) est un peu trop gros, il écarte ses 6 voisins, mais il tient : l’austénite peut dissoudre jusqu’à 2,1 % de carbone en masse (à 1 147 °C).'+(mat==='inox'?' Dans l’inox, on le limite à 0,08 % : en trop, il s’associe au chrome et l’inox peut rouiller le long des joints entre les grains.':'')
+        :' Le cercle en pointillés est le trou du CC où se met le carbone, au milieu d’une face : 0,019 nm de rayon seulement (le plus grand trou du CC fait 0,036 nm). Le carbone (0,077 nm) y est très à l’étroit : la ferrite n’en dissout que 0,022 % au plus (à 727 °C), et le reste forme un autre cristal, la cémentite Fe₃C. C’est pour ça que le carbone, comme le nickel, aide à garder l’austénite.'; }
+    else {
+      b.textContent=(mat==='fer'?'Fer pur':mat==='nickel'?'Nickel pur':'Inox 18-8')+' à '+nTxt+' : 27 mailles collées, '+(s==='cfc'?'cube à faces centrées':'cube centré');
+      if(mat==='fer') sp.textContent=s==='cc'?'91 atomes, 0,86 nm de côté. Chaque atome intérieur touche 8 voisins. Un grain de fer d’un dixième de millimètre aligne environ 350 000 mailles d’un bord à l’autre.':'172 atomes, 1,09 nm de côté. Chaque atome intérieur touche 12 voisins.';
+      else if(mat==='nickel') sp.textContent='172 atomes de nickel, 1,06 nm de côté. Chaque atome intérieur touche 12 voisins.';
+      else sp.textContent='172 atomes, 1,08 nm de côté : 121 fer, 33 chrome, 13 nickel, 3 manganèse et 2 silicium, placés au hasard comme dans le vrai métal, plus 1 carbone glissé dans un trou sur la face avant. Dans un vrai inox 304, il y a 1 carbone pour 270 à 450 atomes (0,05 à 0,08 % en masse) : ici, un peu trop. Passe en petites billes pour voir l’intérieur.'; } }
   seg('mat1','m',v=>{ mat=v; legende(); });
+  seg('vue1','v',v=>{ vue=v; legende(); });
   seg('taille1','t',v=>{ taille=+v; });
-  const pb=document.getElementById('plan1'); pb.onclick=()=>{ plan=!plan; pb.setAttribute('aria-pressed',plan); legende(); };
+  pb.onclick=()=>{ plan=!plan; pb.setAttribute('aria-pressed',plan); legende(); };
+  cb.onclick=()=>{ carb=!carb; cb.setAttribute('aria-pressed',carb); legende(); };
   const ts=document.getElementById('t1'); ts.oninput=()=>{ T=+ts.value; document.getElementById('t1v').textContent=tC(T); document.getElementById('s1').textContent=tC(T); legende(); };
   const INFO={
-    maille:['La maille','Le petit cube qui, répété dans les trois directions, redonne tout le cristal. Un morceau de fer de 1 mm contient environ 3,5 millions de mailles mises bout à bout.'],
-    austenite:['Austénite et ferrite','Deux noms pour deux rangements du même fer. Ferrite : cube centré, stable sous 912 °C et entre 1 394 °C et la fusion (1 538 °C). Austénite : cube à faces centrées, stable entre 912 °C et 1 394 °C. Les noms viennent de deux métallurgistes : William Roberts-Austen (austénite) et le latin ferrum (ferrite).'],
-    nickel:['Pourquoi le nickel garde l’austénite','Le nickel pur est lui-même CFC à toutes les températures. Dissous dans le fer, il rend le CFC plus favorable en énergie et abaisse la température où le fer repasse en CC. Avec assez de nickel (et l’aide du chrome et du carbone), cette température passe sous l’ambiante : le CFC reste. Le manganèse et l’azote font la même chose, et remplacent une partie du nickel dans les inox de la série 200, moins chers.'],
-    aimant:['Pourquoi l’aimant n’accroche pas','Le fer CC est ferromagnétique : les petits aimants de ses atomes s’alignent tous ensemble. Dans le CFC de l’inox, les atomes sont un peu plus serrés et leurs aimants ne s’alignent plus à température ambiante : l’austénite est paramagnétique.'],
-    simplif:['Ce qui est simplifié','Les atomes sont des sphères dures qui se touchent : dans le CC, ils se touchent le long de la grande diagonale du cube, dans le CFC le long de la diagonale d’une face. Un vrai atome n’a pas de bord net. Le passage de CC à CFC est montré d’un coup ; en vrai il démarre en certains points du métal et avance. Un inox 304 très déformé ou très refroidi peut se transformer en partie en martensite, légèrement magnétique.']
+    maille:['La maille','Le petit cube qui, répété dans les trois directions, redonne tout le cristal. Un morceau de fer de 1 mm contient environ 3,5 millions de mailles mises bout à bout. Le bloc 3 × 3 × 3 en montre 27, collées : chaque atome d’une face ou d’un coin est partagé entre plusieurs mailles.'],
+    austenite:['Austénite et ferrite','Deux noms pour deux rangements du même fer. Ferrite : cube centré, stable sous 912 °C et entre 1 394 °C et la fusion (1 538 °C). Austénite : cube à faces centrées, stable entre 912 °C et 1 394 °C. Les noms viennent du métallurgiste William Roberts-Austen (austénite) et du latin ferrum (ferrite).'],
+    pourquoi:['Pourquoi le fer est CC et le nickel CFC','Tout se joue avec les électrons les plus externes, ceux des couches 3d et 4s : 8 pour le fer, 10 pour le nickel. Dans un métal, ils ne sont plus attachés à un atome : ils forment une « bande » partagée par tout le cristal. Les calculs de mécanique quantique montrent que plus cette bande d est remplie, plus le CFC devient le rangement le moins coûteux en énergie : c’est le cas du nickel, presque plein. Pour le fer, ces calculs donnent une surprise : sans son magnétisme, le fer serait hexagonal compact (ce qu’il devient sous très forte pression, au-delà de 13 GPa). C’est son aimantation, 2,2 magnétons de Bohr par atome, qui fait gagner le CC à basse température. En chauffant, l’aimantation se désordonne (point de Curie : 770 °C) et l’agitation des atomes fait gagner le CFC à 912 °C, puis de nouveau le CC, plus aéré, à 1 394 °C. Rappel : un électron est une onde de probabilité ; quand on dessine son onde avec un signe + ou −, le signe n’est pas une probabilité négative, c’est le carré de l’onde qui donne la probabilité.'],
+    substitution:['Substitution et insertion','Un atome étranger se loge de deux façons. S’il a presque la taille du fer, il prend la place d’un atome de fer : c’est la substitution (chrome 0,125 nm, nickel 0,125 nm, manganèse 0,127 nm, silicium 0,117 nm, contre 0,124 nm pour le fer). S’il est beaucoup plus petit, il se glisse dans un trou entre les atomes : c’est l’insertion (carbone 0,077 nm, azote 0,071 nm). Les atomes en substitution se placent au hasard : il n’y a pas d’ordre du genre « un chrome tous les cinq fers ».'],
+    nickel:['Qui garde l’austénite, qui garde la ferrite','Le nickel pur est lui-même CFC. Dissous dans le fer, il rend le CFC plus favorable en énergie et abaisse la température où le fer repasse en CC. Avec assez de nickel, elle passe sous l’ambiante : le CFC reste. Les métallurgistes rangent les éléments en deux familles. Gardent l’austénite : nickel, manganèse, cuivre (eux-mêmes CFC ou presque), carbone et azote (à l’aise dans les grands trous du CFC). Gardent la ferrite : chrome, molybdène, silicium, titane (eux-mêmes CC). L’inox 18-8 est un équilibre : 18 % de chrome poussent vers le CC, 8 % de nickel aidés du carbone et du manganèse le ramènent en CFC. Le diagramme de Schaeffler résume le calcul : « nickel équivalent » = Ni + 30 × C + 0,5 × Mn, « chrome équivalent » = Cr + Mo + 1,5 × Si + 0,5 × Nb (en % de masse). Le manganèse et l’azote remplacent une partie du nickel dans les inox de la série 200, moins chers.'],
+    aimant:['Pourquoi l’aimant n’accroche pas','Le fer CC est ferromagnétique : les petits aimants de ses atomes s’alignent tous ensemble. Dans le CFC de l’inox, les atomes sont un peu plus serrés et leurs aimants ne s’alignent plus à température ambiante : l’austénite est paramagnétique. Le nickel pur, lui, est CFC et pourtant aimanté (jusqu’à 358 °C) : le rangement ne fait pas tout, le nombre d’électrons compte aussi.'],
+    simplif:['Ce qui est simplifié','Les atomes sont des sphères dures qui se touchent : dans le CC, le long de la grande diagonale du cube ; dans le CFC, le long de la diagonale d’une face. Un vrai atome n’a pas de bord net. Les couleurs servent à reconnaître les éléments : le fer n’est pas orange, le nickel n’est pas vert. Les atomes en substitution sont dessinés à leur place idéale ; en vrai chacun déforme un peu le réseau, et le carbone, trop gros pour son trou, écarte ses voisins : ici, on ne les déplace pas. Le passage de CC à CFC est montré d’un coup ; en vrai il démarre en certains points du métal et avance. Un inox 304 très déformé ou très refroidi peut se transformer en partie en martensite, légèrement magnétique.']
   };
-  L.infoBar(document.getElementById('ib1'),document.getElementById('ibx1'),['maille','austenite','nickel','aimant','simplif'],INFO);
+  L.infoBar(document.getElementById('ib1'),document.getElementById('ibx1'),['maille','austenite','pourquoi','substitution','nickel','aimant','simplif'],INFO);
   legende();
+  const ARETES=[[0,1],[0,2],[0,4],[1,3],[1,5],[2,3],[2,6],[3,7],[4,5],[4,6],[5,7],[6,7]];
   L.onFrame(dt=>{ t+=dt; const x=V.ctx, W=400, H=280; V.base(); L.bgLab(x,W,H);
     if(!cam.user&&!cam.drag&&!L.reduce) cam.yaw=cam.yaw0+.5*Math.sin(t*.25);
     const cible=structure()==='cfc'?1:0; mixCFC+=(cible-mixCFC)*Math.min(1,dt*5); rTaille+=(taille-rTaille)*Math.min(1,dt*6);
-    const S=34, list=[];
-    [['cc',1-mixCFC],['cfc',mixCFC]].forEach(([k,al])=>{ if(al<.02) return; const m=M[k];
-      /* arêtes du cube */
-      const e=[[0,1],[0,2],[0,4],[1,3],[1,5],[2,3],[2,6],[3,7],[4,5],[4,6],[5,7],[6,7]];
-      x.save(); x.globalAlpha=al*.5; e.forEach(([i,j])=>{ const a=proj(cam,m.atomes[i].p,200,140,S,14), b=proj(cam,m.atomes[j].p,200,140,S,14); L.line(x,a[0],a[1],b[0],b[1],'rgba(232,238,244,.6)',1,[4,3]); }); x.restore();
-      m.atomes.forEach(o=>{ const q=proj(cam,o.p,200,140,S,14); list.push({q,al,col:plan&&o.plan?'#FFB04A':ORANGE,plan:plan&&o.plan}); });
-      if(plan){ const pts=m.poly.map(p=>proj(cam,p,200,140,S,14)); x.save(); x.globalAlpha=al; L.poly(x,pts.flatMap(p=>[p[0],p[1]]),'rgba(255,193,90,.10)','rgba(255,193,90,.65)',1.2); x.restore(); }
+    const n=vue==='maille'?1:3, S=n===1?34:14.5, F=n===1?14:40, cx=200, cy=n===1?140:146, list=[], P=p=>proj(cam,p,cx,cy,S,F);
+    [['cc',1-mixCFC],['cfc',mixCFC]].forEach(([k,al])=>{ if(al<.02) return; const m=maille(k,n,mat);
+      x.save(); x.globalAlpha=al*.5; ARETES.forEach(([i,j])=>{ const a=P(m.coins[i]), b=P(m.coins[j]); L.line(x,a[0],a[1],b[0],b[1],'rgba(232,238,244,.6)',1,[4,3]); }); x.restore();
+      m.atomes.forEach(o=>{ const e=EL[o.el], hl=plan&&n===1&&o.plan; list.push({q:P(o.p),al,col:hl?'#FFB04A':e.col,r:e.r,plan:hl,carbone:o.carbone}); });
+      if(plan&&n===1){ const pts=m.poly.map(P); x.save(); x.globalAlpha=al; L.poly(x,pts.flatMap(p=>[p[0],p[1]]),'rgba(255,193,90,.10)','rgba(255,193,90,.65)',1.2); x.restore(); }
     });
+    /* trou du carbone (une maille) : CFC au centre du cube, CC au milieu de la face du haut */
+    let trou=null;
+    if(carb&&n===1){ const s=structure(), m=maille(s,1,mat), pos=s==='cfc'?[0,0,0]:[0,0,m.a/2];
+      trou={q:P(pos),rh:s==='cfc'?.414:.155,s}; list.push({q:trou.q,al:1,col:EL.C.col,r:s==='cfc'?77/129:77/124,carbone:true}); }
     list.sort((a,b)=>b.q[3]-a.q[3]);
-    list.forEach(o=>{ const r=rTaille*S*o.q[2]; x.save(); x.globalAlpha=o.al*(plan&&!o.plan?.45:1); L.sph(x,o.q[0],o.q[1],r,o.col); x.restore(); });
-    if(plan){ const m=M[structure()], pts=m.poly.map(p=>proj(cam,p,200,140,S,14)); L.poly(x,pts.flatMap(p=>[p[0],p[1]]),null,'rgba(255,193,90,.8)',1.2); }
-    const s=structure(); L.tag(x,s==='cfc'?'CFC · austénite':'CC · ferrite',12,20,'left',s==='cfc'?'#FFC15A':C.ink);
-    L.tag(x,'1 orange = 1 atome de fer, rayon 0,124 nm',12,H-16,'left',C.muted);
+    list.forEach(o=>{ const r=rTaille*o.r*S*o.q[2]; x.save(); x.globalAlpha=o.al*(plan&&n===1&&!o.plan&&!o.carbone?.45:1);
+      if(o.carbone) L.glow(x,o.q[0],o.q[1],r*2.6,'#FFFFFF',.18);
+      L.sph(x,o.q[0],o.q[1],r,o.col); x.restore(); });
+    if(plan&&n===1){ const pts=maille(structure(),1,mat).poly.map(P); L.poly(x,pts.flatMap(p=>[p[0],p[1]]),null,'rgba(255,193,90,.8)',1.2); }
+    if(trou){ x.beginPath(); x.arc(trou.q[0],trou.q[1],trou.rh*S*trou.q[2],0,7); x.setLineDash([3,2]); x.strokeStyle='rgba(255,255,255,.95)'; x.lineWidth=1.3; x.stroke(); x.setLineDash([]);
+      const lx=trou.q[0]+60, ly=trou.q[1]-56; L.lead(x,trou.q[0],trou.q[1],lx,ly+9); L.tag(x,'trou : '+(trou.s==='cfc'?'0,053':'0,019')+' nm · C : 0,077 nm',Math.min(lx,W-190),ly,'left',C.ink); }
+    if(n===3&&mat==='inox'&&mixCFC>.5){ const c=list.find(o=>o.carbone); if(c){ L.lead(x,c.q[0],c.q[1],c.q[0]-34,c.q[1]+40); L.tag(x,'carbone',c.q[0]-34,c.q[1]+48,'center',C.ink); } }
+    const s=structure(); L.tag(x,s==='cfc'?'CFC · '+(mat==='nickel'?'nickel':'austénite'):'CC · ferrite',12,20,'left',s==='cfc'?'#FFC15A':C.ink);
+    L.tag(x,mat==='fer'?'1 orange = 1 atome de fer, rayon 0,124 nm':mat==='nickel'?'1 sphère = 1 atome de nickel, rayon 0,125 nm':'couleurs choisies pour reconnaître les éléments',12,H-16,'left',C.muted);
     L.vignette(x,W,H); }, V.cv);
 }
-
 /* =====================================================================
-   ÉTAPE 2 : un plan d'oranges glisse sur un autre ; hauteur des bosses
+   ÉTAPE 3 : un plan d'oranges glisse sur un autre ; hauteur des bosses
    ===================================================================== */
 {
   const V=L.setup('cv2',400,350), cam=cam3(V.cv,-.35,.62), R=1;
@@ -236,7 +456,7 @@ function seg(id,key,fn){ const bs=document.querySelectorAll('#'+id+' button'); b
     else if(st==='cfc'){ b.textContent='CFC, en ligne droite : une bosse de '+bR+' R, soit '+bnm+' nm';
       sp.textContent='Tout droit, l’orange passe presque par-dessus une orange du dessous : une bosse près de trois fois plus haute. Le cristal évite ce chemin et coupe le trajet en deux pas en biais (le zigzag).'; }
     else { b.textContent='CC, le long de la diagonale du cube : une bosse de '+bR+' R, soit '+bnm+' nm';
-      sp.textContent='Le plan {110} est un peu moins serré (83 % contre 91 % pour le {111} du CFC), et l’orange ne repose que sur deux oranges du dessous. La bosse est un peu plus haute, mais pas beaucoup : en sphères dures, les deux structures se ressemblent. La vraie différence vient de la dislocation (étape 3).'; }
+      sp.textContent='Le plan {110} est un peu moins serré (83 % contre 91 % pour le {111} du CFC), et l’orange ne repose que sur deux oranges du dessous. La bosse est un peu plus haute, mais pas beaucoup : en sphères dures, les deux structures se ressemblent. La vraie différence vient de la dislocation (étape 4).'; }
     if(mode==='rang') sp.textContent+=' Ici, une rangée glisse après l’autre : c’est une dislocation qui traverse le plan, et il ne faut soulever qu’une rangée à la fois.'; }
   seg('st2','s',v=>{ st=v; P=patchs(); legende(); });
   seg('ch2','c',v=>{ ch=v; legende(); });
@@ -300,7 +520,7 @@ function seg(id,key,fn){ const bs=document.querySelectorAll('#'+id+' button'); b
 }
 
 /* =====================================================================
-   ÉTAPE 3 : dislocation coincée dans les vallées de Peierls, selon T
+   ÉTAPE 4 : dislocation coincée dans les vallées de Peierls, selon T
    ===================================================================== */
 {
   const V=L.setup('cv3',400,260);

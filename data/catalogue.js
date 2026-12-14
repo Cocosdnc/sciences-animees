@@ -58,8 +58,8 @@ window.CATALOGUE={
      resume:'Presser du cuivre contre du nickel ne les mélange pas : oxyde à l\u2019air, soudure à froid dans le vide, atomes qui sautent de trou en trou quand on chauffe, et fusion pour faire un vrai alliage.',
      chemin:'animations/chimie/alliage/', signe:'256 kJ/mol', ajout:'2026-11-12'},
     {id:'nickel', titre:'Le nickel dans l\u2019acier : des plans d\u2019atomes qui glissent', domaine:'chimie', niveaux:['lycée','supérieur'],
-     themes:['nickel','acier','inox','austénite','ferrite','cubique à faces centrées','cubique centré','cristal','maille','glissement','dislocation','ductile','fragile','Peierls','alliage','fer'],
-     resume:'Pourquoi 8 % de nickel rendent l\u2019inox ductile même à −196 °C : les deux rangements du fer en 3D, un plan d\u2019oranges qui glisse sur un autre avec la hauteur réelle des bosses, et l\u2019acier ordinaire qui casse au froid.',
+     themes:['nickel','acier','inox','austénite','ferrite','cubique à faces centrées','cubique centré','cristal','maille','glissement','dislocation','ductile','fragile','Peierls','alliage','fer','couleur','vert','garniérite','Nouvelle-Calédonie','ion','orbitales d','absorption','chrome','carbone','substitution','insertion'],
+     resume:'Pourquoi le minerai de nickel est vert (spectre de l\u2019ion Ni²⁺ calculé), et pourquoi 8 % de nickel rendent l\u2019inox ductile même à −196 °C : fer CC, nickel CFC et inox avec chrome, manganèse, silicium et carbone en 3D, un plan d\u2019oranges qui glisse sur un autre avec la hauteur réelle des bosses, et l\u2019acier ordinaire qui casse au froid.',
      chemin:'animations/chimie/nickel/', signe:'0,012 nm', ajout:'2026-12-13'}
   ],
   /* Blocs : modèles réutilisables, insérables dans n'importe quelle page avec <div data-bloc="id"></div>.

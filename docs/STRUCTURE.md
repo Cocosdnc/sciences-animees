@@ -55,7 +55,7 @@
 ### Le nickel dans l’acier : des plans d’atomes qui glissent  (`nickel`)
 - Domaine : chimie · niveaux : lycée, supérieur · ajout : 2026-12-13
 - Dossier : `animations/chimie/nickel/index.html`
-- Sections (ancres utilisables dans `notions.js`) : `#usages` À quoi sert le nickel dans les alliages · `#austenite` Deux façons de ranger les atomes de fer · `#glissement` Un plan d’oranges qui glisse sur un autre · `#froid` Pourquoi l’acier ordinaire casse au froid, et pas l’inox · `#retenir` Ce que fait le nickel
+- Sections (ancres utilisables dans `notions.js`) : `#usages` À quoi sert le nickel dans les alliages · `#images` Le nickel, du minerai vert au métal gris · `#vert` Pourquoi l’ion nickel est vert · `#austenite` Fer en cube centré, nickel en cube à faces centrées · `#glissement` Un plan d’oranges qui glisse sur un autre · `#froid` Pourquoi l’acier ordinaire casse au froid, et pas l’inox · `#retenir` Ce que fait le nickel
 - Modèles utilisés : aucun
 
 ## Modèles réutilisables (blocs)
@@ -83,14 +83,15 @@
 
 ## Carte des notions (domaine › thème › sous-thème › notion)
 ### Physique (`physique`)
-- `lumiere` Lumière — 22 ressources
+- `lumiere` Lumière — 23 ressources
   - `propagation` Propagation de la lumière — 1 ressource
     - `vitesse-lumiere` Vitesse de la lumière — 1 ressource
   - `emission-lumiere` Émission de lumière — 3 ressources
     - `emission` Émission spontanée et stimulée — 2 ressources
     - `fluorescence` Absorber puis réémettre — 1 ressource
-  - `couleur-spectre` Couleur et spectre — 2 ressources
+  - `couleur-spectre` Couleur et spectre — 3 ressources
     - `longueur-onde` Longueur d’onde, énergie et couleur — 1 ressource
+    - `couleur-ions` La couleur des ions métalliques — 1 ressource · 1 application
     - `synthese-additive` Synthèse additive — 1 ressource · 1 application
   - `diffusion-lumiere` Diffusion de la lumière — 14 ressources
     - `rayleigh` Diffusion de Rayleigh — 4 ressources
@@ -146,9 +147,10 @@
     - `atome-lumiere-diode` La lumière des LED et du laser — application
 
 ### Chimie (`chimie`)
-- `solides` Solides et cristaux — 7 ressources
+- `solides` Solides et cristaux — 8 ressources
   - `cristaux` Cristaux et réseaux — **à venir** · 1 application
   - `cc-cfc` Cube centré et cube à faces centrées — 1 ressource · 1 application
+  - `substitution-insertion` Atomes en substitution et en insertion — 1 ressource
   - `dislocations` Glissement et dislocations — 1 ressource
   - `ductile-fragile` Ductile ou fragile au froid — 1 ressource
   - `alliage-metal` Fabriquer un alliage — 2 ressources
@@ -181,4 +183,4 @@
 - `sinus` Fonctions sinus et ondes (sous `fonctions`) : La forme de toutes les ondes, et leurs additions.
 - `exponentielle` Exponentielle (sous `fonctions`) : Ce qui décroît en gardant la même proportion : nuages électroniques, absorption.
 
-_9 animations · 19 modèles · 80 notions · 57 liens._
+_9 animations · 19 modèles · 82 notions · 60 liens._
