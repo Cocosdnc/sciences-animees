@@ -33,7 +33,7 @@ window.CATALOGUE={
      themes:['nombres quantiques','n','l','m','spin','Stern et Gerlach','Zeeman','Balmer','orbitale','couche','sous-couche','principe de Pauli','hydrogène','raies','argent'],
      resume:'Les quatre nombres qui repèrent un électron : n (couche et énergie, raies de l’hydrogène), l (forme du nuage), m (orientation, effet Zeeman) et le spin (expérience de Stern et Gerlach avec l’argent), avec l’histoire de chaque découverte.',
      chemin:'animations/physique/nombres-quantiques/', signe:'n · l · m · s', ajout:'2026-11-19',
-     blocs:['corde-vibrante']},
+     blocs:['corde-vibrante','saut-electron']},
     {id:'vitesse-lumiere', titre:'Combien de temps met la lumière ?', domaine:'physique', niveaux:['collège'],
      themes:['lumière','vitesse de la lumière','propagation','Terre','Lune','Soleil','système solaire','distance'],
      resume:'Un rayon lumineux qui fait le tour de la Terre (7,5 tours en 1 s), qui va de la Lune à la Terre (1,3 s) et du Soleil à la Terre (8 min 20 s), en temps réel ou accéléré.',
@@ -60,12 +60,17 @@ window.CATALOGUE={
     {id:'nickel', titre:'Le nickel dans l\u2019acier : des plans d\u2019atomes qui glissent', domaine:'chimie', niveaux:['lycée','supérieur'],
      themes:['nickel','acier','inox','austénite','ferrite','cubique à faces centrées','cubique centré','cristal','maille','glissement','dislocation','ductile','fragile','Peierls','alliage','fer','couleur','vert','garniérite','Nouvelle-Calédonie','ion','orbitales d','absorption','chrome','carbone','substitution','insertion'],
      resume:'Pourquoi le minerai de nickel est vert (spectre de l\u2019ion Ni²⁺ calculé), et pourquoi 8 % de nickel rendent l\u2019inox ductile même à −196 °C : fer CC, nickel CFC et inox avec chrome, manganèse, silicium et carbone en 3D, un plan d\u2019oranges qui glisse sur un autre avec la hauteur réelle des bosses, et l\u2019acier ordinaire qui casse au froid.',
-     chemin:'animations/chimie/nickel/', signe:'0,012 nm', ajout:'2026-12-13'}
+     chemin:'animations/chimie/nickel/', signe:'0,012 nm', ajout:'2026-12-13',
+     blocs:['saut-electron']}
   ],
   /* Blocs : modèles réutilisables, insérables dans n'importe quelle page avec <div data-bloc="id"></div>.
      - domaines : tous les domaines où le bloc sert (il apparaît dans chacun)
      - script   : fichier du bloc, relatif à la racine du site */
   blocs:[
+    {id:'saut-electron', titre:'Un électron qui saute de couche : absorber et rendre la lumière', domaines:['physique','chimie'], niveaux:['lycée','supérieur'],
+     themes:['atome','hydrogène','électron','couche','niveau d\u2019énergie','absorption','émission','photon','raies','spectre','Balmer','Lyman','orbitale','probabilité','Bohr','de Broglie','onde'],
+     resume:'L\u2019atome d\u2019hydrogène en 3D : couches translucides, celle de l\u2019électron teintée de rouge. Un photon de la bonne énergie le fait monter, puis il redescend en rendant la lumière ; l\u2019écran montre les raies sombres. Électron en nuage, en points ou en onde de Bohr (2πr = nλ).',
+     script:'assets/js/blocs/saut-electron.js'},
     {id:'creux-atome', titre:'Le creux de l\u2019atome', domaines:['physique','chimie'], niveaux:['lycée','supérieur'],
      themes:['atome','électron','énergie','ionisation','Bohr','onde'], resume:'Pourquoi l\u2019électron ne tombe pas sur le noyau et n\u2019est pas arraché : attraction contre agitation de l\u2019onde.',
      script:'assets/js/blocs/creux-atome.js'},

@@ -20,7 +20,7 @@
 - Domaine : physique · niveaux : lycée, supérieur · ajout : 2026-11-19
 - Dossier : `animations/physique/nombres-quantiques/index.html`
 - Sections (ancres utilisables dans `notions.js`) : `#adresse-intro` Une adresse en quatre nombres · `#niveau-n` n : la couche, donc l'énergie · `#forme-l` l : la forme du nuage · `#orientation-m` m : vers où pointe la forme · `#spin` Le spin : deux orientations, et rien d'autre · `#adresse` Les cases d'une couche, électron par électron
-- Modèles utilisés : `corde-vibrante`
+- Modèles utilisés : `corde-vibrante`, `saut-electron`
 
 ### Combien de temps met la lumière ?  (`vitesse-lumiere`)
 - Domaine : physique · niveaux : collège · ajout : 2026-11-11
@@ -56,11 +56,12 @@
 - Domaine : chimie · niveaux : lycée, supérieur · ajout : 2026-12-13
 - Dossier : `animations/chimie/nickel/index.html`
 - Sections (ancres utilisables dans `notions.js`) : `#usages` À quoi sert le nickel dans les alliages · `#images` Le nickel, du minerai vert au métal gris · `#vert` Pourquoi l’ion nickel est vert · `#austenite` Fer en cube centré, nickel en cube à faces centrées · `#glissement` Un plan d’oranges qui glisse sur un autre · `#froid` Pourquoi l’acier ordinaire casse au froid, et pas l’inox · `#retenir` Ce que fait le nickel
-- Modèles utilisés : aucun
+- Modèles utilisés : `saut-electron`
 
 ## Modèles réutilisables (blocs)
 | id | titre | domaines | fichier | utilisé par |
 |---|---|---|---|---|
+| `saut-electron` | Un électron qui saute de couche : absorber et rendre la lumière | physique, chimie | `assets/js/blocs/saut-electron.js` | `nombres-quantiques`, `nickel` |
 | `creux-atome` | Le creux de l’atome | physique, chimie | `assets/js/blocs/creux-atome.js` | — |
 | `corde-vibrante` | La corde vibrante | physique, chimie | `assets/js/blocs/corde-vibrante.js` | `nombres-quantiques` |
 | `nuage-probabilite` | Où trouve-t-on l’électron ? | chimie, physique | `assets/js/blocs/nuage-probabilite.js` | `atome-et-liaisons` |
@@ -83,15 +84,15 @@
 
 ## Carte des notions (domaine › thème › sous-thème › notion)
 ### Physique (`physique`)
-- `lumiere` Lumière — 23 ressources
+- `lumiere` Lumière — 24 ressources
   - `propagation` Propagation de la lumière — 1 ressource
     - `vitesse-lumiere` Vitesse de la lumière — 1 ressource
   - `emission-lumiere` Émission de lumière — 3 ressources
     - `emission` Émission spontanée et stimulée — 2 ressources
     - `fluorescence` Absorber puis réémettre — 1 ressource
-  - `couleur-spectre` Couleur et spectre — 3 ressources
+  - `couleur-spectre` Couleur et spectre — 4 ressources
     - `longueur-onde` Longueur d’onde, énergie et couleur — 1 ressource
-    - `couleur-ions` La couleur des ions métalliques — 1 ressource · 1 application
+    - `couleur-ions` La couleur des ions métalliques — 2 ressources · 1 application
     - `synthese-additive` Synthèse additive — 1 ressource · 1 application
   - `diffusion-lumiere` Diffusion de la lumière — 14 ressources
     - `rayleigh` Diffusion de Rayleigh — 4 ressources
@@ -121,7 +122,7 @@
   - `contact-atomes` Pourquoi deux objets se touchent sans se traverser — 2 ressources
   - `adhesion` Coller ou se repousser — 2 ressources
   - `surface-reelle` Surface de contact réelle — 1 ressource
-- `atome-liaisons` Atome et liaisons — 26 ressources
+- `atome-liaisons` Atome et liaisons — 27 ressources
   - `dualite` Onde ou particule — 2 ressources
     - `electron-onde` L’électron est une onde — 1 ressource
     - `de-broglie` Longueur d’onde de de Broglie — 1 ressource
@@ -129,8 +130,8 @@
     - `creux` Pourquoi l’électron ne tombe pas — 2 ressources
     - `couches` Couches et orbitales — 2 ressources
     - `pauli` Principe de Pauli — 1 ressource · 2 applications
-  - `nombres-quantiques` Les nombres quantiques — 6 ressources
-    - `nq-n` n : la couche et l’énergie — 2 ressources
+  - `nombres-quantiques` Les nombres quantiques — 7 ressources
+    - `nq-n` n : la couche et l’énergie — 3 ressources
     - `nq-l` l : la forme du nuage — 1 ressource
     - `nq-m` m : l’orientation et l’effet Zeeman — 1 ressource
     - `nq-spin` Le spin et l’expérience de Stern et Gerlach — 1 ressource
@@ -183,4 +184,4 @@
 - `sinus` Fonctions sinus et ondes (sous `fonctions`) : La forme de toutes les ondes, et leurs additions.
 - `exponentielle` Exponentielle (sous `fonctions`) : Ce qui décroît en gardant la même proportion : nuages électroniques, absorption.
 
-_9 animations · 19 modèles · 82 notions · 60 liens._
+_9 animations · 20 modèles · 82 notions · 60 liens._
