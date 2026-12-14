@@ -77,19 +77,29 @@ figcaption .cr{display:block;margin-top:4px;font-size:12px}
   <section id="vert">
     <div class="step">Étape 1</div>
     <h2>Pourquoi l’ion nickel est vert</h2>
-    <p class="note">L’ion Ni²⁺ ne produit pas de lumière verte. Il <em>mange</em> une partie de la lumière blanche : le rouge et le violet. Ce qui reste, et arrive dans ton œil, est vert. Il mange une couleur quand l’énergie de sa lumière est juste celle qu’il faut pour faire sauter un de ses électrons d’une place à une autre. Choisis une couleur de lumière avec le curseur et regarde si elle passe.</p>
+    <p class="note">L’ion Ni²⁺ ne fabrique pas de lumière verte : il <em>mange</em> une partie de la lumière blanche. Une lampe envoie des photons de toutes les couleurs à travers l’ion, entouré de ses six molécules d’eau. Regarde : les rouges et les violets disparaissent dans l’ion, et à chaque fois le nuage d’un de ses électrons change de forme. Les autres passent et colorent l’écran. Glisse sur l’image pour tourner.</p>
     <div class="panel">
-      <div class="view"><canvas id="cv4" style="aspect-ratio:400/340;cursor:grab;touch-action:none" aria-label="Ion nickel entouré de six molécules en 3D avec une orbitale d, diagramme des niveaux d’énergie des électrons d, échelle des états de l’ion, et en bas le spectre de la part de lumière absorbée avec la couleur de la solution"></canvas><div class="scale" id="s4">Ni–O 0,205 nm</div></div>
+      <div class="view"><canvas id="cv4" style="aspect-ratio:400/300;cursor:grab;touch-action:none" aria-label="En 3D, une lampe envoie des photons colorés à travers un ion nickel entouré de six molécules d’eau ; les photons rouges et violets sont absorbés, le nuage de l’électron d tourne pour pointer vers les oxygènes, les molécules vibrent ; les autres photons colorent un écran en vert"></canvas><div class="scale" id="s4">Ni–O 0,205 nm</div></div>
       <div class="lc">
         <div class="seg" role="group" aria-label="Ce qui entoure l’ion" id="lig4"><button type="button" data-l="eau" aria-pressed="true">Eau ou oxygènes</button><button type="button" data-l="nh3" aria-pressed="false">Ammoniac</button></div>
-        <div class="seg" role="group" aria-label="Orbitale montrée" id="orb4"><button type="button" data-o="eg" aria-pressed="true">Orbitale eg</button><button type="button" data-o="t2g" aria-pressed="false">Orbitale t2g</button></div>
-        <label class="slider"><span>Lumière</span><input id="l4" type="range" min="350" max="1250" step="1" value="720"><strong id="l4v">720 nm</strong></label>
+        <div class="seg" role="group" aria-label="Lumière envoyée" id="mode4"><button type="button" data-m="blanc" aria-pressed="true">Lumière blanche</button><button type="button" data-m="une" aria-pressed="false">Une seule couleur</button></div>
+        <button type="button" id="play4" class="primary">Pause</button>
+        <label class="slider"><span>Couleur</span><input id="l4" type="range" min="380" max="1250" step="1" value="530" disabled><strong id="l4v">530 nm</strong></label>
         <label class="slider"><span>Concentration</span><input id="c4" type="range" min="2" max="150" step="1" value="50"><strong id="c4v">0,50 mol/L</strong></label>
       </div>
       <div class="caption"><b id="c4b"></b><span id="c4s"></span></div>
       <div class="infobar" id="ib4"></div><div class="infobox" id="ibx4" hidden></div>
     </div>
-    <p class="sources">Sources : positions et intensités des bandes de [Ni(H₂O)₆]²⁺ (8 500, 13 800 et 25 300 cm⁻¹, ε ≈ 2 à 5 L·mol⁻¹·cm⁻¹) et de [Ni(NH₃)₆]²⁺ (10 750, 17 500 et 28 200 cm⁻¹) : A. B. P. Lever, <i>Inorganic Electronic Spectroscopy</i>, 2ᵉ éd. (1984) ; distance Ni–O 0,205 nm : N. N. Greenwood et A. Earnshaw, <i>Chemistry of the Elements</i>, 2ᵉ éd., chapitre 27. Couleur calculée avec les fonctions de l’observateur CIE 1931 (ajustement de Wyman, Sloan et Shirley, 2013). Garniérite : M. Cathelineau et coll., <i>Mineralium Deposita</i> 51 (2016).</p>
+    <p class="note">Pourquoi justement le rouge et le violet ? Parce que l’ion n’accepte que certaines énergies : celles qui font passer ses électrons dans un état plus haut. Ici, <b>la hauteur, c’est l’énergie</b>. Les mêmes photons volent chacun à la hauteur de leur énergie : le violet (3,1 eV) en haut, le rouge (1,8 eV) en bas. L’ion est un mur avec des étages. Un photon qui tombe sur un étage est absorbé, et l’ion monte à cet étage. Un photon qui passe entre deux étages traverse.</p>
+    <div class="panel">
+      <div class="view"><canvas id="cv5" style="aspect-ratio:400/270;cursor:grab;touch-action:none" aria-label="En 3D, les photons volent à une hauteur égale à leur énergie ; l’ion est un mur avec des étages d’énergie épais ; les photons qui tombent sur un étage sont absorbés, ceux qui passent entre les étages traversent ; en bas, l’arc-en-ciel avec les couleurs absorbées assombries"></canvas><div class="scale">hauteur = énergie</div></div>
+      <div class="lc">
+        <button type="button" id="face5">Vue de face</button>
+      </div>
+      <div class="caption"><b id="c5b"></b><span id="c5s"></span></div>
+      <div class="infobar" id="ib5"></div><div class="infobox" id="ibx5" hidden></div>
+    </div>
+    <p class="sources">Sources : positions et intensités des bandes de [Ni(H₂O)₆]²⁺ (8 500, 13 800 et 25 300 cm⁻¹, ε ≈ 2 à 5 L·mol⁻¹·cm⁻¹) et de [Ni(NH₃)₆]²⁺ (10 750, 17 500 et 28 200 cm⁻¹) : A. B. P. Lever, <i>Inorganic Electronic Spectroscopy</i>, 2ᵉ éd. (1984) ; distance Ni–O 0,205 nm et allongement des liaisons quand un électron occupe une orbitale eg : N. N. Greenwood et A. Earnshaw, <i>Chemistry of the Elements</i>, 2ᵉ éd., chapitre 27. Couleur calculée avec les fonctions de l’observateur CIE 1931 (ajustement de Wyman, Sloan et Shirley, 2013). Garniérite : M. Cathelineau et coll., <i>Mineralium Deposita</i> 51 (2016).</p>
   </section>
 
   <!-- ============ ÉTAPE 2 : DEUX RANGEMENTS ============ -->
@@ -188,11 +198,12 @@ function proj(c,p,cx,cy,S,F){ const cy_=Math.cos(c.yaw), sy=Math.sin(c.yaw), x1=
 function seg(id,key,fn){ const bs=document.querySelectorAll('#'+id+' button'); bs.forEach(b=>b.onclick=()=>{ bs.forEach(c=>c.setAttribute('aria-pressed',c===b)); fn(b.dataset[key]); }); }
 
 /* =====================================================================
-   ÉTAPE 1 : pourquoi l'ion Ni²⁺ est vert (bandes d-d, couleur calculée)
+   ÉTAPE 1 : pourquoi l'ion Ni²⁺ est vert
+   Vue A : l'ion en 3D, des photons qui le traversent ou sont absorbés, l'électron d qui change d'orbitale.
+   Vue B : les mêmes photons, à la hauteur de leur énergie, face aux étages d'énergie de l'ion.
    ===================================================================== */
 {
-  const V=L.setup('cv4',400,340), cam=cam3(V.cv,-.5,.72);
-  /* fonctions colorimétriques CIE 1931 (ajustement Wyman, Sloan et Shirley 2013) */
+  /* ---------- couleur : fonctions CIE 1931 (ajustement Wyman, Sloan et Shirley 2013) ---------- */
   const gg=(l,mu,s1,s2)=>{ const q=(l-mu)/(l<mu?s1:s2); return Math.exp(-.5*q*q); };
   const xb=l=>1.056*gg(l,599.8,37.9,31)+.362*gg(l,442,16,26.7)-.065*gg(l,501.1,20.4,26.2);
   const yb=l=>.821*gg(l,568.8,46.9,40.5)+.286*gg(l,530.9,16.3,31.1);
@@ -200,109 +211,187 @@ function seg(id,key,fn){ const bs=document.querySelectorAll('#'+id+' button'); b
   const lin=(X,Y,Z)=>[3.2406*X-1.5372*Y-.4986*Z,-.9689*X+1.8758*Y+.0415*Z,.0557*X-.204*Y+1.057*Z];
   const gam=u=>{ u=clamp(u,0,1); return u<=.0031308?12.92*u:1.055*Math.pow(u,1/2.4)-.055; };
   const hex=c=>'#'+c.map(v=>('0'+Math.round(255*gam(v)).toString(16)).slice(-2)).join('');
-  /* blanc de référence : même énergie à toutes les longueurs d'onde ; l'œil s'y adapte (il le voit blanc) */
-  const W0=(()=>{ let X=0,Y=0,Z=0; for(let l=380;l<=750;l+=5){ X+=xb(l); Y+=yb(l); Z+=zb(l); } return lin(X,Y,Z); })();
-  const couleurT=Tf=>{ let X=0,Y=0,Z=0; for(let l=380;l<=750;l+=5){ const q=Tf(l); X+=q*xb(l); Y+=q*yb(l); Z+=q*zb(l); } return hex(lin(X,Y,Z).map((v,i)=>v/W0[i])); };
-  const PURE={}; const pure=l=>{ l=Math.round(l); if(PURE[l]) return PURE[l]; const L2=clamp(l,385,660), c=lin(xb(L2),yb(L2),zb(L2)).map(v=>Math.max(0,v)), m=Math.max(...c);
-    let r=c.map(v=>v/m+(1-v/m)*.12); if(l>660){ const f=Math.max(.25,1-(l-660)/100*.75); r=r.map(v=>v*f); } return PURE[l]=hex(r); };
-  const NOMC=l=>l<380?'ultraviolet, invisible':l<450?'violet':l<490?'bleu':l<520?'bleu-vert':l<565?'vert':l<590?'jaune':l<625?'orange':l<=750?'rouge':'infrarouge, invisible';
-  /* bandes d'absorption mesurées : nombre d'onde (cm⁻¹), ε (L·mol⁻¹·cm⁻¹), largeur à mi-hauteur (cm⁻¹) */
+  /* blanc de référence : même énergie à chaque longueur d'onde de 380 à 750 nm ; l'œil s'y adapte (il le voit blanc) */
+  const NB=75, W0=(()=>{ let X=0,Y=0,Z=0; for(let l=380;l<750;l+=5){ X+=xb(l); Y+=yb(l); Z+=zb(l); } return lin(X,Y,Z); })();
+  const couleurT=Tf=>{ let X=0,Y=0,Z=0; for(let l=380;l<750;l+=5){ const q=Tf(l); X+=q*xb(l); Y+=q*yb(l); Z+=q*zb(l); } return hex(lin(X,Y,Z).map((v,i)=>v/W0[i])); };
+  const PURE={}; const pure=l=>{ l=Math.round(l); if(PURE[l]) return PURE[l]; if(l>750) return PURE[l]='#7A3434';
+    const L2=clamp(l,385,660), c=lin(xb(L2),yb(L2),zb(L2)).map(v=>Math.max(0,v)), m=Math.max(...c);
+    let r=c.map(v=>v/m+(1-v/m)*.12); if(l>660){ const f=Math.max(.3,1-(l-660)/100*.7); r=r.map(v=>v*f); } return PURE[l]=hex(r); };
+  const NOMC=l=>l<450?'violet':l<490?'bleu':l<520?'bleu-vert':l<565?'vert':l<590?'jaune':l<625?'orange':l<=750?'rouge':'infrarouge, invisible';
+  /* ---------- bandes d'absorption mesurées : nombre d'onde (cm⁻¹), ε (L·mol⁻¹·cm⁻¹), largeur à mi-hauteur (cm⁻¹) ---------- */
   const LIG={
-    eau:{nom:'[Ni(H₂O)₆]²⁺',lig:'O',d:'0,205',bandes:[{nu:8500,eps:2,w:3000,etat:'³T₂g',saut:'simple'},{nu:13800,eps:2,w:2600,etat:'³T₁g(F)',saut:'reorg'},{nu:15400,eps:1.2,w:1800,etat:'¹Eg',saut:'spin'},{nu:25300,eps:5.2,w:3000,etat:'³T₁g(P)',saut:'reorg'}]},
-    nh3:{nom:'[Ni(NH₃)₆]²⁺',lig:'N',d:'0,213',bandes:[{nu:10750,eps:4,w:3000,etat:'³T₂g',saut:'simple'},{nu:17500,eps:5,w:3200,etat:'³T₁g(F)',saut:'reorg'},{nu:28200,eps:6,w:3500,etat:'³T₁g(P)',saut:'reorg'}]}};
+    eau:{nom:'[Ni(H₂O)₆]²⁺',at:'O',nH:2,d:'0,205',bandes:[{nu:8500,eps:2,w:3000},{nu:13800,eps:2,w:2600},{nu:15400,eps:1.2,w:1800,spin:true},{nu:25300,eps:5.2,w:3000}]},
+    nh3:{nom:'[Ni(NH₃)₆]²⁺',at:'N',nH:3,d:'0,213',bandes:[{nu:10750,eps:4,w:3000},{nu:17500,eps:5,w:3200},{nu:28200,eps:6,w:3500}]}};
   const EV=8065.54, eV=nu=>nu/EV, fr2=v=>nf(v,2);
-  let lig='eau', orb='eg', lam=720, conc=.5, t=0;
+  let lig='eau', mode='blanc', lam=530, conc=.5, play=true, t=0;
   const contrib=(b,l)=>{ const s=b.w/2.3548, d=1e7/l-b.nu; return b.eps*Math.exp(-d*d/(2*s*s)); };
-  const absorb=l=>LIG[lig].bandes.reduce((A,b)=>A+contrib(b,l),0)*conc;   /* absorbance pour 1 cm */
+  const absorb=l=>LIG[lig].bandes.reduce((A,b)=>A+contrib(b,l),0)*conc;   /* absorbance pour 1 cm traversé */
   const part=l=>1-Math.pow(10,-absorb(l));
-  let teinte='#888';
-  const majTeinte=()=>{ teinte=couleurT(l=>Math.pow(10,-absorb(l))); };
-  function bandeActive(){ const bs=LIG[lig].bandes; let best=null, m=0; bs.forEach(b=>{ const c=contrib(b,lam); if(c>m){ m=c; best=b; } }); return part(lam)>.15?best:null; }
-  function legende(){ const p=part(lam), E=1239.84/lam, b=document.getElementById('c4b'), sp=document.getElementById('c4s'), bd=bandeActive(), L_=LIG[lig];
-    document.getElementById('s4').textContent='Ni–'+L_.lig+' '+L_.d+' nm';
-    b.textContent='Lumière à '+lam+' nm ('+NOMC(lam)+', '+fr2(E)+' eV) : '+Math.round(p*100)+' % absorbée';
-    if(!bd) sp.textContent='Aucun saut d’électron de l’ion ne coûte '+fr2(E)+' eV : cette lumière traverse presque sans perte. '+(lam>=480&&lam<=580&&lig==='eau'?'C’est la fenêtre verte : c’est elle qui donne sa couleur à la solution et à la garniérite.':'Cherche les bosses de la courbe.');
-    else if(bd.saut==='simple') sp.textContent='C’est le saut le plus simple : un électron passe d’une orbitale t2g à une orbitale eg. Il coûte l’écart Δ = '+fr2(eV(bd.nu))+' eV, soit '+Math.round(1e7/bd.nu)+' nm, dans l’infrarouge : on ne voit pas cette absorption.';
-    else if(bd.saut==='spin') sp.textContent='Petite bosse : un électron saute en retournant son spin. Ce saut est normalement interdit, il est donc très faible ; il élargit un peu la bande rouge.';
-    else sp.textContent='Un électron saute de t2g vers eg, et les 8 électrons d se réarrangent : l’ion arrive dans un état à '+fr2(eV(bd.nu))+' eV ('+Math.round(1e7/bd.nu)+' nm). Cette couleur est mangée. '+(lig==='eau'?'Le rouge (725 nm) et le violet (395 nm) disparaissent : il reste le vert.':'Avec l’ammoniac, l’ion mange le jaune-vert (570 nm) : il reste le bleu et le rouge, d’où le bleu-violet.');
+  const bandeDe=l=>{ let best=null, m=0; LIG[lig].bandes.forEach(b=>{ const c=contrib(b,l); if(c>m){ m=c; best=b; } }); return best; };
+  let teinte='#888'; const majTeinte=()=>{ teinte=couleurT(l=>Math.pow(10,-absorb(l))); };
+  const ease=u=>u*u*(3-2*u);
+
+  /* ---------- simulation partagée par les deux vues ---------- */
+  const XMIN=-3.5, XMAX=3.5, VIT=2;
+  const SIM={ph:[],spawn:0,excT:99,exc:0,excB:null,excL:600,vib:0,vibOn:true,acc:[0,0,0],nW:0,flash:[],slab:new Map(),nAbs:0,nPas:0,last:0};
+  function nouveau(){ const l=mode==='blanc'?380+Math.random()*370:lam;
+    return {l,E:1239.84/l,x:XMIN,oy:(Math.random()-.5)*.7,oz:(Math.random()-.5)*.7,abs:Math.random()<part(l),ph:Math.random()*6.3}; }
+  function absorbe(p){ SIM.nW+=1; const b=bandeDe(p.l); SIM.flash.push({l:p.l,t:0});
+    if(b) SIM.slab.set(b,1);
+    if(SIM.excT>1.9){ SIM.excT=0; SIM.vibOn=false; SIM.excB=b; SIM.excL=p.l; } }
+  function arrive(p){ SIM.nW+=1; if(p.l<750){ const c=lin(xb(p.l),yb(p.l),zb(p.l)); for(let i=0;i<3;i++) SIM.acc[i]+=c[i]; } }
+  function step(dt){
+    const now=performance.now(); if(now-SIM.last<6) return; SIM.last=now;
+    dt=Math.min(dt,.05); t+=dt;
+    SIM.flash.forEach(f=>f.t+=dt); SIM.flash=SIM.flash.filter(f=>f.t<.5);
+    SIM.slab.forEach((v,k)=>{ v-=dt*1.6; if(v<=0) SIM.slab.delete(k); else SIM.slab.set(k,v); });
+    if(!play) return;
+    SIM.spawn+=dt; const per=mode==='blanc'?(L.reduce?.22:.12):.2;
+    while(SIM.spawn>per){ SIM.spawn-=per; SIM.ph.push(nouveau()); }
+    const dec=Math.exp(-dt/6); SIM.acc=SIM.acc.map(v=>v*dec); SIM.nW*=dec; SIM.nAbs*=dec; SIM.nPas*=dec;
+    SIM.ph.forEach(p=>{ const x0=p.x; p.x+=VIT*dt;
+      if(x0<0&&p.x>=0){ if(p.abs) SIM.nAbs++; else SIM.nPas++; }
+      if(p.abs&&p.x>=0){ p.dead=true; absorbe(p); }
+      else if(p.x>=XMAX){ p.dead=true; arrive(p); } });
+    SIM.ph=SIM.ph.filter(p=>!p.dead);
+    SIM.excT+=dt; const T=SIM.excT;
+    SIM.exc=T<.35?ease(T/.35):T<1.3?1:T<1.8?1-ease((T-1.3)/.5):0;
+    if(T>=1.3&&!SIM.vibOn){ SIM.vibOn=true; SIM.vib=1; }
+    SIM.vib*=Math.exp(-dt/1.1);
   }
-  seg('lig4','l',v=>{ lig=v; majTeinte(); legende(); });
-  seg('orb4','o',v=>{ orb=v; });
-  const ls=document.getElementById('l4'), cs=document.getElementById('c4');
-  ls.oninput=()=>{ lam=+ls.value; document.getElementById('l4v').textContent=lam+' nm'; legende(); };
-  cs.oninput=()=>{ conc=cs.value/100; document.getElementById('c4v').textContent=nf(conc,2)+' mol/L'; majTeinte(); legende(); };
-  const INFO={
-    ion:['L’ion Ni²⁺ et ses six voisins','Un atome de nickel a 28 électrons. L’ion Ni²⁺ en a perdu 2 : il lui en reste 8 dans sa couche externe, la couche 3d. Dans l’eau, il attire six molécules d’eau par leur côté oxygène (légèrement négatif), placées aux six sommets d’un octaèdre, à 0,205 nm. Dans la garniérite, ce sont six atomes d’oxygène du silicate : même forme, même distance à quelques % près, donc presque le même vert. Dans le métal, au contraire, les électrons sont partagés par tout le cristal : pas de places séparées, pas de couleur choisie, le métal est gris.'],
-    orbitales:['Pourquoi les 5 places d se séparent en 3 + 2','Une orbitale d est une onde de probabilité : elle dit où l’électron a des chances d’être trouvé. Le rouge et le bleu des lobes sont les signes + et − de l’onde ; ce n’est pas une probabilité négative, c’est le carré de l’onde qui donne la probabilité. Deux orbitales (eg) pointent droit sur les six voisins, dont les électrons repoussent ceux du nickel : elles coûtent plus d’énergie. Les trois autres (t2g) passent entre les voisins : elles coûtent moins. L’écart, Δ, vaut 1,05 eV avec l’eau, 1,33 eV avec l’ammoniac. Les 8 électrons remplissent d’abord les 3 places basses (6 électrons), puis un dans chaque place haute.'],
-    bandes:['Pourquoi trois bandes, et pas une','Le saut le plus simple, un électron de t2g vers eg, coûte Δ : c’est la bande à 1 180 nm, dans l’infrarouge. Mais les 8 électrons se repoussent entre eux. Selon les orbitales qu’ils occupent après le saut, l’ion peut finir dans plusieurs états d’énergie : d’où une bande à 725 nm (rouge) et une à 395 nm (violet). L’échelle de droite montre ces états. La petite bosse vers 650 nm vient d’un saut où un électron retourne aussi son spin : normalement interdit, il est très faible.'],
-    vert:['Pourquoi on voit du vert','Entre les deux bandes visibles, de 480 à 580 nm environ, presque rien n’est absorbé. La lumière blanche ressort privée de son rouge et de son violet : le reste (vert, un peu de bleu et de jaune) donne le vert. Avec l’ammoniac, Δ est plus grand : toutes les bandes montent en énergie, l’ion mange le jaune-vert vers 570 nm et laisse passer le bleu et le rouge. La solution devient bleu-violet, comme dans la photo des quatre tubes.'],
-    pale:['Pourquoi un vert si pâle','Ces sauts entre orbitales d sont « interdits » par une règle de symétrie : ils ne se font que grâce aux vibrations de l’ion, qui cassent un peu la symétrie. Ils sont donc faibles : ε ≈ 2 à 5 L·mol⁻¹·cm⁻¹, contre plus de 10 000 pour un colorant. Il faut une solution assez concentrée (0,1 mol/L ou plus) pour bien voir le vert : baisse la concentration pour le vérifier. Les bandes sont larges parce que les six voisins vibrent : l’écart Δ change un peu à chaque instant.'],
-    energie:['Énergie et longueur d’onde','Énergie d’un photon : E (eV) ≈ 1 240 ÷ λ (nm). Violet 400 nm : 3,1 eV. Rouge 700 nm : 1,8 eV. L’énergie absorbée ne ressort pas en lumière : l’électron retombe en moins d’une nanoseconde et la rend en chaleur, en faisant vibrer l’ion et ses voisins.'],
-    simplif:['Ce qui est simplifié','Les bandes sont dessinées en cloche (gaussiennes) à partir de leur position, de leur hauteur et de leur largeur mesurées ; les vraies ont des ailes un peu plus longues. La garniérite est traitée comme l’ion dans l’eau : dans le minéral, les bandes sont décalées de quelques %. La lumière blanche est supposée égale à toutes les longueurs d’onde. Le schéma des 8 électrons montre une seule répartition ; les vrais états de l’ion mélangent plusieurs répartitions. La couleur affichée dépend aussi de ton écran.']
+  /* couleur de l'écran : lumière arrivée, comparée à une lumière blanche du même nombre de photons */
+  function couleurEcran(){ if(SIM.nW<3) return null; const c=SIM.acc.map((v,i)=>v/(SIM.nW*W0[i]/NB)); const m=Math.max(1,...c); return hex(c.map(v=>Math.max(0,v/m))); }
+
+  /* ---------- nuage de l'électron d : orbitale dxy (t2g), tirée au hasard selon |ψ|² ----------
+     ψ ∝ x·y·e^(−r/a) ; tournée de 45° autour de z, elle devient d(x²−y²) (eg), qui pointe sur les ligands. */
+  const NUAGE=(()=>{ const pts=[], a=.24; let s=12345; const rnd=()=>{ s=(s*1664525+1013904223)>>>0; return s/4294967296; };
+    const psi=(x,y,z)=>x*y*Math.exp(-Math.hypot(x,y,z)/a), max=Math.pow(psi(.34,.34,0),2);
+    while(pts.length<520){ const x=(rnd()*2-1)*1.05, y=(rnd()*2-1)*1.05, z=(rnd()*2-1)*.7, v=psi(x,y,z); if(rnd()*max<v*v) pts.push([x,y,z,v>0?1:-1]); }
+    return pts; })();
+  const DIRS=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+  const perp=u=>Math.abs(u[2])>.5?[1,0,0]:[0,0,1];
+  const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const add=(a,b,k)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k];
+
+  /* ---------- vue A : l'ion et la lumière ---------- */
+  const VA=L.setup('cv4',400,300), camA=cam3(VA.cv,-.38,.34);
+  function legendeA(){ const b=document.getElementById('c4b'), sp=document.getElementById('c4s'), L_=LIG[lig];
+    document.getElementById('s4').textContent='Ni–'+L_.at+' '+L_.d+' nm';
+    if(mode==='blanc') b.textContent=lig==='eau'?'Lumière blanche : les photons rouges et violets sont absorbés, le reste colore l’écran en vert':'Lumière blanche : avec l’ammoniac, les photons jaunes et verts sont absorbés, l’écran devient bleu-violet';
+    else b.textContent='Lumière à '+lam+' nm ('+NOMC(lam)+', '+fr2(1239.84/lam)+' eV) : '+Math.round(part(lam)*100)+' % des photons absorbés';
+    sp.textContent='Quand un photon est absorbé, un électron d de l’ion passe d’une place « t2g », entre les '+(lig==='eau'?'oxygènes':'azotes')+', à une place « eg », pointée droit sur eux. Là, il est repoussé par leurs électrons (le petit nuage rose entre le nickel et chaque voisin) : c’est pour ça que cette place coûte plus d’énergie. Les voisins s’écartent un peu. Puis l’électron revient et l’énergie part en chaleur : les molécules vibrent. L’écran montre la couleur de la lumière qui a traversé.'; }
+  seg('lig4','l',v=>{ lig=v; SIM.ph=[]; SIM.acc=[0,0,0]; SIM.nW=0; majTeinte(); legendeA(); legendeB(); });
+  const ls=document.getElementById('l4'), cs=document.getElementById('c4'), pb=document.getElementById('play4');
+  seg('mode4','m',v=>{ mode=v; ls.disabled=v!=='une'; SIM.ph=[]; SIM.acc=[0,0,0]; SIM.nW=0; legendeA(); legendeB(); });
+  ls.oninput=()=>{ lam=+ls.value; document.getElementById('l4v').textContent=lam+' nm'; SIM.ph=[]; SIM.acc=[0,0,0]; SIM.nW=0; legendeA(); legendeB(); };
+  cs.oninput=()=>{ conc=cs.value/100; document.getElementById('c4v').textContent=nf(conc,2)+' mol/L'; majTeinte(); legendeA(); };
+  pb.onclick=()=>{ play=!play; pb.textContent=play?'Pause':'Lancer'; };
+  const INFO_A={
+    ion:['L’ion Ni²⁺ et ses six voisins','Un atome de nickel a 28 électrons. L’ion Ni²⁺ en a perdu 2 : il lui en reste 8 dans sa couche externe, la couche 3d. Dans l’eau, il attire six molécules d’eau par leur oxygène, placées aux six sommets d’un octaèdre, à 0,205 nm. Chaque oxygène tourne vers le nickel une paire de ses électrons (le petit nuage rose). Dans la garniérite, ce sont six oxygènes du silicate : même forme, même distance à quelques % près, d’où le même vert. Dans le métal, au contraire, les électrons sont partagés par tout le cristal : le métal est gris.'],
+    orbitales:['Le nuage de l’électron','Un électron n’est pas une bille : c’est une onde de probabilité. Chaque point du nuage est un endroit où on pourrait le trouver, tiré au hasard selon le carré de l’onde. Le rouge et le bleu sont les signes + et − de l’onde ; ce n’est pas une probabilité négative, c’est le carré de l’onde qui donne la probabilité. La couche d a cinq places (orbitales). Trois (t2g) ont leurs lobes entre les voisins ; deux (eg) pointent droit sur eux. On en dessine une de chaque sorte : dxy (t2g) et d(x²−y²) (eg), qui ont la même forme, tournée de 45°.'],
+    repulsion:['Pourquoi la place eg coûte plus','Les électrons se repoussent. Dans une place eg, l’électron est souvent juste en face des paires d’électrons des voisins : il est repoussé, son énergie monte. Dans une place t2g, il passe entre eux : moins repoussé, énergie plus basse. L’écart vaut 1,05 eV avec l’eau, 1,33 eV avec l’ammoniac, qui pousse ses électrons plus près. C’est cet écart qui fixe les étages de la vue du dessous. Quand l’électron est en eg, la répulsion écarte les voisins : les liaisons s’allongent d’environ 0,01 nm.'],
+    chaleur:['Où va l’énergie absorbée','L’ion ne renvoie pas la lumière : l’électron redescend en moins d’une nanoseconde en donnant son énergie aux vibrations de l’ion et des molécules d’eau. La solution chauffe, d’une quantité infime. C’est pour ça que la couleur absorbée est perdue, et que tu vois ce qui reste.'],
+    simplif:['Ce qui est simplifié','Tout est très ralenti : un photon traverse l’ion en 10⁻¹⁸ s, l’électron revient en moins de 10⁻⁹ s. En vrai, chaque photon absorbé l’est par un ion différent parmi des milliards ; on montre toujours le même. Le passage d’une orbitale à l’autre est montré comme une rotation du nuage ; en vrai il n’y a pas d’étape intermédiaire qui tourne. Pour les bandes rouge et violette, l’électron saute aussi de t2g à eg, mais les autres électrons se réarrangent en même temps (voir la vue du dessous). Les 7 autres électrons d et les nuages des molécules d’eau ne sont pas dessinés. Les atomes ne sont pas à l’échelle de leurs distances.']
   };
-  L.infoBar(document.getElementById('ib4'),document.getElementById('ibx4'),['ion','orbitales','bandes','vert','pale','energie','simplif'],INFO);
-  majTeinte(); legende();
-  const ROSE='#F6C3CC', FOND='#0A1016';
-  function fleche(x,cx,cy,haut,col,a){ x.save(); x.globalAlpha=a===undefined?1:a; const d=haut?-1:1; L.line(x,cx,cy-6*d,cx,cy+6*d,col,1.6); x.beginPath(); x.moveTo(cx,cy+7*d); x.lineTo(cx-3,cy+3*d); x.lineTo(cx+3,cy+3*d); x.closePath(); x.fillStyle=col; x.fill(); x.restore(); }
-  L.onFrame(dt=>{ t+=dt; const x=V.ctx, W=400, H=340, L_=LIG[lig], bd=bandeActive(), p=part(lam); V.base(); L.bgLab(x,W,H);
-    if(!cam.user&&!cam.drag&&!L.reduce) cam.yaw=cam.yaw0+t*.35;
-    /* ---- l'ion et ses six voisins, avec une orbitale ---- */
-    const S=40, P=q=>proj(cam,q,64,96,S,7);
-    const lob=[]; for(let k=0;k<4;k++){ const ph0=(orb==='eg'?0:Math.PI/4)+k*Math.PI/2, pts=[];
-      for(let i=0;i<=24;i++){ const ph=ph0-Math.PI/4+i/24*Math.PI/2, r=.85*Math.abs(Math.cos(2*(ph-(orb==='eg'?0:Math.PI/4)))); pts.push(P([r*Math.cos(ph),r*Math.sin(ph),0])); }
-      lob.push({pts,pos:k%2===0}); }
-    lob.forEach(o=>{ x.beginPath(); o.pts.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])); x.closePath(); x.fillStyle=L.rgba(o.pos?'#FF8A80':'#6FB6FF',.38); x.fill(); x.strokeStyle=L.rgba(o.pos?'#FF8A80':'#6FB6FF',.8); x.lineWidth=1; x.stroke(); });
-    const c0=P([0,0,0]), vois=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]].map(v=>P(v));
-    vois.forEach(q=>L.line(x,c0[0],c0[1],q[0],q[1],'rgba(232,238,244,.25)',1));
-    const at=vois.map(q=>({q,col:'#C3CDD8',r:8,t:L_.lig})).concat([{q:c0,col:NICKEL,r:10,t:'Ni'}]).sort((a,b)=>b.q[3]-a.q[3]);
-    at.forEach(o=>{ L.sph(x,o.q[0],o.q[1],o.r*o.q[2],o.col); L.txt(x,o.t,o.q[0],o.q[1]+.5,'center','#0A1016',true); });
-    L.tag(x,orb==='eg'?'eg : pointe sur les '+L_.lig:'t2g : passe entre les '+L_.lig,4,166,'left',orb==='eg'?'#FF8A80':'#9FCBFF');
-    L.tag(x,'Ni²⁺ + 6 '+(lig==='eau'?'H₂O':'NH₃'),4,16,'left',NICKEL);
-    /* ---- les 8 électrons d : t2g (3 places basses), eg (2 places hautes) ---- */
-    const ox=133; L.txt(x,'les 8 électrons d',197,16,'center',C.muted);
-    const yE=58, yT=128, bw=18, bh=18, eX=[176,200], tX=[165,187,209];
-    const ph=L.reduce?.5:(t%1.8)/1.8, actif=bd&&bd.saut!=='spin'&&p>.15, sautA=actif?clamp(Math.min(ph/.25,(1-ph)/.25),0,1):0;
-    eX.forEach(bx=>L.rr(x,bx,yE-bh/2,bw,bh,3,'rgba(232,238,244,.06)','rgba(232,238,244,.45)',1));
-    tX.forEach(bx=>L.rr(x,bx,yT-bh/2,bw,bh,3,'rgba(232,238,244,.06)','rgba(232,238,244,.45)',1));
-    L.txt(x,'eg',152,yE,'right',C.ink); L.txt(x,'t2g',160,yT,'right',C.ink);
-    /* électrons : t2g pleins, eg un par place ; le ↓ de la 3ᵉ place t2g saute vers la 1ʳᵉ place eg */
-    tX.forEach((bx,i)=>{ fleche(x,bx+6,yT,true,ROSE); if(!(i===2&&sautA>0)) fleche(x,bx+12,yT,false,ROSE); });
-    eX.forEach(bx=>fleche(x,bx+6,yE,true,ROSE));
-    if(sautA>0){ const e=sautA*sautA*(3-2*sautA), ex=tX[2]+12+(eX[0]+12-tX[2]-12)*e, ey=yT+(yE-yT)*e-Math.sin(e*Math.PI)*10;
-      L.glow(x,ex,ey,14,'#FFFFFF',.25*sautA); fleche(x,ex,ey,false,'#FFFFFF'); }
-    const dE=eV(L_.bandes[0].nu); L.line(x,240,yT,240,yE,'rgba(232,238,244,.5)',1,[3,2]); L.arrow(x,240,yT-2,240,yE+2,'rgba(232,238,244,.7)',1.2);
-    L.txt(x,'Δ',246,yE+22,'left',C.ink,true); L.txt(x,fr2(dE)+' eV',236,yE+36,'left',C.muted);
-    L.txt(x,'repoussées',197,yE-17,'center',C.muted); L.txt(x,'entre les voisins',197,yT+17,'center',C.muted);
-    /* ---- échelle des états de l'ion ---- */
-    const yS=E=>160-E/3.6*128, lx0=320, lx1=352;
-    L.txt(x,'états de l’ion (eV)',296,16,'center',C.muted);
-    L.line(x,lx0,yS(0),lx1,yS(0),C.ink,1.6); L.txt(x,'repos',lx1+4,yS(0),'left',C.muted);
-    L_.bandes.forEach(b=>{ const y=yS(eV(b.nu)), on=bd===b; L.line(x,lx0,y,lx1,y,on?'#FFFFFF':'rgba(232,238,244,.55)',on?2:1.2,b.saut==='spin'?[3,2]:[]);
-      if(b.saut!=='spin'){ L.txt(x,fr2(eV(b.nu)),lx0-3,y,'right',on?C.ink:C.muted); L.txt(x,Math.round(1e7/b.nu)+' nm',lx1+4,y,'left',on?C.ink:C.muted); }
-      if(on){ L.glow(x,(lx0+lx1)/2,y,18,'#FFFFFF',.15*p); L.arrow(x,(lx0+lx1)/2,yS(0)-2,(lx0+lx1)/2,y+3,pure(lam),1.8); } });
-    const Eph=1239.84/lam; if(Eph<3.6) L.line(x,lx0-4,yS(Eph),W-2,yS(Eph),L.rgba(pure(lam),.85),1,[2,3]);
-    /* ---- spectre : part de la lumière absorbée ---- */
-    L.rr(x,0,178,W,H-178,0,FOND);
-    const gx=36, gy=196, gw=280, gh=92, X=l=>gx+(l-350)/900*gw;
-    L.txt(x,'part de la lumière absorbée (1 cm traversé)',gx,186,'left',C.muted);
-    [0,.5,1].forEach(v=>{ const y=gy+gh-v*gh; L.line(x,gx,y,gx+gw,y,'rgba(232,238,244,.08)',1); L.txt(x,v===0?'0':v===1?'100 %':'50 %',gx-4,y,'right',C.muted); });
-    for(let l=380;l<750;l+=4) L.rr(x,X(l),gy+gh+3,X(l+4)-X(l)+.6,7,0,pure(l+2));
-    L.txt(x,'visible',X(565),gy+gh+18,'center',C.muted); L.txt(x,'infrarouge',X(1000),gy+gh+18,'center',C.muted);
-    [400,500,600,700,800,1000,1200].forEach(l=>{ L.line(x,X(l),gy+gh,X(l),gy+gh+3,'rgba(232,238,244,.4)',1); L.txt(x,l===1200?'1200 nm':String(l),X(l),gy+gh+29,'center',C.muted); });
-    x.beginPath(); x.moveTo(gx,gy+gh); for(let l=350;l<=1250;l+=3) x.lineTo(X(l),gy+gh-part(l)*gh); x.lineTo(gx+gw,gy+gh); x.closePath();
-    x.fillStyle='rgba(232,238,244,.12)'; x.fill(); x.strokeStyle='rgba(232,238,244,.85)'; x.lineWidth=1.5; x.stroke();
-    const mx=X(lam), my=gy+gh-p*gh; L.line(x,mx,gy-2,mx,gy+gh+10,pure(lam),1.4); L.glow(x,mx,my,10,pure(lam),.6); x.beginPath(); x.arc(mx,my,3.4,0,7); x.fillStyle='#fff'; x.fill();
-    L.tag(x,'photon '+fr2(1239.84/lam)+' eV',clamp(mx,gx+50,gx+gw-50),gy+gh-12,'center',pure(lam));
-    /* ---- la solution vue en lumière blanche ---- */
-    const tx=350, ty=196, tw=38, th=96;
-    L.txt(x,'couleur',tx+tw/2,186,'center',C.muted);
-    x.save(); L.rr(x,tx,ty,tw,th,10,teinte,'rgba(232,238,244,.6)',1.2);
-    const gr=x.createLinearGradient(tx,0,tx+tw,0); gr.addColorStop(0,'rgba(255,255,255,0)'); gr.addColorStop(.25,'rgba(255,255,255,.28)'); gr.addColorStop(.4,'rgba(255,255,255,0)');
-    L.rr(x,tx,ty,tw,th,10,gr); x.restore();
-    L.txt(x,L_.nom,tx+tw/2,gy+gh+18,'center',C.ink);
-    L.txt(x,nf(conc,2)+' mol/L',tx+tw/2,gy+gh+29,'center',C.muted);
-    L.vignette(x,W,178);
-  }, V.cv);
+  L.infoBar(document.getElementById('ib4'),document.getElementById('ibx4'),['ion','orbitales','repulsion','chaleur','simplif'],INFO_A);
+  const ROSE='#F6C3CC';
+  L.onFrame(dt=>{ step(dt); const x=VA.ctx, W=400, H=300, L_=LIG[lig]; VA.base(); L.bgLab(x,W,H);
+    if(!camA.user&&!camA.drag&&!L.reduce) camA.yaw=camA.yaw0+.35*Math.sin(t*.18);
+    const S=47, P=q=>proj(camA,q,192,150,S,15), it=[], exc=SIM.exc, vib=SIM.vib;
+    /* voisins : liaisons équatoriales (x, y) allongées quand l'électron est en eg ; vibration après */
+    const lig6=DIRS.map((u,i)=>{ const eq=Math.abs(u[2])<.5, d=1+(eq?.06*exc:0)+(L.reduce?0:.07*vib*Math.sin(t*24+i*1.9));
+      const c=[u[0]*d,u[1]*d,u[2]*d], v=perp(u), w=cross(u,v), H_=[];
+      if(L_.nH===2){ const a=52*Math.PI/180; [1,-1].forEach(sg=>H_.push(add(add(c,u,.47*Math.cos(a)),v,sg*.47*Math.sin(a)))); }
+      else { const a=68*Math.PI/180; for(let k=0;k<3;k++){ const f=k*2*Math.PI/3; H_.push(add(add(add(c,u,.49*Math.cos(a)),v,.49*Math.sin(a)*Math.cos(f)),w,.49*Math.sin(a)*Math.sin(f))); } }
+      return {u,c,H:H_,eq}; });
+    const c0=P([0,0,0]);
+    lig6.forEach(o=>{ const q=P(o.c); L.line(x,c0[0],c0[1],q[0],q[1],'rgba(232,238,244,.22)',1);
+      it.push({d:q[3],f:()=>{ L.sph(x,q[0],q[1],.17*S*q[2],'#D3DAE3'); L.txt(x,L_.at,q[0],q[1]+.5,'center','#0A1016',true); }});
+      o.H.forEach(h=>{ const qh=P(h); it.push({d:qh[3],f:()=>L.sph(x,qh[0],qh[1],.09*S*qh[2],'#F2F5F8')}); });
+      const lp=P([o.c[0]*.66,o.c[1]*.66,o.c[2]*.66]), rep=o.eq?exc:0;
+      it.push({d:lp[3],f:()=>{ L.glow(x,lp[0],lp[1],.16*S*lp[2]*(1+rep*.6),ROSE,.55+rep*.4); if(rep>.5){ L.glow(x,lp[0],lp[1],.3*S*lp[2],'#FFFFFF',.25*rep); } }}); });
+    it.push({d:c0[3],f:()=>{ L.sph(x,c0[0],c0[1],.21*S*c0[2],NICKEL); L.txt(x,'Ni',c0[0],c0[1]+.5,'center','#0A1016',true); }});
+    /* nuage de l'électron : dxy tourné de 0 à 45° (t2g → eg) */
+    const th=exc*Math.PI/4, ct=Math.cos(th), st=Math.sin(th);
+    NUAGE.forEach(p=>{ const q=P([p[0]*ct-p[1]*st,p[0]*st+p[1]*ct,p[2]]); it.push({d:q[3],f:()=>{ x.globalAlpha=.6; x.fillStyle=p[3]>0?'#FF8A80':'#6FB6FF'; x.fillRect(q[0]-1,q[1]-1,2.1*q[2],2.1*q[2]); x.globalAlpha=1; }}); });
+    /* photons : paquets d'onde le long de x */
+    SIM.ph.forEach(p=>{ const q=P([p.x,p.oy,p.oz]); it.push({d:q[3],f:()=>{ const col=pure(p.l), ir=p.l>750;
+      const per_=Math.min(p.l,1250)/1700; x.beginPath(); for(let k=0;k<=26;k++){ const s=(k/26-.5)*.9, env=Math.exp(-s*s*14), qq=P([p.x+s,p.oy,p.oz+.075*env*Math.sin((s-p.x)*2*Math.PI/per_+p.ph)]); k?x.lineTo(qq[0],qq[1]):x.moveTo(qq[0],qq[1]); }
+      x.strokeStyle=col; x.lineWidth=1.6; x.globalAlpha=ir?.5:1; if(ir) x.setLineDash([3,2]); x.stroke(); x.setLineDash([]); x.globalAlpha=1;
+      if(!ir) L.glow(x,q[0],q[1],7,col,.35); }}); });
+    /* lampe et écran */
+    const lp=P([XMIN-.15,0,0]); it.push({d:lp[3],f:()=>{ L.glow(x,lp[0],lp[1],26,mode==='blanc'?'#FFFFFF':pure(lam),.5); L.sph(x,lp[0],lp[1],9*lp[2],mode==='blanc'?'#F4F6F8':pure(lam)); }});
+    const ec=couleurEcran(), cornS=[[XMAX+.1,-1.1,-1],[XMAX+.1,1.1,-1],[XMAX+.1,1.1,1],[XMAX+.1,-1.1,1]].map(P);
+    it.push({d:P([XMAX+.1,0,0])[3],f:()=>{ L.poly(x,cornS.flatMap(q=>[q[0],q[1]]),ec||'#1A2129','rgba(232,238,244,.6)',1.2); }});
+    it.sort((a,b)=>b.d-a.d); it.forEach(o=>o.f());
+    SIM.flash.forEach(f=>L.glow(x,c0[0],c0[1],40*(1-f.t/.5),pure(f.l),.7*(1-f.t/.5)));
+    /* étiquettes */
+    L.tag(x,'Ni²⁺ + 6 '+(lig==='eau'?'H₂O':'NH₃'),10,18,'left',NICKEL);
+    L.tag(x,exc<.5?'électron d en t2g : entre les '+L_.at:'électron d en eg : pointe sur les '+L_.at+', repoussé',10,40,'left',exc<.5?'#9FCBFF':'#FF8A80');
+    if(vib>.25&&exc<.2) L.tag(x,'l’énergie part en chaleur',10,62,'left',C.ink);
+    L.tag(x,mode==='blanc'?'lampe blanche':'lampe '+lam+' nm',lp[0]-4,Math.min(H-40,lp[1]+30),'left',C.muted);
+    const qe=P([XMAX+.1,0,-1]); L.tag(x,'écran',qe[0],Math.min(H-40,qe[1]+16),'right',C.muted);
+    const tot=SIM.nAbs+SIM.nPas; if(tot>2) L.tag(x,'absorbés '+Math.round(SIM.nAbs/tot*100)+' % · passés '+Math.round(SIM.nPas/tot*100)+' %',W-10,H-16,'right',C.ink);
+    L.vignette(x,W,H); }, VA.cv);
+
+  /* ---------- vue B : les étages d'énergie ---------- */
+  const VB=L.setup('cv5',400,270), camB=cam3(VB.cv,-.42,.3), KE=.95, EMAX=3.6, YW=1.1, XB=3.3;
+  let face=false;
+  const fb=document.getElementById('face5'); fb.onclick=()=>{ face=!face; fb.setAttribute('aria-pressed',face); fb.textContent=face?'Vue en 3D':'Vue de face';
+    camB.user=face; if(face){ camB.yaw=0; camB.pitch=0; } else { camB.yaw=camB.yaw0; camB.pitch=.3; } };
+  function legendeB(){ const b=document.getElementById('c5b'), sp=document.getElementById('c5s');
+    b.textContent='Un photon n’est absorbé que si son énergie tombe sur un étage de l’ion';
+    sp.textContent=lig==='eau'
+      ?'Étages : 1,05 eV (infrarouge, 1 180 nm), 1,71 eV (rouge, 725 nm) et 3,14 eV (violet, 395 nm). Entre 2,1 et 2,7 eV, il n’y a pas d’étage : les photons bleus, verts et jaunes passent. Ils donnent le vert. Les étages sont épais parce que les molécules d’eau vibrent : l’écart d’énergie change un peu à chaque instant.'
+      :'Avec l’ammoniac, tous les étages montent : 1,33 eV (infrarouge), 2,17 eV (jaune-vert, 571 nm) et 3,50 eV (ultraviolet). Le jaune et le vert tombent sur un étage, le bleu et le rouge passent : la solution est bleu-violet.';
+    if(mode==='une'){ const E=1239.84/lam, p=part(lam); sp.textContent='Ton photon a '+fr2(E)+' eV. '+(p>.5?'Il tombe sur un étage : '+Math.round(p*100)+' % des photons sont absorbés.':p>.1?'Il frôle le bord d’un étage : '+Math.round(p*100)+' % sont absorbés.':'Il passe entre les étages : presque tous traversent.')+' '+sp.textContent; } }
+  const INFO_B={
+    energie:['Énergie d’un photon','La lumière arrive par petits paquets, les photons. L’énergie d’un photon dépend de sa couleur : E (eV) ≈ 1 240 ÷ λ (nm). Rouge 700 nm : 1,8 eV. Vert 530 nm : 2,3 eV. Violet 400 nm : 3,1 eV. Un électronvolt (eV), c’est l’énergie gagnée par un électron accéléré par 1 volt : 1,6 × 10⁻¹⁹ J. La lumière blanche contient des photons de toutes les énergies de 1,65 à 3,26 eV.'],
+    etages:['Pourquoi ces étages','Un étage, c’est un état de l’ion où un électron est passé de t2g à eg. Le plus bas coûte juste l’écart entre les deux places, 1,05 eV. Mais l’ion a 8 électrons d qui se repoussent entre eux : après le saut, ils peuvent se ranger de plusieurs façons, plus ou moins serrées. D’où d’autres étages, à 1,71 et 3,14 eV. L’ion ne peut pas prendre une énergie entre deux étages : il n’a aucun état là. C’est l’idée de la mécanique quantique : l’énergie d’un atome ou d’un ion ne prend que certaines valeurs.'],
+    epais:['Pourquoi des étages épais','Si l’ion était immobile, chaque étage serait une ligne fine, et l’ion ne mangerait qu’une seule teinte exacte. Mais ses six voisins vibrent sans cesse : la distance nickel-oxygène change, donc l’écart d’énergie aussi. Chaque étage s’étale sur environ 0,3 eV (plus de 100 nm de couleurs). Le dégradé de l’étage montre la chance qu’un photon de cette énergie soit absorbé.'],
+    pale:['Pourquoi un vert si pâle','Ces sauts entre places d sont « interdits » par une règle de symétrie : ils ne se font que grâce aux vibrations, qui cassent un peu la symétrie. Un photon qui tombe sur un étage n’est donc absorbé que rarement par un ion donné : il faut beaucoup d’ions. ε ≈ 2 à 5 L·mol⁻¹·cm⁻¹, contre plus de 10 000 pour un colorant. Baisse la concentration : plus de photons traversent, l’écran pâlit. L’étage en pointillés vient d’un saut où l’électron retourne aussi son spin, encore plus interdit, donc très faible.'],
+    simplif:['Ce qui est simplifié','La hauteur des photons est leur énergie, pas leur position : en vrai ils vont tous en ligne droite. La chance d’absorption de chaque photon est calculée avec les bandes mesurées, pour 1 cm de solution à la concentration choisie ; les étages sont dessinés en cloche (gaussiennes) à partir de leur position et de leur largeur réelles. Chaque étage est un état de tout l’ion, pas d’un seul électron. L’ion qui monte à l’étage est montré comme une bille.']
+  };
+  L.infoBar(document.getElementById('ib5'),document.getElementById('ibx5'),['energie','etages','epais','pale','simplif'],INFO_B);
+  majTeinte(); legendeA(); legendeB();
+  L.onFrame(dt=>{ step(dt); const x=VB.ctx, W=400, H=270, L_=LIG[lig]; VB.base(); L.bgLab(x,W,H);
+    if(!face&&!camB.drag&&!L.reduce&&!camB.user) camB.yaw=camB.yaw0+.22*Math.sin(t*.2);
+    const S=36, P=q=>proj(camB,q,222,190,S,20), Z=E=>E*KE;
+    /* sol : l'ion au repos (0 eV) */
+    const g=[[-XB,-YW,0],[XB,-YW,0],[XB,YW,0],[-XB,YW,0]].map(P); L.poly(x,g.flatMap(q=>[q[0],q[1]]),'rgba(232,238,244,.04)','rgba(232,238,244,.18)',1);
+    /* axe de l'énergie, avec la bande des photons visibles */
+    const ax=-XB-.2, a0=P([ax,-YW,0]), a1=P([ax,-YW,Z(EMAX)]); L.line(x,a0[0],a0[1],a1[0],a1[1],'rgba(232,238,244,.6)',1.2);
+    for(let l=380;l<750;l+=6){ const q0=P([ax,-YW,Z(1239.84/l)]), q1=P([ax,-YW,Z(1239.84/(l+6))]); L.line(x,q0[0],q0[1],q1[0],q1[1],pure(l+3),4); }
+    for(let E=0;E<=3.5;E+=.5){ const q=P([ax,-YW,Z(E)]); L.line(x,q[0]-3,q[1],q[0]+3,q[1],'rgba(232,238,244,.6)',1); if(E%1===0) L.txt(x,E+' eV',q[0]-6,q[1],'right',C.muted); }
+    const qa=P([ax,-YW,Z(EMAX)]); L.txt(x,'énergie',qa[0],qa[1]-10,'center',C.ink,true);
+    /* le mur de l'ion et ses étages (dégradé = chance d'absorption) */
+    const it=[];
+    L_.bandes.forEach(b=>{ const Ec=eV(b.nu), sg=b.w/2.3548/EV, fl=SIM.slab.get(b)||0, n=9;
+      for(let k=0;k<n;k++){ const e0=Ec-2.2*sg+k*4.4*sg/n, e1=e0+4.4*sg/n, em=(e0+e1)/2, g_=Math.exp(-(em-Ec)*(em-Ec)/(2*sg*sg));
+        const al=clamp(g_*(b.spin?.25:.55)*Math.min(1,.4+b.eps*conc*.6)+fl*g_*.5,0,.95);
+        const fA=[[0,-YW,Z(e0)],[0,YW,Z(e0)],[0,YW,Z(e1)],[0,-YW,Z(e1)]].map(P), fB=[[-.45,-YW,Z(e0)],[.45,-YW,Z(e0)],[.45,-YW,Z(e1)],[-.45,-YW,Z(e1)]].map(P);
+        it.push({d:P([0,0,Z(em)])[3]+.01,f:()=>{ L.poly(x,fA.flatMap(q=>[q[0],q[1]]),'rgba(235,240,246,'+al+')'); L.poly(x,fB.flatMap(q=>[q[0],q[1]]),'rgba(235,240,246,'+(al*.8)+')'); }}); }
+      const ql=P([0,YW,Z(Ec)]);
+      if(!b.spin) it.push({d:-99,f:()=>{ const vis=1e7/b.nu, txt=fr2(Ec)+' eV · '+Math.round(vis)+' nm'+(vis>750?' (IR)':vis<380?' (UV)':''); L.txt(x,txt,ql[0]+6,ql[1],'left',fl>.2?C.ink:C.muted,fl>.2); }}); });
+    /* cadre du mur */
+    const m=[[0,-YW,0],[0,YW,0],[0,YW,Z(EMAX)],[0,-YW,Z(EMAX)]].map(P); L.poly(x,m.flatMap(q=>[q[0],q[1]]),'rgba(79,208,138,.04)','rgba(79,208,138,.35)',1);
+    /* l'ion : une bille qui monte à l'étage atteint, puis retombe */
+    const Eb=SIM.excB?eV(SIM.excB.nu):0, qb=P([0,0,Z(Eb*SIM.exc)]);
+    it.push({d:qb[3]-.02,f:()=>{ L.glow(x,qb[0],qb[1],16,NICKEL,.35); L.sph(x,qb[0],qb[1],6,NICKEL);
+      if(SIM.vib>.25&&SIM.exc<.1&&!L.reduce) for(let k=0;k<3;k++){ x.beginPath(); for(let j=0;j<=10;j++){ const xx=qb[0]-14+k*14+Math.sin(j*1.3+t*14)*2, yy=qb[1]-10-j*1.6; j?x.lineTo(xx,yy):x.moveTo(xx,yy); } x.strokeStyle='rgba(255,181,71,'+(.6*SIM.vib)+')'; x.lineWidth=1; x.stroke(); } }});
+    /* photons à la hauteur de leur énergie */
+    SIM.ph.forEach(p=>{ if(p.E>EMAX) return; const px=p.x*XB/XMAX, q=P([px,p.oy*1.4,Z(p.E)]), q0=P([px,p.oy*1.4,0]), col=pure(p.l);
+      it.push({d:q[3],f:()=>{ L.line(x,q0[0],q0[1],q[0],q[1],L.rgba(col,.14),1); if(p.l<=750) L.glow(x,q[0],q[1],8,col,.45); L.sph(x,q[0],q[1],2.8*q[2],col); }}); });
+    it.sort((a,b)=>b.d-a.d); it.forEach(o=>o.f());
+    SIM.flash.forEach(f=>{ const q=P([0,0,Z(1239.84/f.l)]); L.glow(x,q[0],q[1],30*(1-f.t/.5),pure(f.l),.8*(1-f.t/.5)); });
+    L.tag(x,'repos',P([0,YW,0])[0]+6,P([0,YW,0])[1]+2,'left',C.muted);
+    /* ce qui ressort de la lumière blanche */
+    const sx=40, sw=280, sy=H-17; L.rr(x,0,H-42,W,42,0,'#0A1016');
+    L.txt(x,'ce qui ressort de l’arc-en-ciel',sx,H-33,'left',C.muted);
+    for(let l=380;l<750;l+=4){ const X=sx+(l-380)/370*sw, w_=4/370*sw+.6; L.rr(x,X,sy-4,w_,10,0,pure(l+2)); L.rr(x,X,sy-4,w_,10,0,'rgba(10,16,22,'+part(l+2).toFixed(3)+')'); }
+    L.txt(x,'400',sx+20/370*sw,sy+13,'center',C.muted); L.txt(x,'700 nm',sx+320/370*sw,sy+13,'center',C.muted);
+    L.rr(x,sx+sw+18,sy-6,44,18,6,teinte,'rgba(232,238,244,.6)',1); L.txt(x,'couleur',sx+sw+40,H-33,'center',C.muted);
+  }, VB.cv);
 }
 /* =====================================================================
    ÉTAPE 2 : maille (ou bloc de 27 mailles) CC ou CFC selon le métal et la température,
