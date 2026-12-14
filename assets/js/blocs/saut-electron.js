@@ -14,6 +14,7 @@ Labo.defineBloc('saut-electron',{
     el.innerHTML='<div class="panel">'+
       '<div class="view"><canvas style="aspect-ratio:400/330;cursor:grab;touch-action:none" aria-label="Atome d’hydrogène en 3D avec ses couches translucides ; la couche où se trouve l’électron est teintée de rouge ; des photons traversent l’atome, ceux de la bonne énergie font monter l’électron dans une couche plus haute, qui se teinte à son tour ; à droite les niveaux d’énergie, en bas le spectre reçu par l’écran"></canvas></div>'+
       '<div class="lc">'+
+        '<div class="seg" role="group" aria-label="Angle de vue" data-g="angle"><button type="button" data-v="coupe" aria-pressed="true">Vue en coupe</button><button type="button" data-v="3d" aria-pressed="false">Vue 3D</button></div>'+
         '<div class="seg" role="group" aria-label="Voir l’électron comme" data-g="vue"><button type="button" data-v="nuage" aria-pressed="true">Nuage</button><button type="button" data-v="points" aria-pressed="false">Points</button><button type="button" data-v="bohr" aria-pressed="false">Onde de Bohr</button></div>'+
         '<div class="seg" role="group" aria-label="Gaz d’hydrogène" data-g="gaz"><button type="button" data-v="1" aria-pressed="true">Gaz froid (n = 1)</button><button type="button" data-v="2" aria-pressed="false">Gaz chaud (n = 2)</button></div>'+
         '<div class="seg" role="group" aria-label="Lumière envoyée" data-g="lum"><button type="button" data-v="blanc" aria-pressed="true">Lumière blanche</button><button type="button" data-v="une" aria-pressed="false">Une couleur</button></div>'+
@@ -25,6 +26,7 @@ Labo.defineBloc('saut-electron',{
       '<div class="infobar"></div><div class="infobox" hidden></div></div>';
     const $=s=>el.querySelector(s), cv=el.querySelector('canvas'), cb=$('.caption b'), cs=$('.caption span');
     const INFO={
+      coupe:['La vue en coupe','On coupe l’atome en deux par un plan qui passe par le noyau, et on regarde ce plan de face. Chaque couche devient un anneau. En mode « Nuage », plus une zone est rouge, plus on a de chances d’y trouver l’électron (probabilité à cette distance du noyau, calculée pour toute la couche). On voit que l’électron de la couche 1 est tout près du noyau, celui de la couche 2 bien plus loin, sur un anneau large et flou : la couche n’est pas un trait, c’est une zone. Pendant un saut, la zone rouge glisse d’un anneau à l’autre en se balançant de haut en bas, au rythme de la lumière.'],
       couches:['Les couches de l’hydrogène','L’électron de l’hydrogène ne peut avoir que certaines énergies : E = −13,6 eV ÷ n², avec n = 1, 2, 3… Couche 1 : −13,6 eV ; couche 2 : −3,40 eV ; couche 3 : −1,51 eV. Plus n est grand, plus le nuage est loin du noyau : la sphère de chaque couche est dessinée au rayon de Bohr, n² × 0,053 nm. Ce n’est pas une surface où l’électron roule : le nuage déborde de part et d’autre. Une couche translucide sans rouge est une place libre, où l’électron pourrait aller.'],
       nuage:['Le nuage, une onde de probabilité','L’électron est décrit par une onde. Le carré de cette onde donne la probabilité de le trouver à chaque endroit : c’est la densité du nuage. Les couleurs rouge et bleu sont le signe de l’onde ; un signe négatif n’est pas une probabilité négative, c’est le carré qui compte. Dans une couche, la phase de l’onde tourne sans cesse (le nuage passe du rouge au bleu), mais la probabilité, elle, ne bouge pas : c’est un état stationnaire. Pendant un saut, l’électron est dans un mélange de deux couches : ce mélange se balance d’un côté à l’autre du noyau au rythme de la lumière. C’est comme ça que la lumière le pousse.'],
       points:['Que représente un point ?','Un endroit où on trouverait l’électron si on le cherchait à cet instant. Entre deux mesures, il n’a pas de position précise : il ne se « téléporte » pas, il est étalé sur tout son nuage. Les points sont tirés au hasard selon la vraie densité de la couche ; ils s’accumulent et dessinent le nuage. Quand l’électron change de couche, les nouveaux points tombent plus loin du noyau.'],
@@ -49,12 +51,13 @@ Labo.defineBloc('saut-electron',{
       let seed=97+n*31; const rnd=()=>{ seed=(seed*1664525+1013904223)>>>0; return seed/4294967296; };
       const tire=()=>{ const u=rnd(); let lo=0,hi=N-1; while(lo<hi){ const m=(lo+hi)>>1; if(cdf[m]<u) lo=m+1; else hi=m; } const r=(lo+rnd())*dr, z=2*rnd()-1, ph=2*Math.PI*rnd(), s=Math.sqrt(1-z*z); return [r*s*Math.cos(ph),r*s*Math.sin(ph),r*z]; };
       const pts=[]; for(let i=0;i<420;i++) pts.push(tire());
+      let pm=0; for(let i=0;i<N;i++) pm=Math.max(pm,P[i]); const Pn=new Float32Array(N); for(let i=0;i<N;i++) Pn[i]=P[i]/pm;
       const sph=[]; const M=n===1?60:90+n*30, ga=Math.PI*(3-Math.sqrt(5)); for(let i=0;i<M;i++){ const z=1-2*(i+.5)/M, s=Math.sqrt(1-z*z), ph=i*ga; sph.push([s*Math.cos(ph),s*Math.sin(ph),z]); }
-      COUCHE[n]={pts,sph,tire}; }
+      COUCHE[n]={pts,sph,tire,Pn,dr,N}; }
 
     /* ---------- vue 3D : rotation au doigt, projection ---------- */
     const V=L.setup(cv,400,330), cam={yaw:-.12,pitch:.38,yaw0:-.12,drag:null,user:false};
-    cv.addEventListener('pointerdown',e=>{ cam.drag=[e.clientX,e.clientY]; cam.user=true; cv.setPointerCapture(e.pointerId); cv.style.cursor='grabbing'; });
+    cv.addEventListener('pointerdown',e=>{ if(angle!=='3d') return; cam.drag=[e.clientX,e.clientY]; cam.user=true; cv.setPointerCapture(e.pointerId); cv.style.cursor='grabbing'; });
     cv.addEventListener('pointermove',e=>{ if(!cam.drag) return; cam.yaw+=(e.clientX-cam.drag[0])*.01; cam.pitch=clamp(cam.pitch+(e.clientY-cam.drag[1])*.01,-1.2,1.4); cam.drag=[e.clientX,e.clientY]; });
     ['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>{ cam.drag=null; cv.style.cursor='grab'; }));
     const CX=150, CY=138, S=4.5, F=90;
@@ -71,7 +74,7 @@ Labo.defineBloc('saut-electron',{
       return PURE[k]='#'+r.map(v=>('0'+Math.round(255*gam(v)).toString(16)).slice(-2)).join(''); };
 
     /* ---------- état ---------- */
-    let vue='nuage', g=1, lum='blanc', lam=656.5, play=true, t=0;
+    let angle='coupe', vue='nuage', g=1, lum='blanc', lam=656.5, play=true, t=0;
     let niv=1, tr=null, attente=0;            /* tr = {de,a,t,dur,lam,emis} */
     const occ=[0,1,0,0,0,0];                  /* teinte rouge de chaque couche (0 à 1) */
     let ph=[], em=[], flash=[], pts=[], tirage=0;
@@ -94,6 +97,7 @@ Labo.defineBloc('saut-electron',{
       sg.querySelectorAll('button').forEach(b=>b.onclick=()=>choisir(k,b.dataset.v)); });
     function choisir(k,v){ groupes[k].querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
       if(k==='vue'){ vue=v; pts=[]; }
+      if(k==='angle'){ angle=v; cv.style.cursor=v==='3d'?'grab':'default'; }
       if(k==='gaz'){ g=+v; if(raieCible(lam)===0&&lum==='une'){ lam=+lamT(g,g+1).toFixed(1); sl.value=lam; } majRaies(); reset(); majLam(); }
       if(k==='lum'){ lum=v; sl.disabled=v!=='une'; ph=[]; arr=[]; }
       legende(); }
@@ -126,32 +130,46 @@ Labo.defineBloc('saut-electron',{
       pts.forEach(q=>q.age+=dt); pts=pts.filter(q=>q.age<4);
     }
 
+    /* carte de la coupe : chance de trouver l'électron à chaque distance du noyau (densité radiale de la couche, normalisée) */
+    const RES=136, RA=31, off=document.createElement('canvas'); off.width=off.height=RES; const octx=off.getContext('2d'), img=octx.createImageData(RES,RES);
+    function carte(x,c0,dy){ const d=img.data, k=2*RA/RES;
+      for(let j=0;j<RES;j++) for(let i=0;i<RES;i++){ const X=(i+.5)*k-RA, Y=(j+.5)*k-RA-dy, r=Math.hypot(X,Y); let v=0;
+        for(let n=1;n<=NMAX;n++){ const o=occ[n]; if(o<.02) continue; const c=COUCHE[n], ii=Math.min(c.N-1,Math.floor(r/c.dr)); v+=o*c.Pn[ii]; }
+        v=Math.min(1,v)*(r>24?Math.max(0,1-(r-24)/7):1); const q=(j*RES+i)*4; d[q]=255; d[q+1]=Math.round(70+120*v*v); d[q+2]=Math.round(60+80*v*v); d[q+3]=Math.round(235*Math.pow(v,.7)); }
+      octx.putImageData(img,0,0); const sz=2*RA*S*c0[2]; x.save(); x.imageSmoothingEnabled=true; x.drawImage(off,c0[0]-sz/2,c0[1]-sz/2,sz,sz); x.restore(); }
     L.onFrame(dt=>{ step(dt); const x=V.ctx, W=400, H=330; V.base(); L.bgLab(x,W,H);
-      if(!cam.user&&!cam.drag&&!L.reduce) cam.yaw=cam.yaw0+.22*Math.sin(t*.25);
+      const cp_=angle==='coupe';
+      if(cp_){ cam.yaw+=(0-cam.yaw)*Math.min(1,dt*6); cam.pitch+=(Math.PI/2-cam.pitch)*Math.min(1,dt*6); }
+      else { if(cam.pitch>1.45) cam.pitch+=(.38-cam.pitch)*Math.min(1,dt*6); if(!cam.user&&!cam.drag&&!L.reduce) cam.yaw=cam.yaw0+.22*Math.sin(t*.25); }
+      const plat=cam.pitch>1.45;
       const items=[];
       /* balancement du mélange pendant un saut (le long de z, direction de vibration de la lumière) */
-      const mel=tr?Math.sin(Math.PI*clamp(tr.t/tr.dur,0,1)):0, bal=mel*Math.sin(t*26)*2.2;
+      const mel=tr?Math.sin(Math.PI*clamp(tr.t/tr.dur,0,1)):0, bal=mel*Math.sin(t*26)*2.2, bz=plat?0:bal, by=plat?bal:0;
       /* couches : sphères translucides en pointillés, teintées de rouge si l'électron y est */
       for(let n=1;n<=NMAX;n++){ const R=n*n, o=occ[n], c=COUCHE[n], q0=P([0,0,0]), rr_=R*S*q0[2];
         items.push({d:R+.5,f:()=>{ const gr=x.createRadialGradient(q0[0],q0[1],rr_*.55,q0[0],q0[1],rr_); gr.addColorStop(0,o>.05?L.rgba('#FF6A60',.04*o):'rgba(232,238,244,0)'); gr.addColorStop(.85,o>.05?L.rgba('#FF6A60',.05+.16*o):'rgba(232,238,244,.035)'); gr.addColorStop(1,o>.05?L.rgba('#FF7A70',.12+.3*o):'rgba(232,238,244,.09)');
           x.beginPath(); x.arc(q0[0],q0[1],rr_,0,7); x.fillStyle=gr; x.fill(); x.strokeStyle=o>.05?L.rgba('#FF7A70',.3+.5*o):'rgba(232,238,244,.22)'; x.lineWidth=1; x.stroke(); }});
+        if(plat){ items.push({d:-500,f:()=>{ const col=o>.3?'#FFB0A8':C.muted;
+          if(n===1){ const q1=P([-.7,-.7,0]), q2=P([-8,7,0]); L.lead(x,q1[0],q1[1],q2[0],q2[1]); L.txt(x,'n=1',q2[0]-2,q2[1]+5,'right',col,o>.3); }
+          else { const qq=P([-R*.71,-R*.71,0]); L.txt(x,'n='+n,qq[0]-3,qq[1]+5,'right',col,o>.3); } }}); continue; }
         c.sph.forEach(u=>{ const q=P([u[0]*R,u[1]*R,u[2]*R]); items.push({d:q[3],f:()=>{ const front=q[3]<0;
           x.fillStyle=o>.05?L.rgba('#FF7A70',(.3+.6*o)*(front?1:.4)):'rgba(232,238,244,'+(front?.45:.14)+')'; const s=(o>.05?1.9:1.5)*q[2]; x.fillRect(q[0]-s/2,q[1]-s/2,s,s); }}); }); }
       /* l'électron */
-      if(vue==='nuage'){ const phase=Math.cos(t*(L.reduce?0:2.2));
+      if(vue==='nuage'&&plat){ items.push({d:900,f:()=>carte(x,P([0,0,0]),by)}); }
+      else if(vue==='nuage'){ const phase=Math.cos(t*(L.reduce?0:2.2));
         for(let n=1;n<=NMAX;n++){ const o=occ[n]; if(o<.03) continue; const c=COUCHE[n];
-          c.pts.forEach((p,i)=>{ const q=P([p[0],p[1],p[2]+bal]); items.push({d:q[3],f:()=>{ const sgn=phase*(i%2?1:.9);
+          c.pts.forEach((p,i)=>{ const q=P([p[0],p[1]+by,p[2]+bz]); items.push({d:q[3],f:()=>{ const sgn=phase*(i%2?1:.9);
             x.fillStyle=L.rgba(sgn>=0?POS:NEG,.18+.5*o*Math.abs(phase)*.8+.1*o); const s=2*q[2]; x.fillRect(q[0]-s/2,q[1]-s/2,s,s); }}); }); } }
       else if(vue==='points'){ pts.forEach(q=>{ const a=1-q.age/4, pr=P(q.p); items.push({d:pr[3],f:()=>{ if(q.age<.25){ L.glow(x,pr[0],pr[1],10,ROUGE,.8*(1-q.age/.25)); L.sph(x,pr[0],pr[1],2.6,ROUGE); } else { x.fillStyle=L.rgba(ROUGE,.65*a); x.fillRect(pr[0]-1.2,pr[1]-1.2,2.4,2.4); } }}); }); }
       else { /* onde de Bohr : n longueurs d'onde sur le cercle de rayon n² a₀, dans le plan horizontal */
         const anneaux=tr?[[tr.de,1-L.ease(clamp(tr.t/tr.dur,0,1))],[tr.a,L.ease(clamp(tr.t/tr.dur,0,1))]]:[[niv,1]];
         anneaux.forEach(([n,a])=>{ if(a<.03) return; const R=n*n, A=Math.max(.6,R*.13), N=120, w=Math.cos(t*(L.reduce?0:3)), seg=[];
-          for(let i=0;i<=N;i++){ const f=i/N*2*Math.PI, v=Math.cos(n*f)*w; seg.push({q:P([(R+A*v)*Math.cos(f),(R+A*v)*Math.sin(f),bal*.3]),v}); }
+          for(let i=0;i<=N;i++){ const f=i/N*2*Math.PI, v=Math.cos(n*f)*w; seg.push({q:P([(R+A*v)*Math.cos(f),(R+A*v)*Math.sin(f)+by*.3,bz*.3]),v}); }
           for(let i=0;i<N;i++){ const s0=seg[i], s1=seg[i+1]; items.push({d:(s0.q[3]+s1.q[3])/2,f:()=>{ x.globalAlpha=a; L.line(x,s0.q[0],s0.q[1],s1.q[0],s1.q[1],(s0.v+s1.v)>=0?POS:NEG,2.2*s0.q[2]); x.globalAlpha=1; }}); }
-          const qt=P([0,0,R+1]); items.push({d:-999,f:()=>{ x.globalAlpha=a; L.tag(x,'2πr = '+n+' λ',qt[0],Math.max(14,qt[1]-12),'center',C.ink); x.globalAlpha=1; }}); }); }
+          const qt=plat?P([0,R+2.5,0]):P([0,0,R+1]); items.push({d:-999,f:()=>{ x.globalAlpha=a; L.tag(x,'2πr = '+n+' λ',qt[0],Math.max(14,qt[1]-12),'center',C.ink); x.globalAlpha=1; }}); }); }
       /* photons qui traversent */
       ph.forEach(p=>{ const q=P([p.x,p.oy,p.oz]); items.push({d:q[3],f:()=>{ const col=pure(p.l), per_=Math.min(p.l,700)/170;
-        x.beginPath(); for(let k=0;k<=22;k++){ const s=(k/22-.5)*8, env=Math.exp(-s*s*.12), qq=P([p.x+s,p.oy,p.oz+.9*env*Math.sin((s-p.x)*2*Math.PI/per_+p.ph)]); k?x.lineTo(qq[0],qq[1]):x.moveTo(qq[0],qq[1]); }
+        x.beginPath(); for(let k=0;k<=22;k++){ const s=(k/22-.5)*8, env=Math.exp(-s*s*.12), w_=.9*env*Math.sin((s-p.x)*2*Math.PI/per_+p.ph), qq=P([p.x+s,p.oy+(plat?w_:0),p.oz+(plat?0:w_)]); k?x.lineTo(qq[0],qq[1]):x.moveTo(qq[0],qq[1]); }
         x.strokeStyle=col; x.lineWidth=1.5; if(p.l<380) x.setLineDash([3,2]); x.stroke(); x.setLineDash([]); }}); });
       /* photons rendus par l'atome, dans une direction au hasard */
       em.forEach(e=>{ const c=[e.u[0]*e.d,e.u[1]*e.d,e.u[2]*e.d], q=P(c); items.push({d:q[3],f:()=>{ const col=pure(e.l), a=1-e.d/34; x.globalAlpha=a;
@@ -160,8 +178,8 @@ Labo.defineBloc('saut-electron',{
       items.sort((a,b)=>b.d-a.d); items.forEach(o=>o.f());
       const c0=P([0,0,0]); x.beginPath(); x.arc(c0[0],c0[1],1.8,0,7); x.fillStyle='#fff'; x.fill();
       flash.forEach(f=>L.glow(x,c0[0],c0[1],46*(1-f.t/.5),pure(f.l),.75*(1-f.t/.5)));
-      L.tag(x,'hydrogène · '+(vue==='nuage'?'nuage de la couche':vue==='points'?'endroits où on le trouverait':'ancien modèle de Bohr'),8,16,'left',C.ink);
-      L.tag(x,'couche rouge = électron dedans · rayons n² × 0,053 nm',8,38,'left','#FF9A90');
+      L.tag(x,(plat?'coupe · ':'hydrogène · ')+(vue==='nuage'?(plat?'rouge = chance d’y trouver l’électron':'nuage de la couche'):vue==='points'?'endroits où on le trouverait':'ancien modèle de Bohr'),8,16,'left',C.ink);
+      L.tag(x,'anneau rouge = couche de l’électron',8,38,'left','#FF9A90');
       /* niveaux d'énergie */
       const lx0=336, lx1=362, yE=e=>46+(-e)/RY*196;
       L.rr(x,292,24,106,232,8,'rgba(5,8,11,.55)');
