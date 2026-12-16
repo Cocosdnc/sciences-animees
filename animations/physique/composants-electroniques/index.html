@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Les composants électroniques, vus de l’intérieur · Sciences animées</title>
+<meta name="description" content="La résistance (des électrons qui bousculent le réseau), la bobine (l’inertie du courant), le condensateur (la mémoire d’une tension) et le fil électrique (ce qui dérive lentement, ce qui se propage vite) : ce qui se passe réellement dans chacun, avec une analogie pour la bobine et le condensateur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/css/base.css">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<meta name="theme-color" content="#090D12">
+<link rel="icon" href="../../../assets/app/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/app/icone-180.png">
+<script src="../../../assets/js/app.js" defer></script>
+</head>
+<body>
+<div class="topbar"><a class="brand" href="../../../"><i></i>Sciences animées</a><nav><a href="../../../#catalogue">Animations</a><a href="../../../carte.html">Carte des notions</a><a href="../../../blocs/">Modèles</a></nav></div>
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Physique · électricité</div>
+    <h1>Les composants électroniques, vus de l’intérieur</h1>
+    <p class="lead">Une résistance, une bobine, un condensateur, un simple fil : quatre objets qu’on dessine en deux traits sur un schéma, mais qui font chacun quelque chose de bien réel. On va regarder ce qui se passe vraiment dedans, pas juste la formule qui les décrit.</p>
+  </header>
+
+  <section id="resistance">
+    <div class="step">Dissiper</div>
+    <h2>La résistance : des électrons qui bousculent le réseau</h2>
+    <p class="note">Règle la tension et la « densité » du matériau, et regarde les électrons percuter les ions du métal : chaque choc transmet un peu d’énergie, c’est l’effet Joule.</p>
+    <div data-bloc="resistance-electrique"></div>
+    <p class="sources">Sources : résistivité du cuivre (1,68 × 10⁻⁸ Ω·m à 20 °C) et vitesse de dérive typique (inférieure à 1 mm/s pour un fil domestique parcouru par quelques ampères) : P. Pérez, R. Carles, R. Fleckinger, <i>Électromagnétisme : fondements et applications</i>, Dunod.</p>
+  </section>
+
+  <section id="bobine">
+    <div class="step">S’opposer à un changement de courant</div>
+    <h2>La bobine : l’inertie du courant</h2>
+    <p class="note">Monte le courant visé, puis coupe brutalement le circuit : la tension aux bornes de la bobine s’envole un instant. Compare avec l’analogie de la roue à aubes, et sa limite.</p>
+    <div data-bloc="bobine-inductance"></div>
+    <p class="sources">Sources : loi de Faraday et énergie ½Li² d’une bobine, ordre de grandeur L ≈ 0,1 H pour une bobine de relais : P. Pérez et al., <i>Électromagnétisme : fondements et applications</i>, Dunod, chapitre sur les régimes transitoires.</p>
+  </section>
+
+  <section id="condensateur">
+    <div class="step">S’opposer à un changement de tension</div>
+    <h2>Le condensateur : la mémoire d’une tension</h2>
+    <p class="note">Monte la tension visée : le courant fait un à-coup pendant que les charges s’accumulent, puis retombe à zéro une fois chargé. Puis essaie le court-circuit brutal.</p>
+    <div data-bloc="condensateur-capacite"></div>
+    <p class="sources">Sources : relation Q = Cu, énergie ½Cu² et courant de charge i = C·du/dt : P. Pérez et al., <i>Électromagnétisme : fondements et applications</i>, Dunod, chapitre sur les régimes transitoires.</p>
+  </section>
+
+  <section id="fil">
+    <div class="step">Et le fil qui les relie</div>
+    <h2>Le fil électrique : ce qui dérive, ce qui se propage</h2>
+    <p class="note">D’abord, la dérive (très lente) des électrons contre la propagation (très rapide) de l’énergie. Ensuite, où vit le champ électromagnétique selon qu’un câble est nu ou blindé.</p>
+    <div data-bloc="fil-electrique"></div>
+    <p class="sources">Sources : vitesse de dérive des électrons dans un conducteur et vitesse de propagation d’une onde guidée (environ 2c/3 dans un câble coaxial usuel, selon le diélectrique) : R. P. Feynman, R. B. Leighton, M. Sands, <i>Lectures on Physics</i>, vol. II, chapitres sur les conducteurs et les lignes de transmission.</p>
+  </section>
+
+  <section id="retenir">
+    <div class="step">À retenir</div>
+    <h2>Ce que fait chaque composant</h2>
+    <ul class="retenir">
+      <li><b>Résistance :</b> dissipe de l’énergie en chaleur, proportionnellement au carré du courant. Elle ne retarde rien : son courant suit sa tension instantanément.</li>
+      <li><b>Bobine :</b> s’oppose à tout changement brusque du courant (un champ magnétique à construire ou détruire coûte du temps), quitte à produire une surtension si on la coupe trop vite.</li>
+      <li><b>Condensateur :</b> s’oppose à tout changement brusque de la tension (il faut amener ou retirer des charges), avec un appel de courant pendant la transition.</li>
+      <li><b>Fil :</b> ce qui se déplace lentement, ce sont les électrons ; ce qui porte l’énergie quasi instantanément, c’est le champ qui l’entoure — et un blindage décide si ce champ reste confiné ou s’étale.</li>
+    </ul>
+    <p class="note">La suite logique : en courant alternatif, la bobine et le condensateur déphasent la tension et le courant chacun à sa façon, et un réseau électrique doit composer avec ça — <a href="../puissance-reseaux/">voir la page sur la puissance active, réactive et apparente</a>.</p>
+  </section>
+</div>
+<script src="../../../assets/js/labo.js"></script>
+<script src="../../../assets/js/blocs/resistance-electrique.js"></script>
+<script src="../../../assets/js/blocs/bobine-inductance.js"></script>
+<script src="../../../assets/js/blocs/condensateur-capacite.js"></script>
+<script src="../../../assets/js/blocs/fil-electrique.js"></script>
+<script>Labo.mountBlocs();</script>
+<script src="../../../assets/js/retouche.js" defer></script>
+</body>
+</html>

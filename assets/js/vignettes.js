@@ -97,5 +97,23 @@ window.VIGNETTES={
 <path d="M200 60 L236 30 M200 60 L236 90" stroke="#E3B341" stroke-opacity=".6" stroke-width="1.2" fill="none"/>
 <rect x="240" y="14" width="7" height="92" rx="2" fill="#6E7883"/>
 <circle cx="244" cy="30" r="5" fill="#E8EEF4"/><circle cx="244" cy="90" r="5" fill="#E8EEF4"/>
-<g fill="#E8EEF4" fill-opacity=".7"><circle cx="262" cy="28" r="1.6"/><circle cx="268" cy="32" r="1.6"/><circle cx="264" cy="88" r="1.6"/><circle cx="270" cy="92" r="1.6"/></g></svg>`
+<g fill="#E8EEF4" fill-opacity=".7"><circle cx="262" cy="28" r="1.6"/><circle cx="268" cy="32" r="1.6"/><circle cx="264" cy="88" r="1.6"/><circle cx="270" cy="92" r="1.6"/></g></svg>`,
+/* composants électroniques : résistance (zigzag), bobine (spires), condensateur (plaques), reliés par un fil avec des électrons */
+'composants-electroniques':`<svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><radialGradient id="cp1"><stop offset="0" stop-color="#FF8A80"/><stop offset="1" stop-color="#FF3D33" stop-opacity="0"/></radialGradient></defs>
+<path d="M18 60 H54 M98 60 H122 M178 60 H206 M254 60 H282" stroke="#9AA6B2" stroke-width="2.4" fill="none"/>
+<path d="M54 60 L62 42 L70 78 L78 42 L86 78 L98 60" stroke="#9AA6B2" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+<g fill="none" stroke="#5AA9FF" stroke-width="2.2"><ellipse cx="134" cy="60" rx="9" ry="17"/><ellipse cx="150" cy="60" rx="9" ry="17"/><ellipse cx="166" cy="60" rx="9" ry="17"/></g>
+<path d="M206 36 V84" stroke="#E3B341" stroke-width="4"/><path d="M226 36 V84" stroke="#3FD4A8" stroke-width="4"/>
+<g fill="#FF4A40"><circle cx="34" cy="60" r="18" fill="url(#cp1)"/><circle cx="34" cy="60" r="3.2"/>
+<circle cx="266" cy="60" r="18" fill="url(#cp1)"/><circle cx="266" cy="60" r="3.2"/></g></svg>`,
+/* puissance réseaux : le triangle des puissances, P (or), Q (bleu), S (rouge) en hypoténuse */
+'puissance-reseaux':`<svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path d="M70 96 H250" stroke="#9AA6B2" stroke-opacity=".3" stroke-width="1.2"/>
+<path d="M70 96 V24" stroke="#9AA6B2" stroke-opacity=".3" stroke-width="1.2"/>
+<path d="M70 96 H200" stroke="#E3B341" stroke-width="5" stroke-linecap="round"/>
+<path d="M200 96 V38" stroke="#5AA9FF" stroke-width="5" stroke-linecap="round"/>
+<path d="M70 96 L200 38" stroke="#FF3D33" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M200 38 l-13 2 l6 12 z" fill="#FF3D33"/>
+<path d="M70 70 A26 26 0 0 1 90 82" fill="none" stroke="#E8EEF4" stroke-opacity=".5" stroke-width="1.4"/></svg>`
 };

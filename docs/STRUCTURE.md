@@ -58,6 +58,18 @@
 - Sections (ancres utilisables dans `notions.js`) : `#usages` À quoi sert le nickel dans les alliages · `#images` Le nickel, du minerai vert au métal gris · `#vert` Pourquoi l’ion nickel est vert · `#austenite` Fer en cube centré, nickel en cube à faces centrées · `#glissement` Un plan d’oranges qui glisse sur un autre · `#froid` Pourquoi l’acier ordinaire casse au froid, et pas l’inox · `#retenir` Ce que fait le nickel
 - Modèles utilisés : `saut-electron`
 
+### Les composants électroniques, vus de l’intérieur  (`composants-electroniques`)
+- Domaine : physique · niveaux : collège, lycée, supérieur · ajout : 2026-12-16
+- Dossier : `animations/physique/composants-electroniques/index.html`
+- Sections (ancres utilisables dans `notions.js`) : `#resistance` La résistance : des électrons qui bousculent le réseau · `#bobine` La bobine : l’inertie du courant · `#condensateur` Le condensateur : la mémoire d’une tension · `#fil` Le fil électrique : ce qui dérive, ce qui se propage · `#retenir` Ce que fait chaque composant
+- Modèles utilisés : `resistance-electrique`, `bobine-inductance`, `condensateur-capacite`, `fil-electrique`
+
+### Puissance active, réactive, apparente : le déphasage dans un réseau électrique  (`puissance-reseaux`)
+- Domaine : physique · niveaux : lycée, supérieur · ajout : 2026-12-16
+- Dossier : `animations/physique/puissance-reseaux/index.html`
+- Sections (ancres utilisables dans `notions.js`) : `#dephasage` Deux comportements qui vont se combiner · `#circuit` Une charge inductive, un condensateur en parallèle · `#triangle` Le triangle des puissances : active, réactive, apparente · `#compensation` Le vrai coût d’un mauvais cos φ · `#retenir` Ce qu’il faut garder de ce déphasage
+- Modèles utilisés : `bobine-inductance`, `condensateur-capacite`
+
 ## Modèles réutilisables (blocs)
 | id | titre | domaines | fichier | utilisé par |
 |---|---|---|---|---|
@@ -81,6 +93,10 @@
 | `arc-en-ciel` | L’arc-en-ciel : une goutte de pluie, une goutte de nuage | physique | `assets/js/blocs/arc-en-ciel.js` | `ciel-et-diffusion` |
 | `cones-sensibilite` | Les trois sortes de cônes | biologie, physique | `assets/js/blocs/cones-sensibilite.js` | `oeil-cones` |
 | `test-cones` | Test : une boule blanche éclairée en bleu, en vert, en rouge | biologie, physique | `assets/js/blocs/test-cones.js` | `oeil-cones` |
+| `resistance-electrique` | La résistance : des électrons qui bousculent le réseau | physique | `assets/js/blocs/resistance-electrique.js` | `composants-electroniques` |
+| `bobine-inductance` | La bobine : pourquoi le courant traîne, et la surtension à la coupure | physique | `assets/js/blocs/bobine-inductance.js` | `composants-electroniques`, `puissance-reseaux` |
+| `condensateur-capacite` | Le condensateur : la mémoire d’une tension | physique | `assets/js/blocs/condensateur-capacite.js` | `composants-electroniques`, `puissance-reseaux` |
+| `fil-electrique` | Le fil électrique : ce qui dérive, ce qui se propage | physique | `assets/js/blocs/fil-electrique.js` | `composants-electroniques` |
 
 ## Carte des notions (domaine › thème › sous-thème › notion)
 ### Physique (`physique`)
@@ -109,7 +125,7 @@
   - `onde-stationnaire` Ondes stationnaires — 2 ressources
   - `oscillateurs-couples` Oscillateurs couplés — 1 ressource
   - `interferences` Interférences — **à venir** · 2 applications
-- `electricite` Électricité — 5 ressources
+- `electricite` Électricité — 16 ressources
   - `tension-acceleration` Tension et accélération des électrons — 1 ressource
   - `semi-conducteurs` Semi-conducteurs — 3 ressources
     - `dopage` Dopage n et p — 1 ressource
@@ -118,6 +134,15 @@
   - `applications-electricite` Applications — application
     - `diode` Diodes électroluminescentes et laser — application
     - `tube-cathodique` Canon à électrons — application
+  - `composants-passifs` Composants passifs : R, L, C — 6 ressources
+    - `resistance` La résistance — 2 ressources
+    - `bobine` La bobine et l’inductance — 2 ressources · 1 application
+    - `condensateur` Le condensateur et la capacité — 2 ressources · 1 application
+  - `fil-electrique` Le fil électrique — 2 ressources
+  - `puissance-alternatif` Puissance en régime alternatif — 3 ressources
+    - `dephasage-bobine-condensateur` Le déphasage dans un circuit réel — 1 ressource
+    - `triangle-puissances` Le triangle des puissances — 1 ressource
+    - `compensation-reactive` Compenser l’énergie réactive — 1 ressource
 - `forces-contact` Forces et contact — 5 ressources
   - `contact-atomes` Pourquoi deux objets se touchent sans se traverser — 2 ressources
   - `adhesion` Coller ou se repousser — 2 ressources
@@ -184,4 +209,4 @@
 - `sinus` Fonctions sinus et ondes (sous `fonctions`) : La forme de toutes les ondes, et leurs additions.
 - `exponentielle` Exponentielle (sous `fonctions`) : Ce qui décroît en gardant la même proportion : nuages électroniques, absorption.
 
-_9 animations · 20 modèles · 82 notions · 60 liens._
+_11 animations · 24 modèles · 91 notions · 66 liens._

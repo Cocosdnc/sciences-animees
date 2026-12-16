@@ -10,7 +10,7 @@
      même si elle a des applications.
    - liens : [idA, idB, 'nature du lien'] : relations transversales, souvent entre domaines.
    Les domaines eux-mêmes sont définis dans catalogue.js. */
-const D='diode-laser', AEL='atome-et-liaisons', TA='toucher-atomes', AL='alliage', VL='vitesse-lumiere', CD='ciel-et-diffusion', OC='oeil-cones', NQ='nombres-quantiques', NI='nickel';
+const D='diode-laser', AEL='atome-et-liaisons', TA='toucher-atomes', AL='alliage', VL='vitesse-lumiere', CD='ciel-et-diffusion', OC='oeil-cones', NQ='nombres-quantiques', NI='nickel', CE='composants-electroniques', PR='puissance-reseaux';
 window.NOTIONS={
   noeuds:[
     /* ================= PHYSIQUE ================= */
@@ -75,6 +75,24 @@ window.NOTIONS={
          ressources:[]},
         {id:'tube-cathodique', titre:'Canon à électrons', parent:'applications-electricite', application:true, resume:'Un filament chaud et une tension : le faisceau des anciennes télévisions et des microscopes électroniques.',
          ressources:[{type:'animation',id:AEL,ancre:'atomeseul',titre:'Le canon à électrons, vu de près'}]},
+      {id:'composants-passifs', titre:'Composants passifs : R, L, C', parent:'electricite', resume:'Ce qui se passe vraiment dans une résistance, une bobine et un condensateur.'},
+        {id:'resistance', titre:'La résistance', parent:'composants-passifs', resume:'Des électrons qui dérivent percutent les ions du réseau : chaque choc transmet de l’énergie, c’est l’effet Joule.',
+         ressources:[{type:'animation',id:CE,ancre:'resistance',titre:'La résistance : des électrons qui bousculent le réseau'},{type:'bloc',id:'resistance-electrique'}]},
+        {id:'bobine', titre:'La bobine et l’inductance', parent:'composants-passifs', resume:'Une bobine s’oppose à tout changement du courant qui la traverse, par la loi de Faraday : u_L = L × di/dt.',
+         ressources:[{type:'animation',id:CE,ancre:'bobine',titre:'La bobine : l’inertie du courant'},{type:'bloc',id:'bobine-inductance'}],
+         applications:[{type:'animation',id:PR,ancre:'dephasage',titre:'Rappel avant le circuit réel'}]},
+        {id:'condensateur', titre:'Le condensateur et la capacité', parent:'composants-passifs', resume:'Un condensateur s’oppose à tout changement de la tension à ses bornes : i = C × du/dt.',
+         ressources:[{type:'animation',id:CE,ancre:'condensateur',titre:'Le condensateur : la mémoire d’une tension'},{type:'bloc',id:'condensateur-capacite'}],
+         applications:[{type:'animation',id:PR,ancre:'dephasage',titre:'Rappel avant le circuit réel'}]},
+      {id:'fil-electrique', titre:'Le fil électrique', parent:'electricite', resume:'La dérive très lente des électrons contre la propagation quasi instantanée de l’énergie par le champ qui entoure le fil.',
+       ressources:[{type:'animation',id:CE,ancre:'fil',titre:'Le fil électrique : ce qui dérive, ce qui se propage'},{type:'bloc',id:'fil-electrique'}]},
+      {id:'puissance-alternatif', titre:'Puissance en régime alternatif', parent:'electricite', resume:'Comment le déphasage entre tension et courant se traduit en puissances active, réactive et apparente.'},
+        {id:'dephasage-bobine-condensateur', titre:'Le déphasage dans un circuit réel', parent:'puissance-alternatif', resume:'Une charge inductive et un condensateur de compensation en parallèle : le courant de ligne change de phase sans toucher au courant de la charge.',
+         ressources:[{type:'animation',id:PR,ancre:'circuit',titre:'Le circuit réel : charge et compensation'}]},
+        {id:'triangle-puissances', titre:'Le triangle des puissances', parent:'puissance-alternatif', resume:'P (watts, actif), Q (volt-ampères réactifs) et S (volt-ampères, apparent) : S² = P² + Q².',
+         ressources:[{type:'animation',id:PR,ancre:'triangle',titre:'Le triangle des puissances'}]},
+        {id:'compensation-reactive', titre:'Compenser l’énergie réactive', parent:'puissance-alternatif', resume:'Un condensateur en parallèle réduit le courant de ligne sans rien changer à la puissance utile : c’est ce que facture Enedis au-delà d’un certain seuil.',
+         ressources:[{type:'animation',id:PR,ancre:'compensation',titre:'Pourquoi on compense'}]},
     {id:'forces-contact', titre:'Forces et contact', parent:'physique', resume:'Ce qui se passe quand deux objets se touchent et se poussent.'},
       {id:'contact-atomes', titre:'Pourquoi deux objets se touchent sans se traverser', parent:'forces-contact', resume:'Les nuages d’électrons des deux surfaces se repoussent vers 0,3 à 0,4 nm entre noyaux : c’est ça, toucher.',
        ressources:[{type:'animation',id:TA,ancre:'deux-atomes',titre:'Deux atomes qui s’approchent'},{type:'animation',id:TA,ancre:'surfaces',titre:'Le doigt qui appuie, atome par atome'}]},
@@ -222,6 +240,12 @@ window.NOTIONS={
     ['nq-adresse','pauli','jamais les quatre mêmes nombres'],
     ['nq-spin','pauli','deux spins par case'],
     ['nq-spin','valence','l’électron célibataire de la couche externe'],
-    ['nq-m','nq-l','m dépend de l']
+    ['nq-m','nq-l','m dépend de l'],
+    ['bobine','condensateur','comportements opposés, en dualité'],
+    ['dephasage-bobine-condensateur','bobine','le retard du courant de la charge'],
+    ['dephasage-bobine-condensateur','condensateur','le courant qui compense ce retard'],
+    ['triangle-puissances','dephasage-bobine-condensateur','P et Q sont U fois les courants du circuit'],
+    ['compensation-reactive','triangle-puissances','moins de Q, S se rapproche de P'],
+    ['fil-electrique','propagation','l’énergie se propage par le champ, à une vitesse proche de c']
   ]
 };

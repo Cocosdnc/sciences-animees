@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Puissance active, réactive, apparente : le déphasage dans un réseau électrique · Sciences animées</title>
+<meta name="description" content="Pourquoi une bobine et un condensateur déphasent ensemble la tension et le courant dans un réseau, comment ça se traduit en puissance active (W), réactive (var) et apparente (VA), et pourquoi on compense avec des condensateurs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/css/base.css">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<meta name="theme-color" content="#090D12">
+<link rel="icon" href="../../../assets/app/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/app/icone-180.png">
+<script src="../../../assets/js/app.js" defer></script>
+<style>
+.retenir{margin:0;padding-left:1.2em;max-width:66ch;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.retenir b{color:var(--ink)}
+.pr-chiffres{display:flex;flex-wrap:wrap;gap:8px 18px;font:12px/1.4 "IBM Plex Mono",ui-monospace,monospace;color:var(--muted);margin:10px 0 0}
+.pr-chiffres b{color:var(--ink);font-weight:500}
+</style>
+</head>
+<body>
+<div class="topbar"><a class="brand" href="../../../"><i></i>Sciences animées</a><nav><a href="../../../#catalogue">Animations</a><a href="../../../carte.html">Carte des notions</a><a href="../../../blocs/">Modèles</a></nav></div>
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Physique · électricité</div>
+    <h1>Puissance active, réactive, apparente : le déphasage dans un réseau électrique</h1>
+    <p class="lead">Une bobine retarde le courant, un condensateur l’avance : dans un réseau alternatif, les deux se combinent, et ce déphasage a un prix. On va voir comment il se construit, comment il se compense, et ce qu’il coûte vraiment.</p>
+  </header>
+
+  <section id="dephasage">
+    <div class="step">Rappel</div>
+    <h2>Deux comportements qui vont se combiner</h2>
+    <p class="note">Une charge industrielle typique (moteur, transformateur) se comporte comme une résistance en série avec une bobine : elle consomme un courant qui traîne derrière la tension. Un condensateur fait l’inverse. Ce sont ces deux animations, déjà rencontrées sur la page composants électroniques, qui vont se retrouver côte à côte dans le circuit plus bas.</p>
+    <div data-bloc="bobine-inductance"></div>
+    <div data-bloc="condensateur-capacite"></div>
+  </section>
+
+  <section id="circuit">
+    <div class="step">Le circuit réel</div>
+    <h2>Une charge inductive, un condensateur en parallèle</h2>
+    <p class="note">Règle le déphasage de la charge (typique d’un moteur mal compensé) et le taux de compensation, et regarde le courant de ligne — celui que voit le réseau — changer de phase par rapport à la tension, pendant que le courant de la charge, lui, ne bouge pas.</p>
+    <div class="panel">
+      <div class="view"><canvas id="prCv1" style="aspect-ratio:400/290" aria-label="Un circuit avec une charge R+L et un condensateur de compensation en parallèle, et le diagramme vectoriel des courants"></canvas></div>
+      <div class="lc">
+        <label class="slider"><span>Déphasage de la charge (φ)</span><input id="prPhi" type="range" min="5" max="85" value="37"><strong id="prPhiV">37°</strong></label>
+        <label class="slider"><span>Compensation par condensateur</span><input id="prComp" type="range" min="0" max="100" value="0"><strong id="prCompV">0 %</strong></label>
+      </div>
+      <div class="caption"><b></b><span></span></div>
+      <p class="pr-chiffres" id="prChiffres1"></p>
+      <div class="infobar" id="prBar1"></div><div class="infobox" id="prBox1" hidden></div>
+    </div>
+    <p class="sources">Sources : addition vectorielle des courants en régime sinusoïdal (loi des nœuds en complexes), compensation du courant réactif par condensateur en parallèle : P. Pérez et al., <i>Électromagnétisme : fondements et applications</i>, Dunod, chapitre sur les régimes sinusoïdaux forcés.</p>
+  </section>
+
+  <section id="triangle">
+    <div class="step">Ce que ça coûte vraiment</div>
+    <h2>Le triangle des puissances : active, réactive, apparente</h2>
+    <p class="note">La puissance active P (en watts) est celle qui travaille vraiment — elle ne dépend que de la charge, pas de la compensation. La puissance réactive Q (en volt-ampères réactifs, var) ne fait aucun travail mais occupe quand même les câbles et les transformateurs. La puissance apparente S = P + Q (en volt-ampères, VA) est celle que le réseau doit réellement fournir.</p>
+    <div class="panel">
+      <div class="view"><canvas id="prCv2" style="aspect-ratio:400/260" aria-label="Le triangle des puissances active, réactive et apparente, avant et après compensation"></canvas></div>
+      <div class="caption"><b></b><span></span></div>
+      <p class="pr-chiffres" id="prChiffres2"></p>
+      <div class="infobar" id="prBar2"></div><div class="infobox" id="prBox2" hidden></div>
+    </div>
+  </section>
+
+  <section id="compensation">
+    <div class="step">Pourquoi on compense</div>
+    <h2>Le vrai coût d’un mauvais cos φ</h2>
+    <p class="note">Faire circuler du courant réactif n’est pas gratuit : il échauffe les câbles et occupe des transformateurs exactement comme du courant utile, sans produire aucun travail. En France, Enedis facture une pénalité d’énergie réactive aux clients professionnels dès que leur consommation dépasse une tangente φ de 0,4, soit un cos φ inférieur à environ 0,928. C’est pour rester sous ce seuil — et pour ne pas surdimensionner inutilement l’installation — qu’une usine installe des batteries de condensateurs : l’investissement est unique, la pénalité sinon se paie chaque mois.</p>
+    <p class="note">Essaie de remonter la compensation à 100 % dans le circuit plus haut : le courant de ligne rejoint presque le courant utile à lui seul, pour exactement la même puissance active fournie à la charge.</p>
+    <p class="sources">Sources : seuil de facturation de l’énergie réactive par Enedis (tan φ &gt; 0,4, soit cos φ &lt; 0,928) dans le cadre du TURPE (tarif d’utilisation des réseaux publics d’électricité) : barème Enedis et synthèses professionnelles du secteur.</p>
+  </section>
+
+  <section id="retenir">
+    <div class="step">À retenir</div>
+    <h2>Ce qu’il faut garder de ce déphasage</h2>
+    <ul class="retenir">
+      <li><b>La puissance active P (W)</b> est celle qui travaille réellement (chaleur, mouvement, lumière). Elle ne dépend que de la charge.</li>
+      <li><b>La puissance réactive Q (var)</b> est un aller-retour d’énergie entre le réseau et les champs magnétique (bobine) ou électrique (condensateur) de la charge : elle ne produit rien, mais elle occupe les câbles.</li>
+      <li><b>La puissance apparente S (VA) = celle que le réseau doit vraiment fournir</b>, P et Q combinées. C’est elle qui dimensionne les câbles, les transformateurs, et le courant réellement appelé.</li>
+      <li><b>Compenser</b> avec un condensateur ne change rien à P : ça annule une partie de Q, donc ça rapproche S de P, et ça réduit d’autant le courant de ligne.</li>
+    </ul>
+  </section>
+</div>
+
+<script src="../../../assets/js/labo.js"></script>
+<script src="../../../assets/js/blocs/bobine-inductance.js"></script>
+<script src="../../../assets/js/blocs/condensateur-capacite.js"></script>
+<script>Labo.mountBlocs();
+(function(){
+  const L=Labo, C=L.C, U=230, Icharge=20; /* tension secteur et courant de charge choisis réalistes mais fixes, pour isoler l'effet du déphasage */
+  let phi=37*Math.PI/180, comp=0;
+  const phiR=document.getElementById('prPhi'), phiV=document.getElementById('prPhiV'), compR=document.getElementById('prComp'), compV=document.getElementById('prCompV');
+  phiR.oninput=e=>{ phi=+e.target.value*Math.PI/180; phiV.textContent=e.target.value+'°'; maj(); };
+  compR.oninput=e=>{ comp=+e.target.value/100; compV.textContent=e.target.value+' %'; maj(); };
+  function calc(){
+    const P=U*Icharge*Math.cos(phi), Qch=U*Icharge*Math.sin(phi), Qc=comp*Qch, Qline=Qch-Qc,
+      Sline=Math.sqrt(P*P+Qline*Qline), Iline=Sline/U, Ic=Qc/U, cosLigne=Sline>1?P/Sline:1;
+    return {P,Qch,Qc,Qline,Sline,Iline,Ic,cosLigne};
+  }
+  function fmt(v,u){ return (v/1000).toLocaleString('fr-FR',{maximumFractionDigits:2})+' k'+u; }
+  const INFO1={
+    nœuds:['Pourquoi les courants s’additionnent comme des vecteurs','À chaque instant, le courant qui entre dans le nœud où se rejoignent la charge et le condensateur doit en ressortir : c’est la loi des nœuds. En régime sinusoïdal, deux courants de même fréquence mais déphasés ne s’additionnent pas comme de simples nombres mais comme des vecteurs (ou des nombres complexes) : c’est pour ça que le courant de ligne peut être plus petit que la somme des deux courants pris séparément.'],
+    independance:['Pourquoi le courant de la charge ne bouge pas','Le condensateur de compensation est branché en parallèle de la charge, pas en série : il ne change rien à la tension ni au courant qui traversent réellement le moteur. Il fournit juste, localement, le courant réactif que la charge réclamait auparavant au réseau.'],
+    simplif:['Ce qui est simplifié','Le courant de la charge est fixé ici à 20 A quelle que soit sa phase, pour isoler l’effet du déphasage : dans un vrai moteur, l’amplitude du courant dépend aussi un peu du point de fonctionnement. La tension 230 V est celle du réseau domestique ; une installation industrielle compensée fonctionne souvent en triphasé, avec le même principe.']
+  };
+  L.infoBar(document.getElementById('prBar1'),document.getElementById('prBox1'),['nœuds','independance','simplif'],INFO1);
+  const INFO2={
+    triangle:['Pourquoi un triangle rectangle','P et Q jouent le rôle des deux côtés de l’angle droit, et S celui de l’hypoténuse : c’est le théorème de Pythagore appliqué aux puissances, S² = P² + Q², qui reflète directement l’addition vectorielle des courants vue dans le circuit ci-dessus (tout est juste multiplié par la tension U).'],
+    unites:['Pourquoi des unités différentes pour une même « énergie »','P, Q et S ont toutes la dimension d’une puissance, mais on les nomme différemment pour rappeler ce qu’elles font : watt (W) pour un vrai travail, volt-ampère réactif (var) pour un aller-retour d’énergie sans travail, volt-ampère (VA) pour la capacité totale que le réseau doit fournir.'],
+    simplif:['Ce qui est simplifié','Le triangle grisé en arrière-plan montre la situation sans aucune compensation (Q = Q de la charge) à titre de comparaison ; en réalité S ne peut jamais dépasser le S de la charge seule, puisque la compensation ne fait que retirer du courant réactif, jamais en ajouter.']
+  };
+  L.infoBar(document.getElementById('prBar2'),document.getElementById('prBox2'),['triangle','unites','simplif'],INFO2);
+
+  const cap1=()=>{ const r=calc(), b=document.querySelector('#circuit .caption b'), s=document.querySelector('#circuit .caption span'), ch=document.getElementById('prChiffres1');
+    b.textContent='Courant de ligne : '+r.Iline.toFixed(1)+' A, au lieu de '+Icharge+' A pour la charge seule';
+    s.textContent=comp<0.02?'Sans compensation, le réseau doit fournir tout le courant réactif de la charge en plus de son courant utile.':'Le condensateur fournit localement '+r.Ic.toFixed(1)+' A réactifs : le réseau en a d’autant moins à transporter.';
+    ch.innerHTML='<b>I charge</b> '+Icharge.toFixed(1)+' A &nbsp; <b>I condensateur</b> '+r.Ic.toFixed(1)+' A &nbsp; <b>I ligne</b> '+r.Iline.toFixed(1)+' A'; };
+  const cap2=()=>{ const r=calc(), b=document.querySelector('#triangle .caption b'), s=document.querySelector('#triangle .caption span'), ch=document.getElementById('prChiffres2');
+    b.textContent='cos φ côté réseau : '+r.cosLigne.toFixed(2)+(r.cosLigne>0.92?' (sous le seuil de pénalité Enedis)':' (au-dessus du seuil de pénalité Enedis)');
+    s.textContent='P ne change pas avec la compensation ; seul Q diminue, donc S se rapproche de P.';
+    ch.innerHTML='<b>P</b> '+fmt(r.P,'W')+' &nbsp; <b>Q</b> '+fmt(r.Qline,'var')+' &nbsp; <b>S</b> '+fmt(r.Sline,'VA'); };
+  cap1(); cap2();
+  const maj=()=>{ cap1(); cap2(); };
+
+  /* ===== vue 1 : circuit + diagramme vectoriel des courants ===== */
+  const V1=L.setup('prCv1',400,290);
+  let t1=0, flow=0;
+  L.onFrame(dt=>{ t1+=dt; const r=calc(), x=V1.ctx; V1.base(); L.bgLab(x,400,290);
+    const top=56,bot=224,xs=50,xa=150,xb=260,xr=300;
+    flow+=dt*60*0.12;
+    /* alimentation */
+    x.beginPath(); x.arc(xs,140,16,0,6.3); x.strokeStyle=C.metal; x.lineWidth=1.6; x.stroke();
+    x.beginPath(); x.moveTo(xs-8,140); x.quadraticCurveTo(xs-4,128,xs,140); x.quadraticCurveTo(xs+4,152,xs+8,140); x.strokeStyle=C.gold; x.lineWidth=1.6; x.stroke();
+    L.txt(x,'230 V ~',xs,168,'center',C.muted);
+    L.line(x,xs,top,xs,124,C.metal,2); L.line(x,xs,156,xs,bot,C.metal,2);
+    L.line(x,xs,top,xr,top,C.metal,2); L.line(x,xs,bot,xr,bot,C.metal,2);
+    /* branche charge R+L */
+    L.line(x,xa,top,xa,top+18,C.metal,2);
+    x.beginPath(); x.moveTo(xa,top+18); for(let i=0;i<6;i++) x.lineTo(xa+(i%2?7:-7),top+18+6+i*6); x.lineTo(xa,top+60); x.strokeStyle=C.muted; x.lineWidth=1.8; x.stroke();
+    for(let i=0;i<3;i++){ x.beginPath(); x.ellipse(xa,top+74+i*13,9,7,0,0,6.3); x.strokeStyle=C.blue; x.lineWidth=1.8; x.stroke(); }
+    L.line(x,xa,top+107,xa,bot,C.metal,2);
+    L.txt(x,'charge R+L',xa,top-10,'center',C.muted);
+    for(let i=0;i<4;i++){ const fy=top+((i*54+flow)%(bot-top)); L.elec(x,xa,fy,2.4); }
+    /* branche compensation C */
+    const act=comp>0.02?1:0.25;
+    L.line(x,xb,top,xb,135,act>0.5?C.metal:'rgba(154,166,178,.35)',2);
+    x.save(); x.globalAlpha=act;
+    L.line(x,xb-11,135,xb+11,135,C.gold,3); L.line(x,xb-11,149,xb+11,149,C.blue,3);
+    x.restore();
+    L.line(x,xb,149,xb,bot,act>0.5?C.metal:'rgba(154,166,178,.35)',2);
+    L.txt(x,'compensation C',xb,top-10,'center',C.muted);
+    if(comp>0.02) for(let i=0;i<4;i++){ const fy=top+((i*54+flow*r.Ic/Icharge*3)%(bot-top)); L.sph(x,xb,fy,2.4,C.n); }
+    /* diagramme vectoriel des courants, encart à droite (hors du circuit, qui s'arrête à xr=300) */
+    const ox=326,oy=138,sc=3;
+    L.rr(x,306,54,88,170,8,'rgba(255,255,255,.035)',C.line,1);
+    L.txt(x,'courants (A)',350,70,'center',C.muted);
+    L.arrow(x,ox,oy,ox+40,oy,C.gold,2); L.txt(x,'U',ox+48,oy,'left',C.gold);
+    const chx=ox+Icharge*sc*Math.cos(phi), chy=oy+Icharge*sc*Math.sin(phi);
+    L.arrow(x,ox,oy,chx,chy,C.blue,2);
+    const icx=ox, icy=oy-r.Ic*sc;
+    if(r.Ic>0.3) L.arrow(x,ox,oy,icx,icy,C.n,2);
+    const lx=ox+(Icharge*Math.cos(phi))*sc, ly=oy+(Icharge*Math.sin(phi)-r.Ic)*sc;
+    L.line(x,chx,chy,lx,ly,C.n,1,[3,3]);
+    L.arrow(x,ox,oy,lx,ly,C.ink,2);
+    L.vignette(x,400,290); },document.getElementById('prCv1'));
+
+  /* ===== vue 2 : triangle des puissances ===== */
+  const V2=L.setup('prCv2',400,260);
+  const pxVA=180/(U*Icharge);
+  L.onFrame(dt=>{ const r=calc(), x=V2.ctx; V2.base(); L.bgLab(x,400,260);
+    const ox=64,oy=214;
+    L.line(x,ox,oy,ox+280,oy,'rgba(232,238,244,.18)',1); L.txt(x,'P (W)',ox+286,oy,'left',C.muted);
+    L.line(x,ox,oy,ox,oy-196,'rgba(232,238,244,.18)',1); L.txt(x,'Q (var)',ox,oy-204,'left',C.muted);
+    /* triangle de référence, sans compensation */
+    const Pref=U*Icharge*Math.cos(phi), Qref=U*Icharge*Math.sin(phi);
+    x.beginPath(); x.moveTo(ox,oy); x.lineTo(ox+Pref*pxVA,oy); x.lineTo(ox+Pref*pxVA,oy-Qref*pxVA); x.closePath();
+    x.strokeStyle='rgba(232,238,244,.22)'; x.lineWidth=1.3; x.setLineDash([3,4]); x.stroke(); x.setLineDash([]);
+    /* triangle actuel */
+    const px=ox+r.P*pxVA, qy=oy-r.Qline*pxVA;
+    L.line(x,ox,oy,px,oy,C.gold,4); L.line(x,px,oy,px,qy,C.blue,4); L.arrow(x,ox,oy,px,qy,C.laser,2.4);
+    L.tag(x,'P = '+fmt(r.P,'W'),(ox+px)/2,oy+16,'center',C.gold);
+    if(r.Qline>50) L.tag(x,'Q = '+fmt(r.Qline,'var'),px+10,(oy+qy)/2,'left',C.blue);
+    L.tag(x,'S = '+fmt(r.Sline,'VA'),(ox+px)/2-10,(oy+qy)/2-8,'center',C.laser);
+    const ang=Math.atan2(oy-qy,px-ox), arcR=34; x.beginPath(); x.arc(ox,oy,arcR,-ang,0); x.strokeStyle=C.muted; x.lineWidth=1.3; x.stroke();
+    L.txt(x,'φ',ox+arcR+10,oy-10,'left',C.muted);
+    L.vignette(x,400,260); },document.getElementById('prCv2'));
+})();
+</script>
+<script src="../../../assets/js/retouche.js" defer></script>
+</body>
+</html>

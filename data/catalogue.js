@@ -61,7 +61,17 @@ window.CATALOGUE={
      themes:['nickel','acier','inox','austénite','ferrite','cubique à faces centrées','cubique centré','cristal','maille','glissement','dislocation','ductile','fragile','Peierls','alliage','fer','couleur','vert','garniérite','Nouvelle-Calédonie','ion','orbitales d','absorption','chrome','carbone','substitution','insertion'],
      resume:'Pourquoi le minerai de nickel est vert (spectre de l\u2019ion Ni²⁺ calculé), et pourquoi 8 % de nickel rendent l\u2019inox ductile même à −196 °C : fer CC, nickel CFC et inox avec chrome, manganèse, silicium et carbone en 3D, un plan d\u2019oranges qui glisse sur un autre avec la hauteur réelle des bosses, et l\u2019acier ordinaire qui casse au froid.',
      chemin:'animations/chimie/nickel/', signe:'0,012 nm', ajout:'2026-12-13',
-     blocs:['saut-electron']}
+     blocs:['saut-electron']},
+    {id:'composants-electroniques', titre:'Les composants électroniques, vus de l’intérieur', domaine:'physique', niveaux:['collège','lycée','supérieur'],
+     themes:['résistance','effet Joule','bobine','inductance','condensateur','capacité','fil électrique','dérive des électrons','champ magnétique','câble coaxial','surtension','étincelle','charge','décharge','roue à aubes','réservoir élastique','électricité'],
+     resume:'Ce qui se passe vraiment dans une résistance (des électrons qui bousculent le réseau), une bobine (l’inertie du courant), un condensateur (la mémoire d’une tension) et un fil (dérive lente des électrons, énergie qui se propage par le champ) : une analogie mécanique pour la bobine et le condensateur, avec ses limites.',
+     chemin:'animations/physique/composants-electroniques/', signe:'1 mm/s', ajout:'2026-12-16',
+     blocs:['resistance-electrique','bobine-inductance','condensateur-capacite','fil-electrique']},
+    {id:'puissance-reseaux', titre:'Puissance active, réactive, apparente : le déphasage dans un réseau électrique', domaine:'physique', niveaux:['lycée','supérieur'],
+     themes:['puissance active','puissance réactive','puissance apparente','cos φ','déphasage','triangle des puissances','compensation','condensateur','bobine','réseau électrique','Enedis','énergie réactive','watt','var','VA'],
+     resume:'Comment la bobine et le condensateur déphasent ensemble la tension et le courant d’un réseau, comment ça se lit sur un triangle des puissances (P en W, Q en var, S en VA), et pourquoi on installe des condensateurs de compensation dans l’industrie.',
+     chemin:'animations/physique/puissance-reseaux/', signe:'cos φ = 0,928', ajout:'2026-12-16',
+     blocs:['bobine-inductance','condensateur-capacite']}
   ],
   /* Blocs : modèles réutilisables, insérables dans n'importe quelle page avec <div data-bloc="id"></div>.
      - domaines : tous les domaines où le bloc sert (il apparaît dans chacun)
@@ -127,6 +137,18 @@ window.CATALOGUE={
      script:'assets/js/blocs/cones-sensibilite.js'},
     {id:'test-cones', titre:'Test : une boule blanche éclairée en bleu, en vert, en rouge', domaines:['biologie','physique'], niveaux:['collège','lycée'],
      themes:['vision','cônes','couleur','luminosité','acuité','bleu'], resume:'Une boule blanche sur fond noir, éclairée en bleu, vert, rouge ou une autre couleur, à même luminosité : observe ce que tu vois.',
-     script:'assets/js/blocs/test-cones.js'}
+     script:'assets/js/blocs/test-cones.js'},
+    {id:'resistance-electrique', titre:'La résistance : des électrons qui bousculent le réseau', domaines:['physique'], niveaux:['collège','lycée','supérieur'],
+     themes:['résistance','effet Joule','électron','dérive','collision','chaleur','loi d’Ohm','résistivité'], resume:'Des électrons qui dérivent dans un métal percutent les ions du réseau : chaque choc transmet un peu d’énergie, c’est l’effet Joule. Règle la tension et la densité du réseau.',
+     script:'assets/js/blocs/resistance-electrique.js'},
+    {id:'bobine-inductance', titre:'La bobine : pourquoi le courant traîne, et la surtension à la coupure', domaines:['physique'], niveaux:['lycée','supérieur'],
+     themes:['bobine','inductance','champ magnétique','loi de Faraday','surtension','diode de roue libre','roue à aubes','inertie'], resume:'Une bobine s’oppose à tout changement du courant qui la traverse ; si on coupe brutalement le circuit, la tension s’envole un instant. Vue réelle et analogie de la roue à aubes, avec ses limites.',
+     script:'assets/js/blocs/bobine-inductance.js'},
+    {id:'condensateur-capacite', titre:'Le condensateur : la mémoire d’une tension', domaines:['physique'], niveaux:['lycée','supérieur'],
+     themes:['condensateur','capacité','charge','décharge','court-circuit','réservoir élastique'], resume:'Un condensateur s’oppose à tout changement de la tension à ses bornes : le courant fait un à-coup pendant que les charges s’accumulent. Vue réelle et analogie du réservoir élastique, avec ses limites.',
+     script:'assets/js/blocs/condensateur-capacite.js'},
+    {id:'fil-electrique', titre:'Le fil électrique : ce qui dérive, ce qui se propage', domaines:['physique'], niveaux:['collège','lycée','supérieur'],
+     themes:['fil électrique','dérive des électrons','propagation','champ électromagnétique','câble coaxial','blindage','vitesse de la lumière'], resume:'La dérive très lente des électrons contre la propagation très rapide de l’énergie, et où vit le champ autour d’un fil nu ou d’un câble coaxial selon le blindage.',
+     script:'assets/js/blocs/fil-electrique.js'}
   ]
 };
