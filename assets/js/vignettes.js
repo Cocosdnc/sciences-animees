@@ -98,15 +98,20 @@ window.VIGNETTES={
 <rect x="240" y="14" width="7" height="92" rx="2" fill="#6E7883"/>
 <circle cx="244" cy="30" r="5" fill="#E8EEF4"/><circle cx="244" cy="90" r="5" fill="#E8EEF4"/>
 <g fill="#E8EEF4" fill-opacity=".7"><circle cx="262" cy="28" r="1.6"/><circle cx="268" cy="32" r="1.6"/><circle cx="264" cy="88" r="1.6"/><circle cx="270" cy="92" r="1.6"/></g></svg>`,
-/* composants électroniques : résistance (zigzag), bobine (spires), condensateur (plaques), reliés par un fil avec des électrons */
+/* composants électroniques : résistance à anneaux, bobine de cuivre, condensateur, en relief */
 'composants-electroniques':`<svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs><radialGradient id="cp1"><stop offset="0" stop-color="#FF8A80"/><stop offset="1" stop-color="#FF3D33" stop-opacity="0"/></radialGradient></defs>
-<path d="M18 60 H54 M98 60 H122 M178 60 H206 M254 60 H282" stroke="#9AA6B2" stroke-width="2.4" fill="none"/>
-<path d="M54 60 L62 42 L70 78 L78 42 L86 78 L98 60" stroke="#9AA6B2" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
-<g fill="none" stroke="#5AA9FF" stroke-width="2.2"><ellipse cx="134" cy="60" rx="9" ry="17"/><ellipse cx="150" cy="60" rx="9" ry="17"/><ellipse cx="166" cy="60" rx="9" ry="17"/></g>
-<path d="M206 36 V84" stroke="#E3B341" stroke-width="4"/><path d="M226 36 V84" stroke="#3FD4A8" stroke-width="4"/>
-<g fill="#FF4A40"><circle cx="34" cy="60" r="18" fill="url(#cp1)"/><circle cx="34" cy="60" r="3.2"/>
-<circle cx="266" cy="60" r="18" fill="url(#cp1)"/><circle cx="266" cy="60" r="3.2"/></g></svg>`,
+<defs><linearGradient id="cpr" x2="0" y2="1"><stop offset="0" stop-color="#2F5F80"/><stop offset=".3" stop-color="#A9D6F2"/><stop offset="1" stop-color="#1F445E"/></linearGradient>
+<linearGradient id="cpc"><stop offset="0" stop-color="#14233F"/><stop offset=".35" stop-color="#5674B0"/><stop offset="1" stop-color="#101B32"/></linearGradient>
+<linearGradient id="cpf" x2="0" y2="1"><stop offset="0" stop-color="#6B757F"/><stop offset=".35" stop-color="#D5DCE2"/><stop offset="1" stop-color="#4B545D"/></linearGradient>
+<radialGradient id="cp1"><stop offset="0" stop-color="#FF8A80"/><stop offset="1" stop-color="#FF3D33" stop-opacity="0"/></radialGradient></defs>
+<path d="M0 48H300" stroke="#AEB6BE" stroke-width="3"/>
+<path d="M36 34q0-6 8-6h8q5 0 7 4h24q2-4 7-4h8q8 0 8 6v28q0 6-8 6h-8q-5 0-7-4H59q-2 4-7 4h-8q-8 0-8-6z" fill="url(#cpr)"/>
+<path d="M47 28v40" stroke="#F2D22E" stroke-width="5"/><path d="M63 32v32" stroke="#8A4FC0" stroke-width="5"/><path d="M71 32v32M79 32v32" stroke="#15171A" stroke-width="4"/><path d="M95 28v40" stroke="#7A4420" stroke-width="5"/>
+<path d="M128 14C150-6 194-6 216 14M128 82C150 102 194 102 216 82" stroke="#5AA9FF" stroke-width="1.6" fill="none" stroke-opacity=".8"/>
+<rect x="130" y="34" width="84" height="28" rx="4" fill="url(#cpf)"/>
+<g fill="none" stroke="#D98850" stroke-width="4"><ellipse cx="142" cy="48" rx="5" ry="23"/><ellipse cx="152" cy="48" rx="5" ry="23"/><ellipse cx="162" cy="48" rx="5" ry="23"/><ellipse cx="172" cy="48" rx="5" ry="23"/><ellipse cx="182" cy="48" rx="5" ry="23"/><ellipse cx="192" cy="48" rx="5" ry="23"/><ellipse cx="202" cy="48" rx="5" ry="23"/></g>
+<path d="M240 24v52q0 8 19 8t19-8V24z" fill="url(#cpc)"/><ellipse cx="259" cy="24" rx="19" ry="7" fill="#C4CCD4"/><path d="M247 21l24 6M271 21l-24 6" stroke="#59626B" stroke-width="1.4"/><path d="M264 31v52" stroke="#C9D3DE" stroke-width="8"/>
+<g fill="#FF4A40"><circle cx="18" cy="48" r="12" fill="url(#cp1)"/><circle cx="18" cy="48" r="3.4"/><circle cx="122" cy="48" r="12" fill="url(#cp1)"/><circle cx="122" cy="48" r="3.4"/><circle cx="228" cy="48" r="12" fill="url(#cp1)"/><circle cx="228" cy="48" r="3.4"/></g></svg>`,
 /* puissance réseaux : le triangle des puissances, P (or), Q (bleu), S (rouge) en hypoténuse */
 'puissance-reseaux':`<svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <path d="M70 96 H250" stroke="#9AA6B2" stroke-opacity=".3" stroke-width="1.2"/>

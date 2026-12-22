@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Les composants électroniques, vus de l’intérieur · Sciences animées</title>
-<meta name="description" content="La résistance (des électrons qui bousculent le réseau), la bobine (l’inertie du courant), le condensateur (la mémoire d’une tension) et le fil électrique (ce qui dérive lentement, ce qui se propage vite) : ce qui se passe réellement dans chacun, avec une analogie pour la bobine et le condensateur.">
+<meta name="description" content="Résistance, bobine, condensateur et fil en vraie 3D : la photo du composant, puis on l’ouvre, puis on regarde bouger les électrons, les atomes et les champs à l’intérieur.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../../../assets/css/base.css">
@@ -20,54 +20,71 @@
   <header class="page">
     <div class="kicker">Physique · électricité</div>
     <h1>Les composants électroniques, vus de l’intérieur</h1>
-    <p class="lead">Une résistance, une bobine, un condensateur, un simple fil : quatre objets qu’on dessine en deux traits sur un schéma, mais qui font chacun quelque chose de bien réel. On va regarder ce qui se passe vraiment dedans, pas juste la formule qui les décrit.</p>
+    <p class="lead">Quatre composants, à chaque fois le même chemin : la photo, l’objet en 3D, puis ce qui bouge dedans. Tourne chaque vue avec le doigt ou la souris.</p>
   </header>
 
   <section id="resistance">
-    <div class="step">Dissiper</div>
-    <h2>La résistance : des électrons qui bousculent le réseau</h2>
-    <p class="note">Règle la tension et la « densité » du matériau, et regarde les électrons percuter les ions du métal : chaque choc transmet un peu d’énergie, c’est l’effet Joule.</p>
+    <div class="step">Freiner le courant</div>
+    <h2>La résistance : des électrons déviés par les atomes</h2>
+    <div class="fiche">
+      <figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Electronic-Axial-Lead-Resistors-Array.png?width=700" alt="Plusieurs résistances de tailles différentes, avec leurs anneaux de couleur et leurs deux pattes métalliques" loading="lazy" onerror="this.closest('figure').hidden=true"><figcaption>De vraies résistances, de puissances différentes. <a href="https://commons.wikimedia.org/wiki/File:Electronic-Axial-Lead-Resistors-Array.png" target="_blank" rel="noopener">Auteur et licence sur Wikimedia Commons</a>.</figcaption></figure>
+      <div class="id"><p><b>Son rôle :</b> limiter le courant, par exemple pour qu’une DEL ne grille pas, ou chauffer (grille-pain, sèche-cheveux).</p><p><b>L’idée à retenir :</b> les électrons sont déviés sans arrêt par les atomes. L’élan qu’ils perdent devient de la chaleur.</p>
+        <div class="symbole"><svg viewBox="0 0 130 44" aria-hidden="true"><path d="M0 22H35M95 22H130"/><rect x="35" y="11" width="60" height="22"/></svg><span>Symbole. Unité : l’ohm (Ω)</span></div></div>
+    </div>
     <div data-bloc="resistance-electrique"></div>
-    <p class="sources">Sources : résistivité du cuivre (1,68 × 10⁻⁸ Ω·m à 20 °C) et vitesse de dérive typique (inférieure à 1 mm/s pour un fil domestique parcouru par quelques ampères) : P. Pérez, R. Carles, R. Fleckinger, <i>Électromagnétisme : fondements et applications</i>, Dunod.</p>
+    <p class="sources">Sources : R. P. Feynman, <i>Lectures on Physics</i>, vol. II ; N. W. Ashcroft et N. D. Mermin, <i>Physique des solides</i> (modèle de Drude, diffusion par le désordre) ; norme CEI 60062 pour le code des couleurs.</p>
   </section>
 
   <section id="bobine">
-    <div class="step">S’opposer à un changement de courant</div>
-    <h2>La bobine : l’inertie du courant</h2>
-    <p class="note">Monte le courant visé, puis coupe brutalement le circuit : la tension aux bornes de la bobine s’envole un instant. Compare avec l’analogie de la roue à aubes, et sa limite.</p>
+    <div class="step">Retarder le courant</div>
+    <h2>La bobine : un champ magnétique qui résiste au changement</h2>
+    <div class="fiche">
+      <figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Electronic_component_inductors.jpg?width=700" alt="Plusieurs bobines : fil de cuivre enroulé sur des noyaux de formes variées" loading="lazy" onerror="this.closest('figure').hidden=true"><figcaption>De vraies bobines : du fil de cuivre enroulé, souvent autour d’un noyau magnétique. <a href="https://commons.wikimedia.org/wiki/File:Electronic_component_inductors.jpg" target="_blank" rel="noopener">Auteur et licence sur Wikimedia Commons</a>.</figcaption></figure>
+      <div class="id"><p><b>Son rôle :</b> lisser un courant, actionner un relais ou un moteur, produire l’étincelle d’une bougie de voiture.</p><p><b>L’idée à retenir :</b> elle laisse passer un courant stable, mais s’oppose à tout courant qui change.</p>
+        <div class="symbole"><svg viewBox="0 0 130 44" aria-hidden="true"><path d="M0 26H25a10 10 0 0 1 20 0a10 10 0 0 1 20 0a10 10 0 0 1 20 0a10 10 0 0 1 20 0H130"/></svg><span>Symbole. Unité : le henry (H)</span></div></div>
+    </div>
     <div data-bloc="bobine-inductance"></div>
-    <p class="sources">Sources : loi de Faraday et énergie ½Li² d’une bobine, ordre de grandeur L ≈ 0,1 H pour une bobine de relais : P. Pérez et al., <i>Électromagnétisme : fondements et applications</i>, Dunod, chapitre sur les régimes transitoires.</p>
+    <p class="sources">Sources : lois de Faraday et de Biot et Savart : R. P. Feynman, <i>Lectures on Physics</i>, vol. II ; P. Pérez, R. Carles, R. Fleckinger, <i>Électromagnétisme : fondements et applications</i>, Dunod.</p>
   </section>
 
   <section id="condensateur">
-    <div class="step">S’opposer à un changement de tension</div>
-    <h2>Le condensateur : la mémoire d’une tension</h2>
-    <p class="note">Monte la tension visée : le courant fait un à-coup pendant que les charges s’accumulent, puis retombe à zéro une fois chargé. Puis essaie le court-circuit brutal.</p>
+    <div class="step">Mettre des charges en réserve</div>
+    <h2>Le condensateur : trop d’électrons d’un côté, pas assez de l’autre</h2>
+    <div class="fiche">
+      <figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Electrolytic_capacitors-P1090328.JPG?width=700" alt="Condensateurs électrolytiques cylindriques en aluminium avec leur gaine colorée" loading="lazy" onerror="this.closest('figure').hidden=true"><figcaption>De vrais condensateurs électrolytiques. <a href="https://commons.wikimedia.org/wiki/File:Electrolytic_capacitors-P1090328.JPG" target="_blank" rel="noopener">Auteur et licence sur Wikimedia Commons</a>.</figcaption></figure>
+      <div class="id"><p><b>Son rôle :</b> garder une petite réserve d’énergie et la rendre très vite (flash photo), lisser la tension d’une alimentation.</p><p><b>L’idée à retenir :</b> aucun électron ne traverse. Ils s’entassent d’un côté, et manquent de l’autre.</p>
+        <div class="symbole"><svg viewBox="0 0 130 44" aria-hidden="true"><path d="M0 22H58M72 22H130M58 4V40M72 4V40"/></svg><span>Symbole. Unité : le farad (F)</span></div></div>
+    </div>
     <div data-bloc="condensateur-capacite"></div>
-    <p class="sources">Sources : relation Q = Cu, énergie ½Cu² et courant de charge i = C·du/dt : P. Pérez et al., <i>Électromagnétisme : fondements et applications</i>, Dunod, chapitre sur les régimes transitoires.</p>
+    <p class="sources">Sources : P. Pérez, R. Carles, R. Fleckinger, <i>Électromagnétisme : fondements et applications</i>, Dunod ; permittivité relative de l’oxyde d’aluminium proche de 9.</p>
   </section>
 
   <section id="fil">
-    <div class="step">Et le fil qui les relie</div>
-    <h2>Le fil électrique : ce qui dérive, ce qui se propage</h2>
-    <p class="note">D’abord, la dérive (très lente) des électrons contre la propagation (très rapide) de l’énergie. Ensuite, où vit le champ électromagnétique selon qu’un câble est nu ou blindé.</p>
+    <div class="step">Relier les composants</div>
+    <h2>Le fil : des électrons lents, une énergie très rapide</h2>
+    <div class="fiche">
+      <figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Copper_wire_comparison.JPG?width=700" alt="Fils de cuivre dénudés, comparés côte à côte" loading="lazy" onerror="this.closest('figure').hidden=true"><figcaption>De vrais fils de cuivre. <a href="https://commons.wikimedia.org/wiki/File:Copper_wire_comparison.JPG" target="_blank" rel="noopener">Auteur et licence sur Wikimedia Commons</a>.</figcaption></figure>
+      <div class="id"><p><b>Son rôle :</b> guider l’énergie d’un composant à l’autre en en perdant le moins possible.</p><p><b>L’idée à retenir :</b> les électrons avancent moins vite qu’un escargot. C’est le champ autour du fil qui file jusqu’à la lampe.</p>
+        <div class="symbole"><svg viewBox="0 0 130 44" aria-hidden="true"><path d="M0 22H130"/><circle cx="4" cy="22" r="3" fill="currentColor"/><circle cx="126" cy="22" r="3" fill="currentColor"/></svg><span>Symbole : un simple trait</span></div></div>
+    </div>
     <div data-bloc="fil-electrique"></div>
-    <p class="sources">Sources : vitesse de dérive des électrons dans un conducteur et vitesse de propagation d’une onde guidée (environ 2c/3 dans un câble coaxial usuel, selon le diélectrique) : R. P. Feynman, R. B. Leighton, M. Sands, <i>Lectures on Physics</i>, vol. II, chapitres sur les conducteurs et les lignes de transmission.</p>
+    <p class="sources">Sources : R. P. Feynman, <i>Lectures on Physics</i>, vol. II, chapitres 24 et 27 (lignes de transmission, flux d’énergie) ; 8,5 × 10²⁸ électrons libres par m³ et vitesse de Fermi de 1 570 km/s pour le cuivre : Ashcroft et Mermin.</p>
   </section>
 
   <section id="retenir">
     <div class="step">À retenir</div>
     <h2>Ce que fait chaque composant</h2>
     <ul class="retenir">
-      <li><b>Résistance :</b> dissipe de l’énergie en chaleur, proportionnellement au carré du courant. Elle ne retarde rien : son courant suit sa tension instantanément.</li>
-      <li><b>Bobine :</b> s’oppose à tout changement brusque du courant (un champ magnétique à construire ou détruire coûte du temps), quitte à produire une surtension si on la coupe trop vite.</li>
-      <li><b>Condensateur :</b> s’oppose à tout changement brusque de la tension (il faut amener ou retirer des charges), avec un appel de courant pendant la transition.</li>
-      <li><b>Fil :</b> ce qui se déplace lentement, ce sont les électrons ; ce qui porte l’énergie quasi instantanément, c’est le champ qui l’entoure — et un blindage décide si ce champ reste confiné ou s’étale.</li>
+      <li><b>Résistance :</b> les atomes dévient les électrons. L’énergie part en chaleur, tout de suite : P = U × I.</li>
+      <li><b>Bobine :</b> elle s’oppose aux changements de <em>courant</em>. Son énergie est dans un champ magnétique.</li>
+      <li><b>Condensateur :</b> il s’oppose aux changements de <em>tension</em>. Son énergie est dans un champ électrique.</li>
+      <li><b>Fil :</b> les électrons y glissent à moins d’un millimètre par seconde ; l’énergie file autour, à environ 200 000 km/s.</li>
     </ul>
-    <p class="note">La suite logique : en courant alternatif, la bobine et le condensateur déphasent la tension et le courant chacun à sa façon, et un réseau électrique doit composer avec ça — <a href="../puissance-reseaux/">voir la page sur la puissance active, réactive et apparente</a>.</p>
+    <p class="note">Et en courant alternatif ? La bobine et le condensateur décalent le courant et la tension, chacun dans un sens : <a href="../puissance-reseaux/">voir la page sur la puissance active et réactive</a>.</p>
   </section>
 </div>
 <script src="../../../assets/js/labo.js"></script>
+<script src="../../../assets/js/labo3d.js"></script>
 <script src="../../../assets/js/blocs/resistance-electrique.js"></script>
 <script src="../../../assets/js/blocs/bobine-inductance.js"></script>
 <script src="../../../assets/js/blocs/condensateur-capacite.js"></script>

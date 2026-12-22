@@ -24,6 +24,7 @@ Publié par GitHub Pages depuis `main` : https://cocosdnc.github.io/sciences-ani
 | ajouter une notion à la carte | `data/notions.js` (`noeuds` + `liens`) |
 | changer les styles communs | `assets/css/base.css` (jetons de couleur en tête) |
 | changer les outils de dessin | `assets/js/labo.js` (`window.Labo`) |
+| faire un objet en vraie 3D | `assets/js/labo3d.js` (`window.Labo3D`, mode d’emploi en tête du fichier) ; exemple : `blocs/bobine-inductance.js` |
 | changer l'app installable (PWA) | `manifest.webmanifest`, `sw.js` (hors ligne), `assets/js/app.js` (enregistrement, bouton « Installer l'app »), `assets/app/` (icônes) |
 
 ## Ajouter une animation : marche à suivre
@@ -51,4 +52,4 @@ Publié par GitHub Pages depuis `main` : https://cocosdnc.github.io/sciences-ani
 - Hors ligne : `sw.js` lit la liste des pages dans `catalogue.js` (champs `chemin` et `script`) ; rien à déclarer ailleurs. Ne pas changer ces noms de champs sans adapter `sw.js`. Ne monter `NUMERO` dans `sw.js` que si sa logique change.
 
 ## Chantiers en cours
-- Aucun. Dernier ajout : bloc `saut-electron` (hydrogène en 3D, couches translucides, électron en nuage / points / onde de Bohr, absorption et émission, raies sombres), utilisé dans `nickel` et `nombres-quantiques`. Idée suivante demandée : un bloc sur l’absorption par les liaisons des molécules (vibrations, infrarouge). Avant : page `nickel` (photos, étape du vert, fer/nickel/inox en 3D). Avant : page `nombres-quantiques` (n, l, m, spin / Stern et Gerlach). Idées pour la suite : orbitales f, structure fine et couplage spin-orbite, règles de Hund et de Klechkowski (ordre de remplissage), tableau périodique interactif relié aux cases.
+- Aucun. Dernier ajout : page `composants-electroniques` refaite en vraie 3D (WebGL, `labo3d.js`) : photo du composant, objet, objet ouvert, électrons et champs. Un bloc 3D exige `labo3d.js` avant lui dans la page, et dans la liste `deps` de `blocs/voir.html`. Avant : bloc `saut-electron` (hydrogène en 3D, couches translucides, électron en nuage / points / onde de Bohr, absorption et émission, raies sombres), utilisé dans `nickel` et `nombres-quantiques`. Idée suivante demandée : un bloc sur l’absorption par les liaisons des molécules (vibrations, infrarouge). Avant : page `nickel` (photos, étape du vert, fer/nickel/inox en 3D). Avant : page `nombres-quantiques` (n, l, m, spin / Stern et Gerlach). Idées pour la suite : orbitales f, structure fine et couplage spin-orbite, règles de Hund et de Klechkowski (ordre de remplissage), tableau périodique interactif relié aux cases.

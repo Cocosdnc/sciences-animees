@@ -61,7 +61,7 @@
 ### Les composants électroniques, vus de l’intérieur  (`composants-electroniques`)
 - Domaine : physique · niveaux : collège, lycée, supérieur · ajout : 2026-12-16
 - Dossier : `animations/physique/composants-electroniques/index.html`
-- Sections (ancres utilisables dans `notions.js`) : `#resistance` La résistance : des électrons qui bousculent le réseau · `#bobine` La bobine : l’inertie du courant · `#condensateur` Le condensateur : la mémoire d’une tension · `#fil` Le fil électrique : ce qui dérive, ce qui se propage · `#retenir` Ce que fait chaque composant
+- Sections (ancres utilisables dans `notions.js`) : `#resistance` La résistance : des électrons déviés par les atomes · `#bobine` La bobine : un champ magnétique qui résiste au changement · `#condensateur` Le condensateur : trop d’électrons d’un côté, pas assez de l’autre · `#fil` Le fil : des électrons lents, une énergie très rapide · `#retenir` Ce que fait chaque composant
 - Modèles utilisés : `resistance-electrique`, `bobine-inductance`, `condensateur-capacite`, `fil-electrique`
 
 ### Puissance active, réactive, apparente : le déphasage dans un réseau électrique  (`puissance-reseaux`)
@@ -93,10 +93,10 @@
 | `arc-en-ciel` | L’arc-en-ciel : une goutte de pluie, une goutte de nuage | physique | `assets/js/blocs/arc-en-ciel.js` | `ciel-et-diffusion` |
 | `cones-sensibilite` | Les trois sortes de cônes | biologie, physique | `assets/js/blocs/cones-sensibilite.js` | `oeil-cones` |
 | `test-cones` | Test : une boule blanche éclairée en bleu, en vert, en rouge | biologie, physique | `assets/js/blocs/test-cones.js` | `oeil-cones` |
-| `resistance-electrique` | La résistance : des électrons qui bousculent le réseau | physique | `assets/js/blocs/resistance-electrique.js` | `composants-electroniques` |
-| `bobine-inductance` | La bobine : pourquoi le courant traîne, et la surtension à la coupure | physique | `assets/js/blocs/bobine-inductance.js` | `composants-electroniques`, `puissance-reseaux` |
-| `condensateur-capacite` | Le condensateur : la mémoire d’une tension | physique | `assets/js/blocs/condensateur-capacite.js` | `composants-electroniques`, `puissance-reseaux` |
-| `fil-electrique` | Le fil électrique : ce qui dérive, ce qui se propage | physique | `assets/js/blocs/fil-electrique.js` | `composants-electroniques` |
+| `resistance-electrique` | La résistance : des électrons freinés par des atomes en désordre | physique | `assets/js/blocs/resistance-electrique.js` | `composants-electroniques` |
+| `bobine-inductance` | La bobine : pourquoi le courant traîne, et l’étincelle à la coupure | physique | `assets/js/blocs/bobine-inductance.js` | `composants-electroniques`, `puissance-reseaux` |
+| `condensateur-capacite` | Le condensateur : des électrons entassés d’un côté, qui manquent de l’autre | physique | `assets/js/blocs/condensateur-capacite.js` | `composants-electroniques`, `puissance-reseaux` |
+| `fil-electrique` | Le fil électrique : des électrons lents, une énergie très rapide | physique | `assets/js/blocs/fil-electrique.js` | `composants-electroniques` |
 
 ## Carte des notions (domaine › thème › sous-thème › notion)
 ### Physique (`physique`)
