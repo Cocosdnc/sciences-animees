@@ -102,6 +102,8 @@ button.info[aria-expanded="true"] .i{background:var(--laser);color:#fff}
 .mesures b{font:500 17px/1.25 var(--f-mono);font-variant-numeric:tabular-nums}
 .courbe{border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .suite{align-self:flex-start}
+.film{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.film span{font:500 13px/1 var(--f-mono);color:var(--muted);padding-inline:4px}
 canvas:focus-visible{outline:2px solid var(--laser);outline-offset:-2px}
 
 /* fiche d'identité d'un objet réel : photo, rôle, symbole */
@@ -114,5 +116,7 @@ canvas:focus-visible{outline:2px solid var(--laser);outline-offset:-2px}
 .fiche .symbole{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
 .fiche .symbole svg{width:130px;height:44px;flex:none;stroke:var(--ink);fill:none;stroke-width:2}
 @media (max-width:620px){.fiche{grid-template-columns:minmax(0,1fr)}
-  .etapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))} .etapes button{flex-direction:column;gap:5px;padding:8px 4px;font-size:13px;line-height:1.2;justify-content:flex-start}
+  .etapes{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr))} .etapes button{flex-direction:column;gap:5px;padding:8px 4px;font-size:13px;line-height:1.2;justify-content:flex-start}
   .etapes~.view .depth{display:none}}
+
+button:disabled{opacity:.4;cursor:default}

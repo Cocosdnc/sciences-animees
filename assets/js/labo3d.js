@@ -4,7 +4,7 @@
    Unités du monde : libres. Axes : x vers la droite, y vers le haut, z vers toi. Couleurs : '#RRGGBB'.
 
    Labo3D.scene(canevas,{ratio,ratioTel}) → S
-     S.cam={yaw,pitch,dist,cible:[x,y,z]} · S.debut() · … dessins … · S.fin() · puis étiquettes S.tag(point,texte,couleur,dx,dy)
+     S.cam={yaw,pitch,dist,cible:[x,y,z],haut:[0,1,0]} · S.debut() · … dessins … · S.fin() · puis étiquettes S.tag(point,texte,couleur,dx,dy)
      dessins : S.sph(p,r,col,opt) · S.cyl(a,b,r,col,opt) · S.boite(centre,[lx,ly,lz],col,opt) · S.fleche(a,b,r,col,opt)
                S.mesh(maillage,col,opt) · S.halo(p,r,col,force) · S.elec(p,r)
      opt : {a:transparence, e:lumière propre, m:métal 0-1, pos, rot:[ax,ay,az], ech}
@@ -93,9 +93,9 @@ function scene(cv,o){ o=o||{}; const actif=init(), ctx=cv.getContext('2d');
   for(const n of ['pointerup','pointercancel']) cv.addEventListener(n,()=>{ g=null; cv.style.cursor='grab'; });
   cv.addEventListener('keydown',e=>{ const k={ArrowLeft:[-16,0],ArrowRight:[16,0],ArrowUp:[0,-12],ArrowDown:[0,12]}[e.key]; if(k){ e.preventDefault(); tourner(...k); } });
   let ops,trs,hal,VP,oeil,Rv,Uv,Fv,foc;
-  S.vue=c=>{ Object.assign(S.cam,c); touche=false; bal=0; };
+  S.vue=c=>{ Object.assign(S.cam,{haut:[0,1,0]},c); touche=false; bal=0; };
   S.debut=dt=>{ ops=new Map(); trs=[]; hal=[]; if(!touche&&!L.reduce) bal+=(dt||0); const c=S.cam, y=c.yaw+Math.sin(bal*.35)*.16, p=c.pitch, asp=S.W/S.H, D=c.dist*Math.max(1,1.45/asp)*(S.zoom||1);
-    Fv=[-Math.sin(y)*Math.cos(p),-Math.sin(p),-Math.cos(y)*Math.cos(p)]; oeil=add(c.cible,Fv,-D); Rv=norm(cross(Fv,[0,1,0])); Uv=cross(Rv,Fv); foc=1/Math.tan(FOV/2);
+    Fv=[-Math.sin(y)*Math.cos(p),-Math.sin(p),-Math.cos(y)*Math.cos(p)]; oeil=add(c.cible,Fv,-D); Rv=norm(cross(Fv,c.haut||[0,1,0])); Uv=cross(Rv,Fv); foc=1/Math.tan(FOV/2);
     const V=[Rv[0],Uv[0],-Fv[0],0,Rv[1],Uv[1],-Fv[1],0,Rv[2],Uv[2],-Fv[2],0,-dot(Rv,oeil),-dot(Uv,oeil),dot(Fv,oeil),1], zn=.05*D,zf=D*8, P=[foc/asp,0,0,0,0,foc,0,0,0,0,(zf+zn)/(zn-zf),-1,0,0,2*zf*zn/(zn-zf),0]; VP=mul(P,V); };
   function pousser(geo,M,col,q){ q=q||{}; const c=hx(col), a=q.a===undefined?1:q.a; if(a<=.004) return; const r=[...M,c[0],c[1],c[2],a,q.e||0,q.m||0,q.bord===undefined?1:q.bord,0];
     if(a<.995) trs.push({geo,r,z:dot(sub([M[12],M[13],M[14]],oeil),Fv)+(q.z||0)}); else { let t=ops.get(geo); if(!t) ops.set(geo,t=[]); for(let i=0;i<24;i++) t.push(r[i]); } }
@@ -130,15 +130,15 @@ function scene(cv,o){ o=o||{}; const actif=init(), ctx=cv.getContext('2d');
    def = { aria, etapes:[{nom, cam, echelle, legende:()=>[titre,texte], dessine(S,dt), etiquettes(S), entree()}],
            reglages:html, voir:{étape:[noms data-r visibles]}, mesures:()=>[[nom,valeur,couleur]…], courbe(ctx,W,H), info, pas(dt,étape) } */
 function bloc(el,def){
-  el.innerHTML='<div class="panel"><div class="etapes" role="group" aria-label="Étapes">'+def.etapes.map((e,i)=>'<button type="button" aria-pressed="'+(i===0)+'"><i>'+(i+1)+'</i>'+e.nom+'</button>').join('')+'</div>'+
-    '<div class="view"><canvas role="img"></canvas><div class="depth">Glisse pour tourner</div><div class="scale"></div></div><div class="mesures"></div>'+(def.courbe?'<div class="courbe"><canvas aria-label="Courbes en fonction du temps"></canvas></div>':'')+
-    '<div class="lc">'+def.reglages+'</div><div class="caption" aria-live="polite"><b></b><span></span></div><button type="button" class="primary suite"></button><div class="infobar"></div><div class="infobox" hidden></div></div>';
+  el.innerHTML='<div class="panel"><div class="etapes" style="--n:'+(def.etapes.length===4?2:3)+'" role="group" aria-label="Étapes">'+def.etapes.map((e,i)=>'<button type="button" aria-pressed="'+(i===0)+'"><i>'+(i+1)+'</i>'+e.nom+'</button>').join('')+'</div>'+
+    '<div class="view"><canvas role="img"></canvas><div class="depth">Glisse pour tourner</div><div class="scale"></div></div>'+
+    '<div class="caption" aria-live="polite"><b></b><span></span></div><div class="lc">'+def.reglages+'</div><div class="mesures"></div>'+(def.courbe?'<div class="courbe"><canvas aria-label="Courbes en fonction du temps"></canvas></div>':'')+'<button type="button" class="primary suite"></button><div class="infobar"></div><div class="infobox" hidden></div></div>';
   const $=s=>el.querySelector(s), cv=$('.view canvas'), S=scene(cv,def), B={el,S,etape:0,$,r:n=>el.querySelector('[data-r="'+n+'"]')}; cv.setAttribute('aria-label',def.aria);
   L.infoBar($('.infobar'),$('.infobox'),Object.keys(def.info),def.info);
   const bt=[...el.querySelectorAll('.etapes button')], suite=$('.suite'); let voile=0, cible=0, tm=1, dern='', dm='';
   B.legende=()=>{ const l=def.etapes[B.etape].legende(), k=l.join('|'); if(k===dern) return; dern=k; $('.caption b').textContent=l[0]; $('.caption span').textContent=l[1]; };
   function poser(i){ B.etape=i; const e=def.etapes[i]; S.vue(JSON.parse(JSON.stringify(e.cam))); bt.forEach((b,k)=>b.setAttribute('aria-pressed',k===i)); $('.scale').textContent=e.echelle||''; $('.scale').hidden=!e.echelle;
-    el.querySelectorAll('.lc [data-r]').forEach(n=>{ n.hidden=!def.voir[i].includes(n.dataset.r); }); suite.hidden=i===def.etapes.length-1; if(!suite.hidden) suite.textContent='Suivant : '+def.etapes[i+1].nom.toLowerCase()+' →'; if(e.entree) e.entree(); B.legende(); }
+    el.querySelectorAll('.lc [data-r]').forEach(n=>{ n.hidden=!def.voir[i].includes(n.dataset.r); }); suite.hidden=i===def.etapes.length-1; if(!suite.hidden) suite.textContent='Suivant : '+def.etapes[i+1].nom.toLowerCase()+' →'; if(def.courbe) $('.courbe').hidden=!!e.sansCourbe; if(e.entree) e.entree(); B.legende(); }
   B.aller=i=>{ if(i===B.etape&&!voile) return; if(L.reduce){ poser(i); return; } cible=i; voile=voile>0?voile:.0001; };
   bt.forEach((b,i)=>b.onclick=()=>B.aller(i)); suite.onclick=()=>{ B.aller(B.etape+1); };
   if(def.monte) def.monte(B); poser(0);
