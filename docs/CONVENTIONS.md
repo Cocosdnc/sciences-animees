@@ -13,6 +13,10 @@ Ces règles viennent des retours faits pendant la création de la première anim
 - **Citer les sources** sous chaque animation qui s'appuie sur des modèles de recherche.
 - **Être honnête sur l'histoire** : distinguer ce que l'expérience d'origine a fait de ce que l'animation montre (exemple : Davisson et Germer envoyaient un flux continu ; les électrons « un par un », c'est Tonomura en 1989).
 
+- **Partir de zéro (demande forte du propriétaire).** Quelqu’un qui n’a jamais fait de physique doit comprendre. Un seul mot nouveau à la fois, défini quand on le montre (« un champ magnétique, c’est ce qui dit dans quel sens une boussole se tourne »). Le vocabulaire savant vient après l’image, jamais avant.
+- **Montrer ce qui provoque quoi.** Format conseillé : le film à chapitres (`Labo3D.film`), avec sa chaîne cause → effet qui s’allume (`m` dans chaque chapitre). Toujours répondre à : qu’est-ce que c’est, que se passe-t-il, pourquoi.
+- **Pas de saut entre l’objet et l’intérieur** : zoom continu, même endroit, mêmes couleurs.
+
 ## Carte des notions : explication ou application
 
 - **Une animation n'est rattachée à une notion comme explication que si elle l'explique vraiment** : on en sort en ayant compris le pourquoi. Exemple : *Dans la diode laser* explique l'émission stimulée, mais ne fait qu'**utiliser** la synthèse additive (pour la LED blanche).

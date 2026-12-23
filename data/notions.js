@@ -10,7 +10,7 @@
      même si elle a des applications.
    - liens : [idA, idB, 'nature du lien'] : relations transversales, souvent entre domaines.
    Les domaines eux-mêmes sont définis dans catalogue.js. */
-const D='diode-laser', AEL='atome-et-liaisons', TA='toucher-atomes', AL='alliage', VL='vitesse-lumiere', CD='ciel-et-diffusion', OC='oeil-cones', NQ='nombres-quantiques', NI='nickel', CE='composants-electroniques', PR='puissance-reseaux';
+const D='diode-laser', AEL='atome-et-liaisons', TA='toucher-atomes', AL='alliage', VL='vitesse-lumiere', CD='ciel-et-diffusion', OC='oeil-cones', NQ='nombres-quantiques', NI='nickel', CE='composants-electroniques', PR='puissance-reseaux', NA='nickel-alliages';
 window.NOTIONS={
   noeuds:[
     /* ================= PHYSIQUE ================= */
@@ -27,7 +27,7 @@ window.NOTIONS={
         {id:'longueur-onde', titre:'Longueur d’onde, énergie et couleur', parent:'couleur-spectre', resume:'Chaque couleur correspond à une énergie de photon : λ (nm) ≈ 1240 ÷ E (eV).',
          ressources:[{type:'animation',id:D,ancre:'couleur',titre:'Le dosage des atomes règle la couleur'}]},
         {id:'couleur-ions', titre:'La couleur des ions métalliques', parent:'couleur-spectre', resume:'Un ion comme Ni²⁺ absorbe les couleurs dont l’énergie fait sauter un de ses électrons d ; on voit ce qui reste (le vert du nickel).',
-         ressources:[{type:'animation',id:NI,ancre:'vert',titre:'Pourquoi l’ion nickel est vert'},{type:'bloc',id:'saut-electron'}],
+         ressources:[{type:'animation',id:NI,ancre:'vert',titre:'Pourquoi l’ion nickel est vert'},{type:'bloc',id:'couleur-matiere'},{type:'bloc',id:'saut-electron'}],
          applications:[{type:'animation',id:NI,ancre:'images',titre:'Le nickel, du minerai vert au métal gris'}]},
         {id:'synthese-additive', titre:'Synthèse additive', parent:'couleur-spectre', resume:'Additionner des lumières colorées : rouge + vert + bleu, ou bleu + jaune, donnent du blanc.',
          ressources:[{type:'bloc',id:'lampes-rvb'}],
@@ -78,24 +78,26 @@ window.NOTIONS={
       {id:'composants-passifs', titre:'Composants passifs : R, L, C', parent:'electricite', resume:'Ce qui se passe vraiment dans une résistance, une bobine et un condensateur.'},
         {id:'resistance', titre:'La résistance', parent:'composants-passifs', resume:'Les électrons sont déviés par les défauts et les vibrations du métal : l’élan perdu à chaque choc devient de la chaleur, c’est l’effet Joule.',
          ressources:[{type:'animation',id:CE,ancre:'resistance',titre:'La résistance : des électrons déviés par les atomes'},{type:'bloc',id:'resistance-electrique'}]},
+        {id:'champ-magnetique', titre:'Le champ magnétique', parent:'composants-passifs', resume:'Ce qui dit, en chaque point, dans quel sens une boussole se tourne. Il apparaît dès que des charges bougent.',
+         ressources:[{type:'animation',id:CE,ancre:'champ',titre:'C’est quoi, un champ magnétique ?'},{type:'bloc',id:'champ-magnetique'}]},
         {id:'bobine', titre:'La bobine et l’inductance', parent:'composants-passifs', resume:'Une bobine s’oppose à tout changement du courant qui la traverse, par la loi de Faraday : u_L = L × di/dt.',
          ressources:[{type:'animation',id:CE,ancre:'bobine',titre:'La bobine : un champ magnétique qui résiste au changement'},{type:'bloc',id:'bobine-inductance'}],
-         applications:[{type:'animation',id:PR,ancre:'dephasage',titre:'Rappel avant le circuit réel'}]},
+         applications:[{type:'animation',id:PR,ancre:'dephasage',titre:'L’énergie qui entre, puis ressort'}]},
         {id:'condensateur', titre:'Le condensateur et la capacité', parent:'composants-passifs', resume:'Un condensateur s’oppose à tout changement de la tension à ses bornes : i = C × du/dt.',
          ressources:[{type:'animation',id:CE,ancre:'condensateur',titre:'Le condensateur : trop d’électrons d’un côté, pas assez de l’autre'},{type:'bloc',id:'condensateur-capacite'}],
-         applications:[{type:'animation',id:PR,ancre:'dephasage',titre:'Rappel avant le circuit réel'}]},
+         applications:[{type:'animation',id:PR,ancre:'dephasage',titre:'L’énergie qui entre, puis ressort'}]},
       {id:'fil-electrique', titre:'Le fil électrique', parent:'electricite', resume:'La dérive très lente des électrons contre la propagation quasi instantanée de l’énergie par le champ qui entoure le fil.',
        ressources:[{type:'animation',id:CE,ancre:'fil',titre:'Le fil : des électrons lents, une énergie très rapide'},{type:'bloc',id:'fil-electrique'}]},
       {id:'puissance-alternatif', titre:'Puissance en régime alternatif', parent:'electricite', resume:'Comment le déphasage entre tension et courant se traduit en puissances active, réactive et apparente.'},
         {id:'dephasage-bobine-condensateur', titre:'Le déphasage dans un circuit réel', parent:'puissance-alternatif', resume:'Une charge inductive et un condensateur de compensation en parallèle : le courant de ligne change de phase sans toucher au courant de la charge.',
-         ressources:[{type:'animation',id:PR,ancre:'circuit',titre:'Le circuit réel : charge et compensation'}]},
+         ressources:[{type:'animation',id:PR,ancre:'circuit',titre:'Un moteur, et le condensateur qui l’aide'}]},
         {id:'triangle-puissances', titre:'Le triangle des puissances', parent:'puissance-alternatif', resume:'P (watts, actif), Q (volt-ampères réactifs) et S (volt-ampères, apparent) : S² = P² + Q².',
-         ressources:[{type:'animation',id:PR,ancre:'triangle',titre:'Le triangle des puissances'}]},
+         ressources:[{type:'animation',id:PR,ancre:'triangle',titre:'Trois puissances, un triangle'},{type:'bloc',id:'triangle-puissances'}]},
         {id:'compensation-reactive', titre:'Compenser l’énergie réactive', parent:'puissance-alternatif', resume:'Un condensateur en parallèle réduit le courant de ligne sans rien changer à la puissance utile : c’est ce que facture Enedis au-delà d’un certain seuil.',
          ressources:[{type:'animation',id:PR,ancre:'compensation',titre:'Pourquoi on compense'}]},
     {id:'forces-contact', titre:'Forces et contact', parent:'physique', resume:'Ce qui se passe quand deux objets se touchent et se poussent.'},
       {id:'contact-atomes', titre:'Pourquoi deux objets se touchent sans se traverser', parent:'forces-contact', resume:'Les nuages d’électrons des deux surfaces se repoussent vers 0,3 à 0,4 nm entre noyaux : c’est ça, toucher.',
-       ressources:[{type:'animation',id:TA,ancre:'deux-atomes',titre:'Deux atomes qui s’approchent'},{type:'animation',id:TA,ancre:'surfaces',titre:'Le doigt qui appuie, atome par atome'}]},
+       ressources:[{type:'animation',id:TA,ancre:'zoom',titre:'Du doigt aux électrons, en un seul zoom'},{type:'animation',id:TA,ancre:'deux-atomes',titre:'Deux atomes qui s’approchent'},{type:'animation',id:TA,ancre:'surfaces',titre:'Le doigt qui appuie, atome par atome'}]},
       {id:'adhesion', titre:'Coller ou se repousser', parent:'forces-contact', resume:'Au contact, deux surfaces se lient s’il reste des places libres, et se repoussent si tout est déjà en couple : métaux propres dans le vide contre surfaces à l’air.',
        ressources:[{type:'animation',id:TA,ancre:'couche-incomplete',titre:'Et si la dernière couche n’est pas pleine ?'},{type:'animation',id:AL,ancre:'froid',titre:'Presser deux métaux à froid'}]},
       {id:'surface-reelle', titre:'Surface de contact réelle', parent:'forces-contact', resume:'Deux surfaces ne se touchent que par leurs bosses : une petite fraction de la surface apparente.',
@@ -148,7 +150,7 @@ window.NOTIONS={
        applications:[{type:'animation',id:D,ancre:'couleur',titre:'Le réseau d’un cristal III-V'}]},
       {id:'cc-cfc', titre:'Cube centré et cube à faces centrées', parent:'solides', resume:'Les deux rangements du fer : ferrite (CC) sous 912 °C, austénite (CFC) au-dessus. Le nickel garde l’austénite à température ambiante.',
        ressources:[{type:'animation',id:NI,ancre:'austenite',titre:'Fer en cube centré, nickel en cube à faces centrées'}],
-       applications:[{type:'animation',id:NI,ancre:'usages',titre:'À quoi sert le nickel dans les alliages'}]},
+       applications:[{type:'animation',id:NA,ancre:'metiers',titre:'À quoi sert le nickel dans les alliages'}]},
       {id:'substitution-insertion', titre:'Atomes en substitution et en insertion', parent:'solides', resume:'Dans un alliage, un atome de même taille remplace un atome du réseau (chrome, nickel dans le fer) ; un petit atome se glisse dans les trous (carbone).',
        ressources:[{type:'animation',id:NI,ancre:'austenite',titre:'Les éléments de l’inox en 3D'}]},
       {id:'dislocations', titre:'Glissement et dislocations', parent:'solides', resume:'Un métal se plie parce que ses plans d’atomes les plus serrés glissent, une rangée à la fois.',
@@ -246,6 +248,7 @@ window.NOTIONS={
     ['dephasage-bobine-condensateur','condensateur','le courant qui compense ce retard'],
     ['triangle-puissances','dephasage-bobine-condensateur','P et Q sont U fois les courants du circuit'],
     ['compensation-reactive','triangle-puissances','moins de Q, S se rapproche de P'],
+    ['champ-magnetique','bobine','la bobine empile des tours de fil : leurs champs s’ajoutent'],
     ['fil-electrique','propagation','l’énergie se propage par le champ, à une vitesse proche de c']
   ]
 };

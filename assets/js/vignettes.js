@@ -120,5 +120,14 @@ window.VIGNETTES={
 <path d="M200 96 V38" stroke="#5AA9FF" stroke-width="5" stroke-linecap="round"/>
 <path d="M70 96 L200 38" stroke="#FF3D33" stroke-width="3.2" stroke-linecap="round"/>
 <path d="M200 38 l-13 2 l6 12 z" fill="#FF3D33"/>
-<path d="M70 70 A26 26 0 0 1 90 82" fill="none" stroke="#E8EEF4" stroke-opacity=".5" stroke-width="1.4"/></svg>`
+<path d="M70 70 A26 26 0 0 1 90 82" fill="none" stroke="#E8EEF4" stroke-opacity=".5" stroke-width="1.4"/></svg>`,
+/* nickel dans les alliages : aube de réacteur incandescente, et atomes dont certains sont du nickel (vert) */
+'nickel-alliages':`<svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="nab" x2="1" y2="1"><stop offset="0" stop-color="#FFD08A"/><stop offset=".5" stop-color="#FF7A2E"/><stop offset="1" stop-color="#B53A14"/></linearGradient>
+<radialGradient id="nag" cx=".35" cy=".3"><stop offset="0" stop-color="#F2F6F9"/><stop offset=".5" stop-color="#A9B4BF"/><stop offset="1" stop-color="#4B5661"/></radialGradient>
+<radialGradient id="nan" cx=".35" cy=".3"><stop offset="0" stop-color="#D6FFE8"/><stop offset=".5" stop-color="#4FD08A"/><stop offset="1" stop-color="#1C6B41"/></radialGradient>
+<radialGradient id="nah"><stop offset="0" stop-color="#FF7A2E" stop-opacity=".5"/><stop offset="1" stop-color="#FF7A2E" stop-opacity="0"/></radialGradient></defs>
+<circle cx="120" cy="56" r="58" fill="url(#nah)"/><path d="M104 100C96 70 100 34 118 10C138 22 144 66 138 100z" fill="url(#nab)"/><rect x="92" y="98" width="58" height="14" rx="3" fill="#5A6672"/>
+<g fill="url(#nag)"><circle cx="196" cy="34" r="12"/><circle cx="244" cy="34" r="12"/><circle cx="268" cy="34" r="12"/><circle cx="208" cy="55" r="12"/><circle cx="232" cy="55" r="12"/><circle cx="196" cy="76" r="12"/><circle cx="220" cy="76" r="12"/><circle cx="268" cy="76" r="12"/><circle cx="232" cy="97" r="12"/><circle cx="256" cy="97" r="12"/></g>
+<g fill="url(#nan)"><circle cx="220" cy="34" r="12"/><circle cx="256" cy="55" r="12"/><circle cx="244" cy="76" r="12"/><circle cx="208" cy="97" r="12"/></g></svg>`
 };

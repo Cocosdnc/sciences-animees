@@ -43,8 +43,8 @@
 ### Que se passe-t-il quand on touche un objet ?  (`toucher-atomes`)
 - Domaine : physique · niveaux : collège, lycée, supérieur · ajout : 2026-11-12
 - Dossier : `animations/physique/toucher-atomes/index.html`
-- Sections (ancres utilisables dans `notions.js`) : `#vide` Un noyau minuscule dans un grand nuage · `#deux-atomes` Deux atomes qui s’approchent · `#antiliante` Pourquoi deux nuages pleins se repoussent · `#couche-incomplete` Et si la dernière couche n’est pas pleine ? · `#surfaces` Ton doigt appuie sur l’objet · `#retenir` Alors, est-ce qu’on touche vraiment ?
-- Modèles utilisés : `liante-antiliante`, `energie-liaison`
+- Sections (ancres utilisables dans `notions.js`) : `#zoom` Zoome, zoome, zoome : du doigt aux électrons · `#vide` Un noyau minuscule dans un grand nuage · `#deux-atomes` Deux atomes qui s’approchent · `#antiliante` Pourquoi deux nuages pleins se repoussent · `#couche-incomplete` Et si la dernière couche n’est pas pleine ? · `#surfaces` Ton doigt appuie sur l’objet · `#retenir` Alors, est-ce qu’on touche vraiment ?
+- Modèles utilisés : `zoom-contact`, `liante-antiliante`, `energie-liaison`
 
 ### Coller deux métaux, est-ce faire un alliage ?  (`alliage`)
 - Domaine : chimie · niveaux : collège, lycée, supérieur · ajout : 2026-11-12
@@ -56,19 +56,25 @@
 - Domaine : chimie · niveaux : lycée, supérieur · ajout : 2026-12-13
 - Dossier : `animations/chimie/nickel/index.html`
 - Sections (ancres utilisables dans `notions.js`) : `#usages` À quoi sert le nickel dans les alliages · `#images` Le nickel, du minerai vert au métal gris · `#vert` Pourquoi l’ion nickel est vert · `#austenite` Fer en cube centré, nickel en cube à faces centrées · `#glissement` Un plan d’oranges qui glisse sur un autre · `#froid` Pourquoi l’acier ordinaire casse au froid, et pas l’inox · `#retenir` Ce que fait le nickel
-- Modèles utilisés : `saut-electron`
+- Modèles utilisés : `couleur-matiere`, `saut-electron`
 
 ### Les composants électroniques, vus de l’intérieur  (`composants-electroniques`)
 - Domaine : physique · niveaux : collège, lycée, supérieur · ajout : 2026-12-16
 - Dossier : `animations/physique/composants-electroniques/index.html`
-- Sections (ancres utilisables dans `notions.js`) : `#resistance` La résistance : des électrons déviés par les atomes · `#bobine` La bobine : un champ magnétique qui résiste au changement · `#condensateur` Le condensateur : trop d’électrons d’un côté, pas assez de l’autre · `#fil` Le fil : des électrons lents, une énergie très rapide · `#retenir` Ce que fait chaque composant
-- Modèles utilisés : `resistance-electrique`, `bobine-inductance`, `condensateur-capacite`, `fil-electrique`
+- Sections (ancres utilisables dans `notions.js`) : `#resistance` La résistance : des électrons déviés par les atomes · `#champ` C’est quoi, un champ magnétique ? · `#bobine` La bobine : un champ magnétique qui résiste au changement · `#condensateur` Le condensateur : trop d’électrons d’un côté, pas assez de l’autre · `#fil` Le fil : des électrons lents, une énergie très rapide · `#retenir` Ce que fait chaque composant
+- Modèles utilisés : `resistance-electrique`, `champ-magnetique`, `bobine-inductance`, `condensateur-capacite`, `fil-electrique`
 
-### Puissance active, réactive, apparente : le déphasage dans un réseau électrique  (`puissance-reseaux`)
+### À quoi sert le nickel dans les alliages ?  (`nickel-alliages`)
+- Domaine : chimie · niveaux : collège, lycée, supérieur · ajout : 2026-12-23
+- Dossier : `animations/chimie/nickel-alliages/index.html`
+- Sections (ancres utilisables dans `notions.js`) : `#metiers` Le même objet, avec et sans nickel · `#pourquoi` Pourquoi un peu de nickel change tout
+- Modèles utilisés : `nickel-usages`
+
+### L’énergie qui sert, et celle qui fait des allers-retours  (`puissance-reseaux`)
 - Domaine : physique · niveaux : lycée, supérieur · ajout : 2026-12-16
 - Dossier : `animations/physique/puissance-reseaux/index.html`
-- Sections (ancres utilisables dans `notions.js`) : `#dephasage` Deux comportements qui vont se combiner · `#circuit` Une charge inductive, un condensateur en parallèle · `#triangle` Le triangle des puissances : active, réactive, apparente · `#compensation` Le vrai coût d’un mauvais cos φ · `#retenir` Ce qu’il faut garder de ce déphasage
-- Modèles utilisés : `bobine-inductance`, `condensateur-capacite`
+- Sections (ancres utilisables dans `notions.js`) : `#dephasage` Un radiateur garde l’énergie, une bobine la rend · `#circuit` Un moteur fait les deux, et le câble paie · `#triangle` Trois puissances, un triangle · `#compensation` Pourquoi les usines achètent des condensateurs · `#retenir` En quatre phrases
+- Modèles utilisés : `puissance-aller-retour`, `triangle-puissances`
 
 ## Modèles réutilisables (blocs)
 | id | titre | domaines | fichier | utilisé par |
@@ -94,21 +100,27 @@
 | `cones-sensibilite` | Les trois sortes de cônes | biologie, physique | `assets/js/blocs/cones-sensibilite.js` | `oeil-cones` |
 | `test-cones` | Test : une boule blanche éclairée en bleu, en vert, en rouge | biologie, physique | `assets/js/blocs/test-cones.js` | `oeil-cones` |
 | `resistance-electrique` | La résistance : des électrons freinés par des atomes en désordre | physique | `assets/js/blocs/resistance-electrique.js` | `composants-electroniques` |
-| `bobine-inductance` | La bobine : pourquoi le courant traîne, et l’étincelle à la coupure | physique | `assets/js/blocs/bobine-inductance.js` | `composants-electroniques`, `puissance-reseaux` |
-| `condensateur-capacite` | Le condensateur : des électrons entassés d’un côté, qui manquent de l’autre | physique | `assets/js/blocs/condensateur-capacite.js` | `composants-electroniques`, `puissance-reseaux` |
+| `bobine-inductance` | La bobine : pourquoi le courant traîne, et l’étincelle à la coupure | physique | `assets/js/blocs/bobine-inductance.js` | `composants-electroniques` |
+| `condensateur-capacite` | Le condensateur : des électrons entassés d’un côté, qui manquent de l’autre | physique | `assets/js/blocs/condensateur-capacite.js` | `composants-electroniques` |
 | `fil-electrique` | Le fil électrique : des électrons lents, une énergie très rapide | physique | `assets/js/blocs/fil-electrique.js` | `composants-electroniques` |
+| `champ-magnetique` | C’est quoi, un champ magnétique ? | physique | `assets/js/blocs/champ-magnetique.js` | `composants-electroniques` |
+| `puissance-aller-retour` | L’énergie qui va, l’énergie qui revient | physique | `assets/js/blocs/puissance-aller-retour.js` | `puissance-reseaux` |
+| `triangle-puissances` | Le triangle des puissances, et le câble qu’il faut | physique | `assets/js/blocs/triangle-puissances.js` | `puissance-reseaux` |
+| `zoom-contact` | Un doigt sur une table : zoom jusqu’aux électrons | physique, chimie, biologie | `assets/js/blocs/zoom-contact.js` | `toucher-atomes` |
+| `couleur-matiere` | De la lumière blanche à la couleur d’une matière | chimie, physique | `assets/js/blocs/couleur-matiere.js` | `nickel` |
+| `nickel-usages` | Avec ou sans nickel : cinq métiers d’un métal | chimie | `assets/js/blocs/nickel-usages.js` | `nickel-alliages` |
 
 ## Carte des notions (domaine › thème › sous-thème › notion)
 ### Physique (`physique`)
-- `lumiere` Lumière — 24 ressources
+- `lumiere` Lumière — 25 ressources
   - `propagation` Propagation de la lumière — 1 ressource
     - `vitesse-lumiere` Vitesse de la lumière — 1 ressource
   - `emission-lumiere` Émission de lumière — 3 ressources
     - `emission` Émission spontanée et stimulée — 2 ressources
     - `fluorescence` Absorber puis réémettre — 1 ressource
-  - `couleur-spectre` Couleur et spectre — 4 ressources
+  - `couleur-spectre` Couleur et spectre — 5 ressources
     - `longueur-onde` Longueur d’onde, énergie et couleur — 1 ressource
-    - `couleur-ions` La couleur des ions métalliques — 2 ressources · 1 application
+    - `couleur-ions` La couleur des ions métalliques — 3 ressources · 1 application
     - `synthese-additive` Synthèse additive — 1 ressource · 1 application
   - `diffusion-lumiere` Diffusion de la lumière — 14 ressources
     - `rayleigh` Diffusion de Rayleigh — 4 ressources
@@ -125,7 +137,7 @@
   - `onde-stationnaire` Ondes stationnaires — 2 ressources
   - `oscillateurs-couples` Oscillateurs couplés — 1 ressource
   - `interferences` Interférences — **à venir** · 2 applications
-- `electricite` Électricité — 16 ressources
+- `electricite` Électricité — 19 ressources
   - `tension-acceleration` Tension et accélération des électrons — 1 ressource
   - `semi-conducteurs` Semi-conducteurs — 3 ressources
     - `dopage` Dopage n et p — 1 ressource
@@ -134,17 +146,18 @@
   - `applications-electricite` Applications — application
     - `diode` Diodes électroluminescentes et laser — application
     - `tube-cathodique` Canon à électrons — application
-  - `composants-passifs` Composants passifs : R, L, C — 6 ressources
+  - `composants-passifs` Composants passifs : R, L, C — 8 ressources
     - `resistance` La résistance — 2 ressources
+    - `champ-magnetique` Le champ magnétique — 2 ressources
     - `bobine` La bobine et l’inductance — 2 ressources · 1 application
     - `condensateur` Le condensateur et la capacité — 2 ressources · 1 application
   - `fil-electrique` Le fil électrique — 2 ressources
-  - `puissance-alternatif` Puissance en régime alternatif — 3 ressources
+  - `puissance-alternatif` Puissance en régime alternatif — 4 ressources
     - `dephasage-bobine-condensateur` Le déphasage dans un circuit réel — 1 ressource
-    - `triangle-puissances` Le triangle des puissances — 1 ressource
+    - `triangle-puissances` Le triangle des puissances — 2 ressources
     - `compensation-reactive` Compenser l’énergie réactive — 1 ressource
-- `forces-contact` Forces et contact — 5 ressources
-  - `contact-atomes` Pourquoi deux objets se touchent sans se traverser — 2 ressources
+- `forces-contact` Forces et contact — 6 ressources
+  - `contact-atomes` Pourquoi deux objets se touchent sans se traverser — 3 ressources
   - `adhesion` Coller ou se repousser — 2 ressources
   - `surface-reelle` Surface de contact réelle — 1 ressource
 - `atome-liaisons` Atome et liaisons — 27 ressources
@@ -209,4 +222,4 @@
 - `sinus` Fonctions sinus et ondes (sous `fonctions`) : La forme de toutes les ondes, et leurs additions.
 - `exponentielle` Exponentielle (sous `fonctions`) : Ce qui décroît en gardant la même proportion : nuages électroniques, absorption.
 
-_11 animations · 24 modèles · 91 notions · 66 liens._
+_12 animations · 30 modèles · 92 notions · 67 liens._

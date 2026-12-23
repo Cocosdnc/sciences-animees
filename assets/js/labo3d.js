@@ -103,6 +103,7 @@ function scene(cv,o){ o=o||{}; const actif=init(), ctx=cv.getContext('2d');
   function seg(geo,a,b,r,col,q){ const X=sub(b,a), l=len(X); if(l<1e-6) return; const u=norm(X), N=norm(cross(u,Math.abs(u[1])<.9?[0,1,0]:[1,0,0])), B=cross(u,N); pousser(geo,[X[0],X[1],X[2],0,N[0]*r,N[1]*r,N[2]*r,0,B[0]*r,B[1]*r,B[2]*r,0,a[0],a[1],a[2],1],col,q); }
   S.cyl=(a,b,r,col,q)=>seg(BASE.cyl,a,b,r,col,q);
   S.fleche=(a,b,r,col,q)=>{ const X=sub(b,a),l=len(X); if(l<r*1.5) return; const t=Math.min(l*.6,r*5), m=add(b,norm(X),-t); seg(BASE.cyl,a,m,r,col,q); seg(BASE.cone,m,b,r*2.5,col,q); };
+  S.cone=(a,b,r,col,q)=>seg(BASE.cone,a,b,r,col,q);
   S.boite=(c,s,col,q)=>pousser(BASE.boite,[s[0],0,0,0,0,s[1],0,0,0,0,s[2],0,c[0],c[1],c[2],1],col,q);
   S.mesh=(geo,col,q)=>{ q=q||{}; const e=q.ech||1,[x,y,z]=q.rot||[0,0,0],cx=Math.cos(x),sx=Math.sin(x),cy=Math.cos(y),sy=Math.sin(y),cz=Math.cos(z),sz=Math.sin(z),t=q.pos||[0,0,0];
     pousser(geo,[cz*cy*e,sz*cy*e,-sy*e,0,(cz*sy*sx-sz*cx)*e,(sz*sy*sx+cz*cx)*e,cy*sx*e,0,(cz*sy*cx+sz*sx)*e,(sz*sy*cx-cz*sx)*e,cy*cx*e,0,t[0],t[1],t[2],1],col,q); };
@@ -126,6 +127,7 @@ function scene(cv,o){ o=o||{}; const actif=init(), ctx=cv.getContext('2d');
     if(Math.hypot(dx,dy)>16) L.lead(ctx,q[0],q[1],L.clamp(q[0],x+6,x+w-6),y+(dy<0?11:-11)); L.rr(ctx,x,y-11,w,22,5,'rgba(5,8,11,.82)'); ctx.font='500 13px "IBM Plex Sans","Segoe UI",sans-serif'; ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.fillStyle=col||L.C.ink; ctx.fillText(s,x+7,y+.5); };
   return S; }
 
+function chaineDe(m){ const d=document.createElement('div'); d.className='chaine'; d.innerHTML=m.map((q,i)=>(i?'<b aria-hidden="true">→</b>':'')+'<span></span>').join(''); d.querySelectorAll('span').forEach((n,i)=>n.textContent=m[i]); return d; }
 /* ---------- habillage commun d'un composant ----------
    def = { aria, etapes:[{nom, cam, echelle, legende:()=>[titre,texte], dessine(S,dt), etiquettes(S), entree()}],
            reglages:html, voir:{étape:[noms data-r visibles]}, mesures:()=>[[nom,valeur,couleur]…], courbe(ctx,W,H), info, pas(dt,étape) } */
@@ -137,10 +139,12 @@ function bloc(el,def){
   L.infoBar($('.infobar'),$('.infobox'),Object.keys(def.info),def.info);
   const bt=[...el.querySelectorAll('.etapes button')], suite=$('.suite'); let voile=0, cible=0, tm=1, dern='', dm='';
   B.legende=()=>{ const l=def.etapes[B.etape].legende(), k=l.join('|'); if(k===dern) return; dern=k; $('.caption b').textContent=l[0]; $('.caption span').textContent=l[1]; };
-  function poser(i){ B.etape=i; const e=def.etapes[i]; S.vue(JSON.parse(JSON.stringify(e.cam))); bt.forEach((b,k)=>b.setAttribute('aria-pressed',k===i)); $('.scale').textContent=e.echelle||''; $('.scale').hidden=!e.echelle;
+  function poser(i){ B.etape=i; const e=def.etapes[i]; S.vue(JSON.parse(JSON.stringify(e.cam))); bt.forEach((b,k)=>b.setAttribute('aria-pressed',k===i)); el.querySelectorAll('.chaine span').forEach((n,k)=>n.className=k===i?'ici':k<i?'vu':''); $('.scale').textContent=e.echelle||''; $('.scale').hidden=!e.echelle;
     el.querySelectorAll('.lc [data-r]').forEach(n=>{ n.hidden=!def.voir[i].includes(n.dataset.r); }); suite.hidden=i===def.etapes.length-1; if(!suite.hidden) suite.textContent='Suivant : '+def.etapes[i+1].nom.toLowerCase()+' →'; if(def.courbe) $('.courbe').hidden=!!e.sansCourbe; if(e.entree) e.entree(); B.legende(); }
   B.aller=i=>{ if(i===B.etape&&!voile) return; if(L.reduce){ poser(i); return; } cible=i; voile=voile>0?voile:.0001; };
   bt.forEach((b,i)=>b.onclick=()=>B.aller(i)); suite.onclick=()=>{ B.aller(B.etape+1); };
+  if(def.etapes.length===5) $('.etapes').classList.add('cinq');
+  if(def.etapes[0].m) $('.view').after(chaineDe(def.etapes.map(e=>e.m)));
   if(def.monte) def.monte(B); poser(0);
   const cc=def.courbe?$('.courbe canvas').getContext('2d'):null;
   L.onFrame(dt=>{ if(voile>0){ const av=voile; voile+=dt*2.2; if(av<.5&&voile>=.5) poser(cible); if(voile>=1) voile=0; }
@@ -149,7 +153,25 @@ function bloc(el,def){
     if(cc){ const c=cc.canvas,W=c.parentElement.clientWidth,H=96,dd=Math.min(2,devicePixelRatio||1); if(c.width!==Math.round(W*dd)){ c.width=Math.round(W*dd); c.height=H*dd; c.style.height=H+'px'; } cc.setTransform(dd,0,0,dd,0,0); cc.fillStyle='#070B0F'; cc.fillRect(0,0,W,H); def.courbe(cc,W,H); }
     tm+=dt; if(tm>.12){ tm=0; const h=def.mesures(B.etape).map(m=>'<div><span>'+m[0]+'</span><b'+(m[2]?' style="color:'+m[2]+'"':'')+'>'+m[1]+'</b></div>').join(''); if(h!==dm){ dm=h; $('.mesures').innerHTML=h; } B.legende(); } },el);
   return B; }
+/* ---------- film : une histoire en courts chapitres, qui part de zéro ----------
+   def = { aria, chapitres:[{d:secondes, cam:[yaw,pitch,dist,[x,y,z]], t:titre, x:texte, m:maillon de la chaîne cause → effet, echelle, voir:[réglages], courbe:bool}],
+           dessine(S,F,dt), etiquettes(S,F), mesures(F), pas(F,dt), reglages:html, monte(B,F), info, courbe }
+   F = {c:chapitre, s:avancement 0-1, t:temps}. t et x peuvent être des fonctions. */
+function film(el,def){ const ch=def.chapitres, F={c:0,s:0,t:0}, val=v=>typeof v==='function'?v(F):v; let rem=[0,0], cv=ch[0].cam, B=null;
+  const camO=c=>({yaw:c[0],pitch:c[1],dist:c[2],cible:c[3].slice()}), noms=[...new Set(((def.reglages||'').match(/data-r="([^"]+)"/g)||[]).map(q=>q.slice(8,-1)))];
+  B=bloc(el,{aria:def.aria,ratio:def.ratio,ratioTel:def.ratioTel,info:def.info,courbe:def.courbe,voir:[['film',...noms]],
+    reglages:'<div class="film" data-r="film"><button type="button" aria-label="Chapitre précédent">←</button><span></span><button type="button" class="primary">Suite →</button><button type="button">Revoir</button></div>'+(def.reglages||''),
+    mesures:()=>def.mesures?def.mesures(F):[], pas(dt){ F.t+=dt; F.s=Math.min(1,F.s+dt/ch[F.c].d); if(def.pas) def.pas(F,dt); },
+    etapes:[{nom:'',cam:camO(ch[0].cam),legende:()=>[val(ch[F.c].t),val(ch[F.c].x)],
+      dessine(S,dt){ const v=ch[F.c].cam,k=1-Math.exp(-dt*2.4),c=S.cam; if(!def.cam){ c.dist+=(v[2]-c.dist)*k; c.cible=c.cible.map((q,n)=>q+(v[3][n]-q)*k); c.yaw+=rem[0]*k; c.pitch+=rem[1]*k; rem=rem.map(q=>q*(1-k)); } else def.cam(S,F,dt); def.dessine(S,F,dt); },
+      etiquettes(S){ if(def.etiquettes) def.etiquettes(S,F); } }] });
+  el.querySelector('.etapes').hidden=true; const b=B.r('film').children, ml=ch.map((c,i)=>[c.m,i]).filter(q=>q[0]);
+  if(ml.length)el.querySelector('.view').after(chaineDe(ml.map(q=>q[0])));
+  B.jouer=c=>{ c=L.clamp(c,0,ch.length-1); const v=ch[c].cam; rem=[v[0]-cv[0]+(c===F.c?rem[0]:0),v[1]-cv[1]+(c===F.c?rem[1]:0)]; cv=v; const av=F.c; F.c=c; F.s=0; b[1].textContent=(c+1)+' / '+ch.length; b[0].disabled=c===0; b[2].disabled=c===ch.length-1;
+    noms.forEach(n=>{ el.querySelectorAll('[data-r="'+n+'"]').forEach(q=>q.hidden=!(ch[c].voir||[]).includes(n)); }); const sc=el.querySelector('.scale'); sc.hidden=!ch[c].echelle; sc.textContent=ch[c].echelle||''; const co=el.querySelector('.courbe'); if(co) co.hidden=!ch[c].courbe;
+    el.querySelectorAll('.chaine span').forEach((n,i)=>n.className=ml[i][1]<=c?(ml.filter(q=>q[1]<=c).length-1===i?'ici':'vu'):''); if(def.entree) def.entree(F,av); B.legende(); };
+  b[0].onclick=()=>B.jouer(F.c-1); b[2].onclick=()=>B.jouer(F.c+1); b[3].onclick=()=>B.jouer(F.c); if(def.monte) def.monte(B,F); B.jouer(0); B.F=F; return B; }
 /* nombre lisible, à la française : nb(0.0123,'A') → 12,3 mA */
 function nb(v,u){ const a=Math.abs(v); if(a<1e-15) return '0 '+u; const P=[[1e9,'G'],[1e6,'M'],[1e3,'k'],[1,''],[1e-3,'m'],[1e-6,'µ'],[1e-9,'n']]; const q=P.find(p=>a>=p[0]*.9995)||P[6]; const x=v/q[0]; return x.toLocaleString('fr-FR',{maximumFractionDigits:Math.abs(x)>=99.95?0:Math.abs(x)>=9.995?1:2}).replace('-','−')+' '+q[1]+u; }
-window.Labo3D={scene,bloc,surface,tour,tube,nb,add,sub,norm,cross,dot,len};
+window.Labo3D={scene,bloc,film,surface,tour,tube,nb,add,sub,norm,cross,dot,len};
 })();

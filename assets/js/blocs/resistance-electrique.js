@@ -42,7 +42,7 @@ Labo.defineBloc('resistance-electrique',{
           if(e.fl>0) e.fl-=dt; });
         trace.push(es[0].p.slice()); if(trace.length>150) trace.shift(); },
       etapes:[
-        {nom:'Le composant', echelle:'corps ≈ 6 mm', cam:{yaw:.35,pitch:.35,dist:7.4,cible:[0,0,0]},
+        {nom:'Le composant', m:'la tension pousse les électrons', echelle:'corps ≈ 6 mm', cam:{yaw:.35,pitch:.35,dist:7.4,cible:[0,0,0]},
           legende:()=>T>155?['Trop chaud : elle va brûler','Ce modèle courant supporte 0,25 W. Au-delà, il ne peut plus évacuer la chaleur assez vite. Baisse la tension ou augmente la résistance.']:['Les anneaux donnent sa valeur : '+anneaux().slice(0,4).map(c=>c[0]).join(', '),'Trois chiffres, puis le nombre de zéros (or : diviser par 10), puis la précision (marron : ± 1 %). Change la résistance : les anneaux changent. Monte la tension : elle chauffe.'],
           dessine(S){ const f=L.clamp((T-45)/170,0,1); S.cyl([-3.5,0,0],[-1.55,0,0],.075,'#C9CED4',{m:.9}); S.cyl([1.55,0,0],[3.5,0,0],.075,'#C9CED4',{m:.9});
             const col=T>155?'#3A3431':'#5B9BC4'; S.mesh(corps,col); for(const s of [-1,1]) S.cyl([s*1.45,0,0],[s*1.612,0,0],.52,col); anneaux().forEach((c,i)=>S.mesh(bandes[i],c[1],i===3&&c===OR?{m:.7}:{}));
@@ -50,13 +50,13 @@ Labo.defineBloc('resistance-electrique',{
             const v=Math.min(1.6,Math.sqrt(I()*1000)*.18); for(let i=0;i<8;i++){ const q=((i/8-temps*v*.12)%1+1)%1, x=q<.5?-3.5+q*2*1.9:1.6+(q-.5)*2*1.9; if(U>0) S.elec([x,.0,.09],.05); } },
           etiquettes(S){ const c=VAL[k][1]; if(S.tel){ S.tag([BX[2],.55,0],c.join(' ')+(VAL[k][2]<0?'  ÷ 10':VAL[k][2]?'  × 10':'  × 1'),'',-20,-50); S.tag([BX[4],.62,0],'± 1 %','',0,-44); return; } [0,1,2].forEach(i=>S.tag([BX[i],.55,0],String(c[i]),'',0,-44)); S.tag([BX[3],.55,0],VAL[k][2]<0?'÷ 10':VAL[k][2]===0?'× 1':'× 10','',0,-44); S.tag([BX[4],.62,0],'± 1 %','',0,-44);
             if(U>0) S.tag([2.6,0,0],'électrons','#FF8A80',0,46); }},
-        {nom:'Sous la laque', echelle:'film ≈ 0,1 µm d’épaisseur', cam:{yaw:.25,pitch:.42,dist:6.3,cible:[0,0,0]},
+        {nom:'Sous la laque', m:'ils n’ont qu’un chemin long et étroit', echelle:'film ≈ 0,1 µm d’épaisseur', cam:{yaw:.25,pitch:.42,dist:6.3,cible:[0,0,0]},
           legende:()=>['La bande grise en hélice, c’est elle le métal qui résiste','Le bâton blanc est en céramique, isolante. On l’a recouvert de métal, puis on a creusé un sillon en spirale : il reste cette bande, seul chemin pour le courant. '+(k>3?'Ici elle est longue et étroite : peu d’électrons passent à la fois, la résistance est grande.':'Ici elle est courte et large : beaucoup d’électrons passent, la résistance est petite.')+' Change la résistance et regarde l’hélice.'],
           dessine(S){ S.cyl([-3.5,0,0],[-1.3,0,0],.075,'#C9CED4',{m:.9}); S.cyl([1.3,0,0],[3.5,0,0],.075,'#C9CED4',{m:.9}); S.cyl([-1.3,0,0],[1.3,0,0],.42,'#EDE8DC'); for(const s of [-1,1]) S.cyl([s*1.04,0,0],[s*1.36,0,0],.475,'#AEB6BE',{m:.9});
             S.mesh(piste(),METAL,{m:.7,e:L.clamp((T-60)/400,0,.5)}); S.mesh(moitie,'#5B9BC4'); anneaux().forEach((c,i)=>S.mesh(demi[i],c[1]));
             const n=Math.round(tours[k]*9), v=Math.min(.09,Math.sqrt(I()*1000)*.012); if(U>0) for(let i=0;i<n;i++){ const u=((i/n-temps*v)%1+1)%1, q=surPiste(u,0); S.elec([q[0],q[1]*1.09,q[2]*1.09],.034); } },
           etiquettes(S){ S.tag([.55,-.42,.2],'bande de métal','#D5DCE4',30,62); S.tag([-1.2,.4,.3],'capuchon relié au fil','',-40,-58); S.tag([.7,.4,-.35],'laque (coupée)','#9CC7E4',60,-52); }},
-        {nom:'Zoom dans la bande', cam:{yaw:.25,pitch:.42,dist:6.3,cible:[0,0,0]}, entree(){ trace=[]; zoom=0; auto=true; zPrec=0; },
+        {nom:'Zoom dans la bande', m:'ils cognent les atomes : ça freine et ça chauffe', cam:{yaw:.25,pitch:.42,dist:6.3,cible:[0,0,0]}, entree(){ trace=[]; zoom=0; auto=true; zPrec=0; },
           legende:()=>zoom<.3?['On plonge dans la bande de métal','Le petit cadre doré marque l’endroit où l’on va. C’est toujours la même résistance : on s’approche, rien d’autre.']:
             zoom<.8?['La bande, de près : du métal gris posé sur la céramique','Les électrons la suivent sur toute sa longueur. De chaque côté, le sillon blanc est isolant : ils ne peuvent pas sauter d’un tour à l’autre.']:
             U===0?['Dans la bande, sans tension : ça bouge, mais rien n’avance','Les électrons filent et rebondissent au hasard, autant à gauche qu’à droite : le courant est nul et le métal ne chauffe pas.']:
