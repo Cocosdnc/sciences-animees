@@ -129,5 +129,14 @@ window.VIGNETTES={
 <radialGradient id="nah"><stop offset="0" stop-color="#FF7A2E" stop-opacity=".5"/><stop offset="1" stop-color="#FF7A2E" stop-opacity="0"/></radialGradient></defs>
 <circle cx="120" cy="56" r="58" fill="url(#nah)"/><path d="M104 100C96 70 100 34 118 10C138 22 144 66 138 100z" fill="url(#nab)"/><rect x="92" y="98" width="58" height="14" rx="3" fill="#5A6672"/>
 <g fill="url(#nag)"><circle cx="196" cy="34" r="12"/><circle cx="244" cy="34" r="12"/><circle cx="268" cy="34" r="12"/><circle cx="208" cy="55" r="12"/><circle cx="232" cy="55" r="12"/><circle cx="196" cy="76" r="12"/><circle cx="220" cy="76" r="12"/><circle cx="268" cy="76" r="12"/><circle cx="232" cy="97" r="12"/><circle cx="256" cy="97" r="12"/></g>
-<g fill="url(#nan)"><circle cx="220" cy="34" r="12"/><circle cx="256" cy="55" r="12"/><circle cx="244" cy="76" r="12"/><circle cx="208" cy="97" r="12"/></g></svg>`
+<g fill="url(#nan)"><circle cx="220" cy="34" r="12"/><circle cx="256" cy="55" r="12"/><circle cx="244" cy="76" r="12"/><circle cx="208" cy="97" r="12"/></g></svg>`,
+/* nickel calédonien : plaque qui plonge, nappe verte posée sur le continent, terre rouge et pluie */
+'nickel-caledonien':`<svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="nca" x2="0" y2="1"><stop offset="0" stop-color="#7A3420"/><stop offset="1" stop-color="#2A120C"/></linearGradient></defs>
+<rect y="62" width="300" height="58" fill="url(#nca)"/><rect y="46" width="300" height="26" fill="#2F7FD0" fill-opacity=".35"/>
+<path d="M0 62H120C170 62 200 82 240 120H196C168 96 146 88 110 88H0z" fill="#566A3C"/><path d="M0 58H122C146 58 162 63 178 71L168 80C152 72 140 70 118 70H0z" fill="#C9A46B"/>
+<path d="M84 58C96 40 112 24 130 28C146 32 152 44 176 54C210 62 250 62 300 62V92H226C200 78 176 62 140 58z" fill="#7FA04A"/>
+<path d="M92 47C102 34 114 24 130 26C142 29 148 37 158 44L154 47C144 40 138 34 128 33C116 33 106 42 98 52z" fill="#B5472A"/>
+<path d="M170 56C210 62 250 61 300 61V66H226C204 66 186 62 170 56z" fill="#4C5763"/><path d="M246 61l14-26l14 26z" fill="#5B4A44"/><circle cx="260" cy="32" r="6" fill="#FF7A2E" fill-opacity=".7"/>
+<g stroke="#8FC4FF" stroke-width="1.6" stroke-linecap="round"><path d="M108 6l-3 9M124 4l-3 9M140 7l-3 9M152 14l-3 9"/></g></svg>`
 };

@@ -71,7 +71,12 @@ window.CATALOGUE={
      themes:['nickel','alliage','inox','acier','superalliage','Invar','nitinol','mémoire de forme','dilatation','froid','turbine','métal','Nouvelle-Calédonie'],
      resume:'Évier, cuve de gaz liquide, aube de réacteur, tige qui ne se dilate pas, fil qui retrouve sa forme : cinq objets en 3D, avec et sans nickel, et ce qui change entre leurs atomes.',
      chemin:'animations/chimie/nickel-alliages/', signe:'Ni', ajout:'2026-12-23',
-     blocs:['nickel-usages']},
+     blocs:['nickel-usages','inox-passif']},
+    {id:'nickel-caledonien', titre:'D’où vient le nickel de Nouvelle-Calédonie ?', domaine:'terre-univers', niveaux:['collège','lycée','supérieur'],
+     themes:['SVT','géologie','nickel','Nouvelle-Calédonie','plaques','subduction','obduction','péridotite','manteau','latérite','terre rouge','garniérite','altération','mine','Zealandia'],
+     resume:'Deux plaques, un continent qui coince, le fond de l’océan qui passe par-dessus, puis la pluie qui fait la terre rouge et rassemble le nickel. Deux films en 3D, pas à pas.',
+     chemin:'animations/terre-univers/nickel-caledonien/', signe:'péridotite', ajout:'2026-12-23',
+     blocs:['nouvelle-caledonie-plaques','laterite-nickel']},
     {id:'puissance-reseaux', titre:'L’énergie qui sert, et celle qui fait des allers-retours', domaine:'physique', niveaux:['lycée','supérieur'],
      themes:['puissance active','puissance réactive','puissance apparente','cos φ','déphasage','triangle des puissances','compensation','condensateur','bobine','réseau électrique','Enedis','énergie réactive','watt','var','VA'],
      resume:'Puissance active, réactive, apparente, sans prérequis : on suit des yeux les électrons et l’énergie dans un radiateur, une bobine, un moteur, puis un condensateur qui soulage le câble. En 3D, pas à pas.',
@@ -172,6 +177,15 @@ window.CATALOGUE={
      script:'assets/js/blocs/couleur-matiere.js'},
     {id:'nickel-usages', titre:'Avec ou sans nickel : cinq métiers d’un métal', domaines:['chimie'], niveaux:['collège','lycée','supérieur'],
      themes:['nickel','alliage','inox','Invar','nitinol','superalliage'], resume:'Cinq objets en 3D comparés avec et sans nickel, avec leurs atomes.',
-     script:'assets/js/blocs/nickel-usages.js'}
+     script:'assets/js/blocs/nickel-usages.js'},
+    {id:'inox-passif', titre:'Pourquoi l’inox ne rouille pas : le chrome et le nickel', domaines:['chimie'], niveaux:['collège','lycée','supérieur'],
+     themes:['rouille','corrosion','inox','chrome','nickel','oxyde','acide','nickel chrome'], resume:'À la surface du métal, atome par atome : la rouille, la peau de chrome qui se répare, et le nickel qui freine l’acide.',
+     script:'assets/js/blocs/inox-passif.js'},
+    {id:'nouvelle-caledonie-plaques', titre:'Nouvelle-Calédonie : le fond de l’océan passé par-dessus', domaines:['terre-univers'], niveaux:['collège','lycée','supérieur'],
+     themes:['plaques','subduction','obduction','péridotite','Nouvelle-Calédonie','SVT'], resume:'Coupe en 3D : subduction, blocage, obduction, rupture de la plaque et érosion.',
+     script:'assets/js/blocs/nouvelle-caledonie-plaques.js'},
+    {id:'laterite-nickel', titre:'De la roche verte à la terre rouge : le nickel se rassemble', domaines:['terre-univers','chimie'], niveaux:['collège','lycée','supérieur'],
+     themes:['latérite','terre rouge','altération','nickel','garniérite','saprolite','mine','SVT'], resume:'La pluie emporte le magnésium, laisse le fer qui rouille, et rassemble le nickel au fond du sol.',
+     script:'assets/js/blocs/laterite-nickel.js'}
   ]
 };

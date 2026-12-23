@@ -67,8 +67,14 @@
 ### À quoi sert le nickel dans les alliages ?  (`nickel-alliages`)
 - Domaine : chimie · niveaux : collège, lycée, supérieur · ajout : 2026-12-23
 - Dossier : `animations/chimie/nickel-alliages/index.html`
-- Sections (ancres utilisables dans `notions.js`) : `#metiers` Le même objet, avec et sans nickel · `#pourquoi` Pourquoi un peu de nickel change tout
-- Modèles utilisés : `nickel-usages`
+- Sections (ancres utilisables dans `notions.js`) : `#metiers` Le même objet, avec et sans nickel · `#rouille` Nickel chrome : qui protège l’inox ? · `#pourquoi` Pourquoi un peu de nickel change tout
+- Modèles utilisés : `nickel-usages`, `inox-passif`
+
+### D’où vient le nickel de Nouvelle-Calédonie ?  (`nickel-caledonien`)
+- Domaine : terre-univers · niveaux : collège, lycée, supérieur · ajout : 2026-12-23
+- Dossier : `animations/terre-univers/nickel-caledonien/index.html`
+- Sections (ancres utilisables dans `notions.js`) : `#plaques` Le fond de l’océan passe par-dessus · `#terre-rouge` La terre rouge : la pluie rassemble le nickel · `#retenir` Deux coups de chance à la suite
+- Modèles utilisés : `nouvelle-caledonie-plaques`, `laterite-nickel`
 
 ### L’énergie qui sert, et celle qui fait des allers-retours  (`puissance-reseaux`)
 - Domaine : physique · niveaux : lycée, supérieur · ajout : 2026-12-16
@@ -109,6 +115,9 @@
 | `zoom-contact` | Un doigt sur une table : zoom jusqu’aux électrons | physique, chimie, biologie | `assets/js/blocs/zoom-contact.js` | `toucher-atomes` |
 | `couleur-matiere` | De la lumière blanche à la couleur d’une matière | chimie, physique | `assets/js/blocs/couleur-matiere.js` | `nickel` |
 | `nickel-usages` | Avec ou sans nickel : cinq métiers d’un métal | chimie | `assets/js/blocs/nickel-usages.js` | `nickel-alliages` |
+| `inox-passif` | Pourquoi l’inox ne rouille pas : le chrome et le nickel | chimie | `assets/js/blocs/inox-passif.js` | `nickel-alliages` |
+| `nouvelle-caledonie-plaques` | Nouvelle-Calédonie : le fond de l’océan passé par-dessus | terre-univers | `assets/js/blocs/nouvelle-caledonie-plaques.js` | `nickel-caledonien` |
+| `laterite-nickel` | De la roche verte à la terre rouge : le nickel se rassemble | terre-univers, chimie | `assets/js/blocs/laterite-nickel.js` | `nickel-caledonien` |
 
 ## Carte des notions (domaine › thème › sous-thème › notion)
 ### Physique (`physique`)
@@ -186,9 +195,10 @@
     - `atome-lumiere-diode` La lumière des LED et du laser — application
 
 ### Chimie (`chimie`)
-- `solides` Solides et cristaux — 8 ressources
+- `solides` Solides et cristaux — 10 ressources
   - `cristaux` Cristaux et réseaux — **à venir** · 1 application
   - `cc-cfc` Cube centré et cube à faces centrées — 1 ressource · 1 application
+  - `corrosion` Rouille et inox — 2 ressources
   - `substitution-insertion` Atomes en substitution et en insertion — 1 ressource
   - `dislocations` Glissement et dislocations — 1 ressource
   - `ductile-fragile` Ductile ou fragile au froid — 1 ressource
@@ -207,6 +217,9 @@
   - `distances` Distances dans le système solaire — **à venir** · 1 application
 - `etoiles` Étoiles — **à venir**
   - `spectres-etoiles` La lumière des étoiles — **à venir**
+- `geologie` Plaques et roches — 4 ressources
+  - `subduction-obduction` Subduction et obduction — 2 ressources
+  - `alteration-laterite` Altération et terre rouge — 2 ressources
 
 ### Mathématiques (`maths`)
 - `fonctions` Fonctions — **à venir**
@@ -222,4 +235,4 @@
 - `sinus` Fonctions sinus et ondes (sous `fonctions`) : La forme de toutes les ondes, et leurs additions.
 - `exponentielle` Exponentielle (sous `fonctions`) : Ce qui décroît en gardant la même proportion : nuages électroniques, absorption.
 
-_12 animations · 30 modèles · 92 notions · 67 liens._
+_13 animations · 33 modèles · 96 notions · 71 liens._

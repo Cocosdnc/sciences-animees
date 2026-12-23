@@ -10,7 +10,7 @@
      même si elle a des applications.
    - liens : [idA, idB, 'nature du lien'] : relations transversales, souvent entre domaines.
    Les domaines eux-mêmes sont définis dans catalogue.js. */
-const D='diode-laser', AEL='atome-et-liaisons', TA='toucher-atomes', AL='alliage', VL='vitesse-lumiere', CD='ciel-et-diffusion', OC='oeil-cones', NQ='nombres-quantiques', NI='nickel', CE='composants-electroniques', PR='puissance-reseaux', NA='nickel-alliages';
+const D='diode-laser', AEL='atome-et-liaisons', TA='toucher-atomes', AL='alliage', VL='vitesse-lumiere', CD='ciel-et-diffusion', OC='oeil-cones', NQ='nombres-quantiques', NI='nickel', CE='composants-electroniques', PR='puissance-reseaux', NA='nickel-alliages', NC='nickel-caledonien';
 window.NOTIONS={
   noeuds:[
     /* ================= PHYSIQUE ================= */
@@ -151,6 +151,8 @@ window.NOTIONS={
       {id:'cc-cfc', titre:'Cube centré et cube à faces centrées', parent:'solides', resume:'Les deux rangements du fer : ferrite (CC) sous 912 °C, austénite (CFC) au-dessus. Le nickel garde l’austénite à température ambiante.',
        ressources:[{type:'animation',id:NI,ancre:'austenite',titre:'Fer en cube centré, nickel en cube à faces centrées'}],
        applications:[{type:'animation',id:NA,ancre:'metiers',titre:'À quoi sert le nickel dans les alliages'}]},
+      {id:'corrosion', titre:'Rouille et inox', parent:'solides', resume:'La rouille du fer laisse passer l’eau et continue ; l’oxyde de chrome forme une peau de 2 nm qui se referme seule. Le nickel, juste dessous, freine l’attaque des acides.',
+       ressources:[{type:'animation',id:NA,ancre:'rouille',titre:'Nickel chrome : qui protège l’inox ?'},{type:'bloc',id:'inox-passif'}]},
       {id:'substitution-insertion', titre:'Atomes en substitution et en insertion', parent:'solides', resume:'Dans un alliage, un atome de même taille remplace un atome du réseau (chrome, nickel dans le fer) ; un petit atome se glisse dans les trous (carbone).',
        ressources:[{type:'animation',id:NI,ancre:'austenite',titre:'Les éléments de l’inox en 3D'}]},
       {id:'dislocations', titre:'Glissement et dislocations', parent:'solides', resume:'Un métal se plie parce que ses plans d’atomes les plus serrés glissent, une rangée à la fois.',
@@ -177,12 +179,21 @@ window.NOTIONS={
        applications:[{type:'animation',id:VL,titre:'La Terre et la Lune à l’échelle'}]},
     {id:'etoiles', titre:'Étoiles', parent:'terre-univers', resume:'Ce que la lumière des étoiles nous apprend.'},
       {id:'spectres-etoiles', titre:'La lumière des étoiles', parent:'etoiles', resume:'Raies et couleurs : la composition et la température des étoiles.'},
+    {id:'geologie', titre:'Plaques et roches', parent:'terre-univers', resume:'Le sol bouge, se casse, remonte, puis la pluie l’use.'},
+      {id:'subduction-obduction', titre:'Subduction et obduction', parent:'geologie', resume:'Une plaque plonge sous l’autre ; si un continent arrive dans la fosse et coince, le fond de l’océan peut passer par-dessus.',
+       ressources:[{type:'animation',id:NC,ancre:'plaques',titre:'Le fond de l’océan passe par-dessus'},{type:'bloc',id:'nouvelle-caledonie-plaques'}]},
+      {id:'alteration-laterite', titre:'Altération et terre rouge', parent:'geologie', resume:'Sous un climat chaud et humide, la pluie dissout la roche : le magnésium part, le fer reste et rougit, le nickel se dépose plus bas.',
+       ressources:[{type:'animation',id:NC,ancre:'terre-rouge',titre:'La terre rouge : la pluie rassemble le nickel'},{type:'bloc',id:'laterite-nickel'}]},
     /* ================= MATHÉMATIQUES ================= */
     {id:'fonctions', titre:'Fonctions', parent:'maths', resume:'Les courbes qui décrivent le monde.'},
       {id:'sinus', titre:'Fonctions sinus et ondes', parent:'fonctions', resume:'La forme de toutes les ondes, et leurs additions.'},
       {id:'exponentielle', titre:'Exponentielle', parent:'fonctions', resume:'Ce qui décroît en gardant la même proportion : nuages électroniques, absorption.'}
   ],
   liens:[
+    ['alteration-laterite','couleur-ions','le nickel piégé donne un minerai vert'],
+    ['alteration-laterite','corrosion','la terre rouge, c’est de la rouille'],
+    ['alliage-metal','corrosion','le chrome de l’alliage fabrique la peau'],
+    ['subduction-obduction','alteration-laterite','la roche posée sur l’île est ensuite usée par la pluie'],
     ['vitesse-lumiere','distances','le temps de trajet dépend de la distance'],
     ['electron-onde','onde-stationnaire','une onde enfermée vibre comme une corde'],
     ['couches','onde-stationnaire','mêmes modes de vibration'],

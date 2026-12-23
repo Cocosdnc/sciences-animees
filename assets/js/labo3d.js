@@ -8,7 +8,7 @@
      dessins : S.sph(p,r,col,opt) · S.cyl(a,b,r,col,opt) · S.boite(centre,[lx,ly,lz],col,opt) · S.fleche(a,b,r,col,opt)
                S.mesh(maillage,col,opt) · S.halo(p,r,col,force) · S.elec(p,r)
      opt : {a:transparence, e:lumière propre, m:métal 0-1, pos, rot:[ax,ay,az], ech}
-   Maillages : Labo3D.tube(points,r) · Labo3D.tour(profil,a0,a1,axe) · Labo3D.surface(nu,nv,(u,v)=>[x,y,z])
+   Maillages : Labo3D.tube(points,r) · Labo3D.tour(profil,a0,a1,axe) · Labo3D.surface(nu,nv,(u,v)=>[x,y,z]) · Labo3D.dalle(maillage,x0,x1,haut(x),bas(x),z) (terrain en coupe)
    Labo3D.bloc(el,def) : habillage commun (étapes, réglages, mesures, courbe, légende, boutons « i »). Voir blocs/bobine-inductance.js. */
 (function(){
 const L=window.Labo, FOV=.62;
@@ -37,6 +37,12 @@ function tube(pts,r,seg){ seg=seg||10; const p=[],n=[],ix=[]; let N=null;
     const B=cross(T,N); for(let j=0;j<=seg;j++){ const a=j/seg*6.2832,c=Math.cos(a),s=Math.sin(a), d=[N[0]*c+B[0]*s,N[1]*c+B[1]*s,N[2]*c+B[2]*s]; p.push(...add(q,d,r)); n.push(...d); } });
   for(let k=0;k<pts.length-1;k++) for(let j=0;j<seg;j++){ const a=k*(seg+1)+j,b=a+seg+1; ix.push(a,b,a+1,a+1,b,b+1); }
   return {p,n,i:ix}; }
+/* dalle : tranche de terrain entre deux courbes haut(x) et bas(x), de x0 à x1, épaisse de 2z ; g est rempli sur place (à rappeler si la forme change) */
+function dalle(g,x0,x1,haut,bas,z,nx){ nx=nx||72; const p=[],n=[],ix=[], e=1e-3; if(x1-x0>1e-3){ const P=Array.from({length:nx+1},(_,k)=>{ const x=x0+(x1-x0)*k/nx, h=haut(x); return [x,h,Math.min(h,bas(x)),(haut(Math.min(x1,x+e))-haut(Math.max(x0,x-e)))/(2*e)]; });
+    const q=(a,b,c,d,na,nb)=>{ const o=p.length/3; p.push(...a,...b,...c,...d); n.push(...na,...nb,...na,...nb); ix.push(o,o+1,o+2,o+2,o+1,o+3); };
+    for(let k=0;k<nx;k++){ const [a,h,b,s]=P[k],[c,i,d,t]=P[k+1]; if(h-b<1e-4&&i-d<1e-4) continue; for(const w of [z,-z]) q([a,h,w],[c,i,w],[a,b,w],[c,d,w],[0,0,Math.sign(w)],[0,0,Math.sign(w)]); q([a,h,z],[c,i,z],[a,h,-z],[c,i,-z],norm([-s,1,0]),norm([-t,1,0])); q([a,b,z],[c,d,z],[a,b,-z],[c,d,-z],[0,-1,0],[0,-1,0]); }
+    for(const [k,w] of [[0,-1],[nx,1]]){ const [a,h,b]=P[k]; q([a,h,z],[a,h,-z],[a,b,z],[a,b,-z],[w,0,0],[w,0,0]); } }
+  g.p=p; g.n=n; g.i=ix; g.maj=true; return g; }
 function boiteM(){ const p=[],n=[],ix=[]; for(let ax=0;ax<3;ax++) for(const s of [-1,1]){ const b=p.length/3; for(const [u,v] of [[-1,-1],[1,-1],[1,1],[-1,1]]){ const q=[0,0,0],m=[0,0,0]; q[ax]=s*.5; q[(ax+1)%3]=u*.5; q[(ax+2)%3]=v*.5; m[ax]=s; p.push(...q); n.push(...m); } ix.push(b,b+1,b+2,b,b+2,b+3); } return {p,n,i:ix}; }
 const BASE={
   sph:surface(24,16,(u,v)=>{ const a=u*6.28318,b=.0001+v*3.1414; return [Math.sin(b)*Math.cos(a),Math.cos(b),Math.sin(b)*Math.sin(a)]; }),
@@ -173,5 +179,5 @@ function film(el,def){ const ch=def.chapitres, F={c:0,s:0,t:0}, val=v=>typeof v=
   b[0].onclick=()=>B.jouer(F.c-1); b[2].onclick=()=>B.jouer(F.c+1); b[3].onclick=()=>B.jouer(F.c); if(def.monte) def.monte(B,F); B.jouer(0); B.F=F; return B; }
 /* nombre lisible, à la française : nb(0.0123,'A') → 12,3 mA */
 function nb(v,u){ const a=Math.abs(v); if(a<1e-15) return '0 '+u; const P=[[1e9,'G'],[1e6,'M'],[1e3,'k'],[1,''],[1e-3,'m'],[1e-6,'µ'],[1e-9,'n']]; const q=P.find(p=>a>=p[0]*.9995)||P[6]; const x=v/q[0]; return x.toLocaleString('fr-FR',{maximumFractionDigits:Math.abs(x)>=99.95?0:Math.abs(x)>=9.995?1:2}).replace('-','−')+' '+q[1]+u; }
-window.Labo3D={scene,bloc,film,surface,tour,tube,nb,add,sub,norm,cross,dot,len};
+window.Labo3D={dalle,scene,bloc,film,surface,tour,tube,nb,add,sub,norm,cross,dot,len};
 })();
