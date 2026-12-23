@@ -10,7 +10,7 @@
      même si elle a des applications.
    - liens : [idA, idB, 'nature du lien'] : relations transversales, souvent entre domaines.
    Les domaines eux-mêmes sont définis dans catalogue.js. */
-const D='diode-laser', AEL='atome-et-liaisons', TA='toucher-atomes', AL='alliage', VL='vitesse-lumiere', CD='ciel-et-diffusion', OC='oeil-cones', NQ='nombres-quantiques', NI='nickel', CE='composants-electroniques', PR='puissance-reseaux', NA='nickel-alliages', NC='nickel-caledonien';
+const D='diode-laser', AEL='atome-et-liaisons', TA='toucher-atomes', AL='alliage', VL='vitesse-lumiere', CD='ciel-et-diffusion', OC='oeil-cones', NQ='nombres-quantiques', NI='nickel', CE='composants-electroniques', PR='puissance-reseaux', NA='nickel-alliages', NC='nickel-caledonien', LI='liaisons';
 window.NOTIONS={
   noeuds:[
     /* ================= PHYSIQUE ================= */
@@ -98,8 +98,8 @@ window.NOTIONS={
     {id:'forces-contact', titre:'Forces et contact', parent:'physique', resume:'Ce qui se passe quand deux objets se touchent et se poussent.'},
       {id:'contact-atomes', titre:'Pourquoi deux objets se touchent sans se traverser', parent:'forces-contact', resume:'Les nuages d’électrons des deux surfaces se repoussent vers 0,3 à 0,4 nm entre noyaux : c’est ça, toucher.',
        ressources:[{type:'animation',id:TA,ancre:'zoom',titre:'Du doigt aux électrons, en un seul zoom'},{type:'animation',id:TA,ancre:'deux-atomes',titre:'Deux atomes qui s’approchent'},{type:'animation',id:TA,ancre:'surfaces',titre:'Le doigt qui appuie, atome par atome'}]},
-      {id:'adhesion', titre:'Coller ou se repousser', parent:'forces-contact', resume:'Au contact, deux surfaces se lient s’il reste des places libres, et se repoussent si tout est déjà en couple : métaux propres dans le vide contre surfaces à l’air.',
-       ressources:[{type:'animation',id:TA,ancre:'couche-incomplete',titre:'Et si la dernière couche n’est pas pleine ?'},{type:'animation',id:AL,ancre:'froid',titre:'Presser deux métaux à froid'}]},
+      {id:'adhesion', titre:'Coller ou se repousser', parent:'forces-contact', resume:'Une colle coule dans tous les creux pour amener les atomes à la distance où ils s’attirent, puis elle durcit. Sans elle, seules quelques bosses se touchent.',
+       ressources:[{type:'animation',id:TA,ancre:'colle',titre:'Comment marche une colle'},{type:'bloc',id:'colle-atomes'},{type:'animation',id:TA,ancre:'couche-incomplete',titre:'Et si la dernière couche n’est pas pleine ?'},{type:'animation',id:AL,ancre:'froid',titre:'Presser deux métaux à froid'}]},
       {id:'surface-reelle', titre:'Surface de contact réelle', parent:'forces-contact', resume:'Deux surfaces ne se touchent que par leurs bosses : une petite fraction de la surface apparente.',
        ressources:[{type:'animation',id:TA,ancre:'surfaces',titre:'Seules les bosses touchent'}]},
     {id:'atome-liaisons', titre:'Atome et liaisons', parent:'physique', resume:'Pourquoi la matière tient : l’électron est une onde, il y a des couches, et deux atomes se lient en partageant leurs nuages.'},
@@ -140,7 +140,14 @@ window.NOTIONS={
       {id:'octet', titre:'La règle des 8', parent:'liaison-chimique', resume:'Une couche externe de 4 cases, donc 8 places : pleine, l’atome ne cherche plus à se lier.',
        ressources:[{type:'animation',id:AEL,ancre:'atomeseul',titre:'Pourquoi 8 compte autant'}]},
       {id:'van-der-waals', titre:'Forces de van der Waals', parent:'liaison-chimique', resume:'Une faible attraction entre nuages qui se déforment l’un l’autre : 0,005 eV par paire, mais des milliards de paires tiennent un gecko.',
-       ressources:[{type:'animation',id:TA,ancre:'deux-atomes',titre:'Le petit creux de la courbe'}]},
+       ressources:[{type:'animation',id:LI,ancre:'types',titre:'Keesom, Debye, London'},{type:'animation',id:TA,ancre:'deux-atomes',titre:'Le petit creux de la courbe'}],
+       applications:[{type:'animation',id:TA,ancre:'colle',titre:'Ce qui retient une colle'}]},
+      {id:'liaison-ionique', titre:'Liaison ionique', parent:'liaison-chimique', resume:'Un atome donne un électron à l’autre ; les ions + et − s’attirent et forment un cristal, comme le sel.',
+       ressources:[{type:'animation',id:LI,ancre:'types',titre:'Donner un électron, puis s’attirer'}]},
+      {id:'liaison-metallique', titre:'Liaison métallique', parent:'liaison-chimique', resume:'Des ions positifs tenus par des électrons mis en commun : le métal conduit et se plie.',
+       ressources:[{type:'animation',id:LI,ancre:'types',titre:'Mettre les électrons en commun'}]},
+      {id:'liaison-hydrogene', titre:'Liaison hydrogène', parent:'liaison-chimique', resume:'Un hydrogène presque nu attire l’oxygène, l’azote ou le fluor d’une molécule voisine : c’est ce qui garde l’eau liquide.',
+       ressources:[{type:'animation',id:LI,ancre:'types',titre:'Un hydrogène presque nu'}]},
     {id:'applications-atome', titre:'Applications', parent:'atome-liaisons', application:true, resume:'Les objets où ces notions servent.'},
       {id:'atome-lumiere-diode', titre:'La lumière des LED et du laser', parent:'applications-atome', application:true, resume:'Les niveaux d’énergie des atomes liés d’un cristal fixent la couleur de la lumière émise.',
        ressources:[{type:'animation',id:D,ancre:'scope',titre:'Du pointeur aux atomes'},{type:'animation',id:D,ancre:'couleur',titre:'Le dosage des atomes règle la couleur'}]},
@@ -190,6 +197,10 @@ window.NOTIONS={
       {id:'exponentielle', titre:'Exponentielle', parent:'fonctions', resume:'Ce qui décroît en gardant la même proportion : nuages électroniques, absorption.'}
   ],
   liens:[
+    ['adhesion','van-der-waals','la force qui retient presque toutes les colles'],
+    ['adhesion','liaison-hydrogene','sur le bois, le verre, le papier'],
+    ['adhesion','surface-reelle','la colle comble les creux entre les bosses'],
+    ['liaison-metallique','dislocations','sans partenaire fixe, les rangées glissent'],
     ['alteration-laterite','couleur-ions','le nickel piégé donne un minerai vert'],
     ['alteration-laterite','corrosion','la terre rouge, c’est de la rouille'],
     ['alliage-metal','corrosion','le chrome de l’alliage fabrique la peau'],

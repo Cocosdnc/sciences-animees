@@ -43,8 +43,14 @@
 ### Que se passe-t-il quand on touche un objet ?  (`toucher-atomes`)
 - Domaine : physique · niveaux : collège, lycée, supérieur · ajout : 2026-11-12
 - Dossier : `animations/physique/toucher-atomes/index.html`
-- Sections (ancres utilisables dans `notions.js`) : `#zoom` Zoome, zoome, zoome : du doigt aux électrons · `#vide` Un noyau minuscule dans un grand nuage · `#deux-atomes` Deux atomes qui s’approchent · `#antiliante` Pourquoi deux nuages pleins se repoussent · `#couche-incomplete` Et si la dernière couche n’est pas pleine ? · `#surfaces` Ton doigt appuie sur l’objet · `#retenir` Alors, est-ce qu’on touche vraiment ?
-- Modèles utilisés : `zoom-contact`, `liante-antiliante`, `energie-liaison`
+- Sections (ancres utilisables dans `notions.js`) : `#zoom` Zoome, zoome, zoome : du doigt aux électrons · `#vide` Un noyau minuscule dans un grand nuage · `#deux-atomes` Deux atomes qui s’approchent · `#antiliante` Pourquoi deux nuages pleins se repoussent · `#couche-incomplete` Et si la dernière couche n’est pas pleine ? · `#surfaces` Ton doigt appuie sur l’objet · `#colle` Si tout se repousse, comment marche une colle ? · `#retenir` Alors, est-ce qu’on touche vraiment ?
+- Modèles utilisés : `zoom-contact`, `liante-antiliante`, `energie-liaison`, `colle-atomes`
+
+### Tout ce qui fait tenir la matière  (`liaisons`)
+- Domaine : chimie · niveaux : collège, lycée, supérieur · ajout : 2026-12-23
+- Dossier : `animations/chimie/liaisons/index.html`
+- Sections (ancres utilisables dans `notions.js`) : `#types` Sept façons de tenir ensemble · `#objets` Quelle liaison casse quand…
+- Modèles utilisés : `types-liaisons`
 
 ### Coller deux métaux, est-ce faire un alliage ?  (`alliage`)
 - Domaine : chimie · niveaux : collège, lycée, supérieur · ajout : 2026-11-12
@@ -118,6 +124,8 @@
 | `inox-passif` | Pourquoi l’inox ne rouille pas : le chrome et le nickel | chimie | `assets/js/blocs/inox-passif.js` | `nickel-alliages` |
 | `nouvelle-caledonie-plaques` | Nouvelle-Calédonie : le fond de l’océan passé par-dessus | terre-univers | `assets/js/blocs/nouvelle-caledonie-plaques.js` | `nickel-caledonien` |
 | `laterite-nickel` | De la roche verte à la terre rouge : le nickel se rassemble | terre-univers, chimie | `assets/js/blocs/laterite-nickel.js` | `nickel-caledonien` |
+| `colle-atomes` | C’est quoi, une colle ? | physique, chimie | `assets/js/blocs/colle-atomes.js` | `toucher-atomes` |
+| `types-liaisons` | Sept façons de tenir ensemble | chimie, physique | `assets/js/blocs/types-liaisons.js` | `liaisons` |
 
 ## Carte des notions (domaine › thème › sous-thème › notion)
 ### Physique (`physique`)
@@ -165,11 +173,11 @@
     - `dephasage-bobine-condensateur` Le déphasage dans un circuit réel — 1 ressource
     - `triangle-puissances` Le triangle des puissances — 2 ressources
     - `compensation-reactive` Compenser l’énergie réactive — 1 ressource
-- `forces-contact` Forces et contact — 6 ressources
+- `forces-contact` Forces et contact — 8 ressources
   - `contact-atomes` Pourquoi deux objets se touchent sans se traverser — 3 ressources
-  - `adhesion` Coller ou se repousser — 2 ressources
+  - `adhesion` Coller ou se repousser — 4 ressources
   - `surface-reelle` Surface de contact réelle — 1 ressource
-- `atome-liaisons` Atome et liaisons — 27 ressources
+- `atome-liaisons` Atome et liaisons — 31 ressources
   - `dualite` Onde ou particule — 2 ressources
     - `electron-onde` L’électron est une onde — 1 ressource
     - `de-broglie` Longueur d’onde de de Broglie — 1 ressource
@@ -186,11 +194,14 @@
   - `structure-atome` Structure de l’atome — 3 ressources
     - `noyau-nuage` Noyau et nuage électronique — 2 ressources
     - `valence` Électrons de valence — 1 ressource
-  - `liaison-chimique` Liaison chimique — 8 ressources
+  - `liaison-chimique` Liaison chimique — 12 ressources
     - `covalente` Liaison covalente — 2 ressources
     - `orbitales-mol` Orbitales liantes et antiliantes — 4 ressources
     - `octet` La règle des 8 — 1 ressource
-    - `van-der-waals` Forces de van der Waals — 1 ressource
+    - `van-der-waals` Forces de van der Waals — 2 ressources · 1 application
+    - `liaison-ionique` Liaison ionique — 1 ressource
+    - `liaison-metallique` Liaison métallique — 1 ressource
+    - `liaison-hydrogene` Liaison hydrogène — 1 ressource
   - `applications-atome` Applications — application
     - `atome-lumiere-diode` La lumière des LED et du laser — application
 
@@ -235,4 +246,4 @@
 - `sinus` Fonctions sinus et ondes (sous `fonctions`) : La forme de toutes les ondes, et leurs additions.
 - `exponentielle` Exponentielle (sous `fonctions`) : Ce qui décroît en gardant la même proportion : nuages électroniques, absorption.
 
-_13 animations · 33 modèles · 96 notions · 71 liens._
+_14 animations · 35 modèles · 99 notions · 75 liens._

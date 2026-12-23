@@ -138,5 +138,13 @@ window.VIGNETTES={
 <path d="M84 58C96 40 112 24 130 28C146 32 152 44 176 54C210 62 250 62 300 62V92H226C200 78 176 62 140 58z" fill="#7FA04A"/>
 <path d="M92 47C102 34 114 24 130 26C142 29 148 37 158 44L154 47C144 40 138 34 128 33C116 33 106 42 98 52z" fill="#B5472A"/>
 <path d="M170 56C210 62 250 61 300 61V66H226C204 66 186 62 170 56z" fill="#4C5763"/><path d="M246 61l14-26l14 26z" fill="#5B4A44"/><circle cx="260" cy="32" r="6" fill="#FF7A2E" fill-opacity=".7"/>
-<g stroke="#8FC4FF" stroke-width="1.6" stroke-linecap="round"><path d="M108 6l-3 9M124 4l-3 9M140 7l-3 9M152 14l-3 9"/></g></svg>`
+<g stroke="#8FC4FF" stroke-width="1.6" stroke-linecap="round"><path d="M108 6l-3 9M124 4l-3 9M140 7l-3 9M152 14l-3 9"/></g></svg>`,
+/* liaisons : du partage d'électrons (à gauche) à deux nuages qui penchent ensemble (à droite) */
+'liaisons':`<svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><radialGradient id="lia"><stop offset="0" stop-color="#FF9E96" stop-opacity=".9"/><stop offset="1" stop-color="#FF9E96" stop-opacity="0"/></radialGradient>
+<linearGradient id="lib"><stop offset="0" stop-color="#6FB6FF"/><stop offset=".5" stop-color="#8FA6BC" stop-opacity=".5"/><stop offset="1" stop-color="#FF6A5A"/></linearGradient></defs>
+<ellipse cx="92" cy="52" rx="62" ry="40" fill="url(#lia)"/><circle cx="70" cy="52" r="5" fill="#fff"/><circle cx="114" cy="52" r="5" fill="#fff"/>
+<circle cx="198" cy="52" r="27" fill="url(#lib)" fill-opacity=".75"/><circle cx="260" cy="52" r="27" fill="url(#lib)" fill-opacity=".75"/><circle cx="195" cy="52" r="3.5" fill="#fff"/><circle cx="257" cy="52" r="3.5" fill="#fff"/>
+<path d="M226 52h7" stroke="#FFC24D" stroke-width="3" stroke-dasharray="2 2"/>
+<path d="M66 102H270" stroke="#9AA6B2" stroke-opacity=".4"/><rect x="66" y="98" width="110" height="8" rx="2" fill="#FF6A5A"/><rect x="186" y="98" width="22" height="8" rx="2" fill="#6FB6FF"/></svg>`
 };

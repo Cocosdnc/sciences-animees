@@ -49,10 +49,15 @@ window.CATALOGUE={
      chemin:'animations/biologie/oeil-cones/', signe:'5-10 %', ajout:'2026-11-17',
      blocs:['cones-sensibilite','test-cones']},
     {id:'toucher-atomes', titre:'Que se passe-t-il quand on touche un objet ?', domaine:'physique', niveaux:['collège','lycée','supérieur'],
-     themes:['atome','noyau','nuage électronique','électron','contact','force','toucher','principe de Pauli','van der Waals','répulsion','surface','matière'],
+     themes:['atome','noyau','nuage électronique','électron','contact','force','toucher','principe de Pauli','van der Waals','répulsion','surface','matière','colle','adhésion'],
      resume:'Un doigt posé sur une table, et un seul zoom continu : crêtes, cellules, bosses, molécules, atomes, jusqu’aux deux nuages d’électrons qui se repoussent. Puis pourquoi ils refusent de se mélanger.',
      chemin:'animations/physique/toucher-atomes/', signe:'0,38 nm', ajout:'2026-11-12',
-     blocs:['zoom-contact','liante-antiliante','energie-liaison']},
+     blocs:['zoom-contact','liante-antiliante','energie-liaison','colle-atomes']},
+    {id:'liaisons', titre:'Tout ce qui fait tenir la matière', domaine:'chimie', niveaux:['collège','lycée','supérieur'],
+     themes:['liaison','covalente','ionique','métallique','liaison hydrogène','van der Waals','Keesom','Debye','London','interaction','polaire','dipôle','sel','eau','agrégation'],
+     resume:'Covalente, ionique, métallique, hydrogène, Keesom, Debye, London : sept façons de tenir ensemble, en 3D, et leur force comparée.',
+     chemin:'animations/chimie/liaisons/', signe:'1/r⁶', ajout:'2026-12-23',
+     blocs:['types-liaisons']},
     {id:'alliage', titre:'Coller deux métaux, est-ce faire un alliage ?', domaine:'chimie', niveaux:['collège','lycée','supérieur'],
      themes:['alliage','métal','cuivre','nickel','diffusion','lacune','température','fusion','soudure à froid','oxyde','cristal','mélange'],
      resume:'Presser du cuivre contre du nickel ne les mélange pas : oxyde à l\u2019air, soudure à froid dans le vide, atomes qui sautent de trou en trou quand on chauffe, et fusion pour faire un vrai alliage.',
@@ -186,6 +191,12 @@ window.CATALOGUE={
      script:'assets/js/blocs/nouvelle-caledonie-plaques.js'},
     {id:'laterite-nickel', titre:'De la roche verte à la terre rouge : le nickel se rassemble', domaines:['terre-univers','chimie'], niveaux:['collège','lycée','supérieur'],
      themes:['latérite','terre rouge','altération','nickel','garniérite','saprolite','mine','SVT'], resume:'La pluie emporte le magnésium, laisse le fer qui rouille, et rassemble le nickel au fond du sol.',
-     script:'assets/js/blocs/laterite-nickel.js'}
+     script:'assets/js/blocs/laterite-nickel.js'},
+    {id:'colle-atomes', titre:'C’est quoi, une colle ?', domaines:['physique','chimie'], niveaux:['collège','lycée','supérieur'],
+     themes:['colle','adhésion','van der Waals','polymère','mouillage','surface'], resume:'Deux surfaces bosselées ne se touchent presque pas ; la colle coule partout, puis durcit.',
+     script:'assets/js/blocs/colle-atomes.js'},
+    {id:'types-liaisons', titre:'Sept façons de tenir ensemble', domaines:['chimie','physique'], niveaux:['collège','lycée','supérieur'],
+     themes:['covalente','ionique','métallique','hydrogène','Keesom','Debye','London','van der Waals'], resume:'Sept liaisons et interactions en 3D, avec une échelle de leur énergie.',
+     script:'assets/js/blocs/types-liaisons.js'}
   ]
 };

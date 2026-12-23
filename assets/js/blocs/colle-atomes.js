@@ -1,0 +1,48 @@
+/* Bloc « colle-atomes » (film 3D) : pourquoi deux objets ne collent pas, et ce que fait une colle : couler partout, puis durcir. Demande assets/js/labo3d.js. */
+Labo.defineBloc('colle-atomes',{
+  titre:'C’est quoi, une colle ?',
+  mount(el){
+    const L=Labo, G=Labo3D, lis=(v,a,b)=>L.ease(L.clamp((v-a)/(b-a),0,1)), A='#8FA0B2', B='#C49A6C', COL='#6FD3E8', OR='#FFC24D', GRAS='#D9C24A';
+    let gr=17; const h=()=>(gr=(gr*16807)%2147483647)/2147483647, X=2.9, Z=1.15;
+    const bas=x=>-.42+.2*Math.sin(x*2.1+.5)+.13*Math.sin(x*4.7)+.05*Math.sin(x*11), haut0=x=>.42+.2*Math.sin(x*1.7+2)+.13*Math.sin(x*5.3+1)+.05*Math.sin(x*12+2);
+    /* on descend le morceau du haut jusqu'à ce qu'une bosse touche */
+    let min=9; for(let x=-X;x<=X;x+=.02) min=Math.min(min,haut0(x)-bas(x)); const pose=.02-min, haut=x=>haut0(x)+pose;
+    const PT=[]; for(let x=-X+.1;x<X;x+=.05) if(haut(x)-bas(x)<.12) PT.push(x);
+    const mB=G.dalle({p:[],n:[],i:[]},-X,X,bas,()=>-1.7,Z,160), mH=G.dalle({p:[],n:[],i:[]},-X,X,()=>1.9,haut,Z,160), mG=G.dalle({p:[],n:[],i:[]},-X,X,x=>bas(x)+.07,x=>bas(x)-.01,Z+.01,160);
+    /* molécules de colle : 3 étages × 4 files, chaque file deviendra une chaîne */
+    const FIL=[]; for(let e=0;e<3;e++) for(let k=0;k<4;k++){ const F=[]; for(let i=0;i<25;i++) F.push({x:-X+.13+i*.236+(h()-.5)*.08,u:[.14,.5,.86][e]+(h()-.5)*.12,z:-Z+.25+k*.66+(e%2)*.14+(h()-.5)*.14,a:h(),b:h(),e}); FIL.push(F); }
+    const GO=[-2.1,-.75,.7,2.1], cam=[.3,.18,7.6,[0,.05,0]]; let t=0;
+    /* écartement du morceau du haut : [vers le haut, de côté] */
+    const ecart=F=>{ const s=F.s; return F.c===0?[1.1*(1-lis(s,.05,.4))+1.1*lis(s,.72,.95),0]:F.c===1?[0,0]:F.c===3?[.75*lis(s,.45,.95),.9*lis(s,.15,.85)]:F.c===5?[.035*lis(s,.1,.3)*(1+.5*Math.sin(t*9)),0]:F.c===6?[1.0,0]:[0,0]; };
+    G.film(el,{ aria:'Deux morceaux de matière aux surfaces bosselées, séparés par du vide, puis par une colle liquide qui remplit les creux et durcit en longues chaînes', ratio:.58,
+      chapitres:[
+        {d:6,cam,m:'deux bosses se touchent',t:'Pourquoi deux objets ne collent-ils pas tout seuls ?',x:'On pose un morceau sur l’autre, et on le reprend : rien ne reste collé. Pourtant, de très près, les atomes s’attirent un peu avant de se repousser.'},
+        {d:5,cam:[.1,.06,5.2,[-.2,.05,.4]],m:'le reste est trop loin',t:'Le problème : presque rien ne se touche',x:'Même un objet poli est bosselé. Seuls quelques sommets (en doré) sont assez près. Ailleurs, il y a un vide de dizaines ou de centaines d’atomes de large. Or cette petite attraction ne porte qu’à moins d’un nanomètre. Une fraction minuscule de la surface travaille.'},
+        {d:7,cam,m:'la colle remplit les creux',t:'Première mission de la colle : couler partout',x:'La colle est liquide au départ. Elle entre dans tous les creux et vient se poser contre chaque atome des deux surfaces. Maintenant, les petites attractions (points dorés) agissent partout. Une seule ne vaut rien. Mille milliards par millimètre carré, ça compte.'},
+        {d:6,cam,m:'un liquide, ça glisse',t:'Mais un liquide ne suffit pas',x:'L’eau aussi mouille le verre et colle deux vitres. Mais on peut les faire glisser, puis les séparer : ses molécules se faufilent les unes entre les autres. La colle tient bien aux surfaces, mais pas à elle-même.'},
+        {d:6,cam:[.2,.12,5.6,[.1,.05,.3]],m:'elle durcit',t:'Deuxième mission : durcir',x:'Les petites molécules s’accrochent entre elles par de vraies liaisons, solides, et forment de longues chaînes. Dans la super glue, c’est l’humidité de l’air et des surfaces qui lance la réaction, en quelques secondes. D’autres colles durcissent en séchant, en refroidissant, ou en mélangeant deux tubes.'},
+        {d:6,cam:[.3,.18,8.2,[0,.25,0]],m:'tout tient ensemble',t:'On tire : ça tient',x:'Le solide a pris exactement la forme des bosses. Il est accroché partout aux deux surfaces, et accroché à lui-même. Pour décoller, il faut rompre tout en même temps, ou commencer par un bord : c’est pour cela qu’on pèle un autocollant au lieu de tirer tout droit.'},
+        {d:6,cam,m:'sur du gras, rien ne prend',t:'Et si ça ne colle pas ?',x:'Sur une surface grasse ou sur du Téflon, la colle préfère rester avec elle-même : elle se met en gouttes au lieu de s’étaler. Elle ne touche presque rien, donc elle ne tient pas. C’est pour ça qu’on nettoie avant de coller, et que les aliments n’attachent pas à une poêle antiadhésive.'}],
+      mesures:F=>[['Surface vraiment en contact',['quelques bosses','quelques bosses','presque tout','presque tout','presque tout','presque tout','presque rien'][F.c],F.c>1&&F.c<6?COL:'#FF8A80'],['La colle',['aucune','aucune','liquide','liquide','durcit','solide','en gouttes'][F.c]],['Résultat',['ne colle pas','ne colle pas','—','glisse','—','tient','ne colle pas'][F.c],F.c===5?'#7BF0B4':'']],
+      pas(F,dt){ t+=dt; },
+      dessine(S,F){ const c=F.c, s=F.s, [dy,dx]=ecart(F); S.mesh(mB,A,{m:.35}); S.mesh(mH,B,{pos:[dx,dy,0]}); if(c===6) S.mesh(mG,GRAS,{e:.1});
+        if(c<=1&&dy<.03) PT.forEach((x,i)=>{ if(i%2) return; for(const z of [Z,.2,-.6]) S.halo([x,bas(x)+.03,z],.17+.03*Math.sin(t*5),OR,.5); });
+        if(c<2) return; const cou=c===2?-X-.3+(2*X+.8)*lis(s,.05,.7):9, dur=c===4?s:c===5?1.2:0;
+        FIL.forEach((P,n)=>{ let av=null; P.forEach((q,i)=>{ if(q.x>cou) return; const mou=dur?.012:.035, b0=bas(q.x), h1=haut(q.x-(c===3?0:0)); let x=q.x+mou*Math.sin(t*(3+2*q.a)+q.b*9), y=b0+.07+(h1-b0-.14)*L.clamp(q.u,0,1)+mou*Math.sin(t*(3+2*q.b)+q.a*9), z=q.z;
+            if(c===3){ const w=q.u>.5?1:q.u<.3?0:(q.a>.5?1:0), m=.5+(w-.5)*lis(s,.35,.7); x+=dx*(w?1:0)*.98+(w?0:0); y+=dy*(m>.5?1:0); } if(c===5) y+=dy*q.u;
+            if(c===6){ const g=GO[Math.min(3,Math.floor((q.x+X)/(2*X)*4))], k=lis(s,.05,.55), a=q.a*6.28, v=Math.acos(2*q.b-1), r=.46*Math.cbrt(.15+.85*((i*7+n*3)%25)/25), Y=bas(g)+.5; x+=(g+r*Math.sin(v)*Math.cos(a)-x)*k; y=y+(Y+r*Math.cos(v)-y)*k; z+=(r*Math.sin(v)*Math.sin(a)+.35-z)*k; }
+            S.sph([x,y,z],.088,COL,{e:.08}); if(c<6&&c>1&&q.e!==1&&(i+n)%2===0){ const vers=q.e===0?-.07:.07; S.halo([x,y+vers,z],.1,OR,.55*(c===3?1-lis(s,.4,.7)*.6:1)); }
+            const lien=dur>q.a*.75+.12; if(av&&lien) S.cyl(av,[x,y,z],.034,'#E9FBFF',{e:.35}); if(dur>.95||dur>.5+q.b*.5){ if(n%3===0&&i%6===2&&n+1<FIL.length){ const o=FIL[n+1][i]; if(o){ const oy=bas(o.x)+.07+(haut(o.x)-bas(o.x)-.14)*o.u; S.cyl([x,y,z],[o.x,oy+(c===5?dy*o.u:0),o.z],.026,'#E9FBFF',{e:.35}); } } } av=[x,y,z]; }); });
+        if(c===6) GO.forEach(g=>S.sph([g,bas(g)+.5,.35],.4*lis(s,.3,.6),COL,{e:.03}));
+        if(c===5) for(const x of [-1.6,0,1.6]){ S.fleche([x,1.92,0],[x,2.3+.05*Math.sin(t*9),0],.05,'#FFFFFF',{e:.5}); } if(c===3&&s>.1&&s<.9) S.fleche([dx+.2,2.15,0],[dx+1.2,2.15,0],.05,'#FFFFFF',{e:.5}); },
+      etiquettes(S,F){ const c=F.c,s=F.s,q=(p,x,k,a,b)=>S.tag(p,x,k||'',a||0,b||0); if(c===0&&s>.4&&s<.72) q([PT[0],bas(PT[0]),Z],'quelques contacts',OR,0,90); if(c===1){ q([PT[0],bas(PT[0]),Z],'assez près',OR,0,90); const v=[-1.9,-1,0,1,1.9].sort((a,b)=>(haut(b)-bas(b))-(haut(a)-bas(a)))[0]; q([v,(haut(v)+bas(v))/2,Z],'trop loin','',0,-86); }
+        if(c===2&&s>.6) q([.9,bas(.9),Z],'la colle touche partout',COL,0,80); if(c===3&&s>.6) q([0,.35,Z],'les molécules se séparent','#FF8A80',0,86); if(c===4&&s>.5) q([.4,.05,Z],'de longues chaînes','#E9FBFF',0,-96); if(c===5) q([0,bas(0),Z],'accrochée partout','#7BF0B4',0,86); if(c===6){ q([-1.8,bas(-1.8),Z],'gras',GRAS,0,70); if(s>.5) q([.7,bas(.7)+.8,.4],'la colle se met en boule',COL,0,-60); } },
+      info:{ contre:['Je croyais que les atomes se repoussaient ?','Les deux sont vrais, à des distances différentes. Trop près (moins de 0,3 nm), les nuages d’électrons se repoussent : c’est le mur que sent ton doigt. Juste avant ce mur, vers 0,4 nm, ils s’attirent un peu. Un objet collé reste dans ce petit creux : ni plus près, ni plus loin.'],
+        forces:['Quelles forces dans une colle ?','Surtout les forces de van der Waals, présentes partout, et les liaisons hydrogène quand la surface contient de l’oxygène (verre, bois, papier, peau). Certaines colles forment en plus de vraies liaisons covalentes avec la surface. Et dans le bois ou le papier, la colle entre dans les pores et s’y accroche comme une racine.'],
+        scotch:['Et le ruban adhésif ?','Il ne durcit jamais. Sa colle est entre les deux : assez molle pour s’étaler dans les creux quand on appuie, assez raide pour ne pas couler quand on tire. C’est pour cela qu’il faut appuyer dessus.'],
+        gecko:['Et le gecko ?','Il n’a pas de colle. Ses pattes portent des centaines de milliers de poils, divisés en pointes de 200 nm : chacune se plie et va chercher le contact. Il règle le problème des bosses avec des poils au lieu d’un liquide.'],
+        glue:['Pourquoi la super glue colle si bien les doigts ?','Ses molécules (cyanoacrylate) s’enchaînent au contact d’un peu d’eau. La peau est humide, donc la réaction part tout de suite. De l’eau tiède savonneuse et de la patience suffisent en général. Ne tire pas, et rince à l’eau puis consulte si un œil est touché.'],
+        simplif:['Ce qui est simplifié','Les molécules de colle sont dessinées des milliers de fois trop grosses par rapport aux bosses, et de forme ronde. Les points dorés figurent les attractions, qui sont en réalité partout. Une colle réelle casse le plus souvent dans son épaisseur ou à partir d’un défaut, comme une bulle.'],
+        sources:['Sources','Les quatre théories de l’adhésion (adsorption, ancrage mécanique, diffusion, électrique) : TWI, « Why do adhesives stick? ». Mouillage et cyanoacrylates : université de Bristol, École de chimie. Contact réel : Bowden et Tabor (1950). Gecko : K. Autumn et coll., PNAS 99, 12252 (2002).'] }});
+  }
+});
