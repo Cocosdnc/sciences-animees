@@ -131,3 +131,4 @@ button:disabled{opacity:.4;cursor:default}
 .etapes.cinq button{flex-basis:30%}
 .seg.choix{flex-wrap:wrap}
 .courbe canvas{height:96px}
+@media (max-width:620px){.chaine{order:1} .mesures,.courbe,.suite{order:2}}
