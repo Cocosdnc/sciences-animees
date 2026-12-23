@@ -152,7 +152,7 @@ window.CATALOGUE={
      themes:['résistance','effet Joule','électron','dérive','collision','chaleur','loi d’Ohm','résistivité'], resume:'En 3D : les anneaux de couleur, la bande de métal en hélice sous la laque, puis un zoom continu dans cette bande jusqu’aux électrons déviés par les atomes d’un alliage nickel-chrome, qui vibrent et chauffent.',
      script:'assets/js/blocs/resistance-electrique.js'},
     {id:'bobine-inductance', titre:'La bobine : pourquoi le courant traîne, et l’étincelle à la coupure', domaines:['physique'], niveaux:['lycée','supérieur'],
-     themes:['bobine','inductance','champ magnétique','loi de Faraday','surtension','diode de roue libre','étincelle','inertie'], resume:'En 3D : une bobine dans son circuit, son champ magnétique calculé et la règle de la main droite, puis deux films pas à pas : pourquoi elle freine le courant, et d’où vient l’étincelle de coupure.',
+     themes:['bobine','inductance','champ magnétique','loi de Faraday','surtension','diode de roue libre','étincelle','inertie'], resume:'En 3D : une bobine dans son circuit, son champ magnétique calculé, puis deux films pas à pas : pourquoi elle freine le courant, et d’où vient l’étincelle de coupure.',
      script:'assets/js/blocs/bobine-inductance.js'},
     {id:'condensateur-capacite', titre:'Le condensateur : des électrons entassés d’un côté, qui manquent de l’autre', domaines:['physique'], niveaux:['lycée','supérieur'],
      themes:['condensateur','capacité','charge','décharge','court-circuit','isolant','champ électrique'], resume:'En 3D : le composant réel, ses feuilles qu’on déroule, puis deux plaques où les électrons s’accumulent, avec le champ électrique et l’isolant. Charge, décharge, court-circuit.',
