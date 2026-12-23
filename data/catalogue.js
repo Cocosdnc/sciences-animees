@@ -58,6 +58,11 @@ window.CATALOGUE={
      resume:'Covalente, ionique, métallique, hydrogène, Keesom, Debye, London : sept façons de tenir ensemble, en 3D, et leur force comparée.',
      chemin:'animations/chimie/liaisons/', signe:'1/r⁶', ajout:'2026-12-23',
      blocs:['types-liaisons']},
+    {id:'detente-gaz', titre:'Pourquoi un gaz refroidit quand il se détend', domaine:'physique', niveaux:['lycée','supérieur'],
+     themes:['thermodynamique','gaz','température','agitation','détente','Joule','Gay-Lussac','Joule-Thomson','enthalpie','énergie interne','gaz parfait','gaz réel','inversion','agrégation'],
+     resume:'150 molécules simulées une par une : contre un piston, dans le vide, avec ou sans attractions. Puis le bouchon de Joule-Thomson et la température d’inversion.',
+     chemin:'animations/physique/detente-gaz/', signe:'H = U + PV', ajout:'2026-12-23',
+     blocs:['gaz-detente','joule-thomson']},
     {id:'alliage', titre:'Coller deux métaux, est-ce faire un alliage ?', domaine:'chimie', niveaux:['collège','lycée','supérieur'],
      themes:['alliage','métal','cuivre','nickel','diffusion','lacune','température','fusion','soudure à froid','oxyde','cristal','mélange'],
      resume:'Presser du cuivre contre du nickel ne les mélange pas : oxyde à l\u2019air, soudure à froid dans le vide, atomes qui sautent de trou en trou quand on chauffe, et fusion pour faire un vrai alliage.',
@@ -197,6 +202,12 @@ window.CATALOGUE={
      script:'assets/js/blocs/colle-atomes.js'},
     {id:'types-liaisons', titre:'Sept façons de tenir ensemble', domaines:['chimie','physique'], niveaux:['collège','lycée','supérieur'],
      themes:['covalente','ionique','métallique','hydrogène','Keesom','Debye','London','van der Waals'], resume:'Sept liaisons et interactions en 3D, avec une échelle de leur énergie.',
-     script:'assets/js/blocs/types-liaisons.js'}
+     script:'assets/js/blocs/types-liaisons.js'},
+    {id:'gaz-detente', titre:'Un gaz se détend : qui paie ?', domaines:['physique'], niveaux:['lycée','supérieur'],
+     themes:['gaz','température','détente','Joule','Gay-Lussac','attraction','simulation'], resume:'Simulation de 150 molécules : le volume double, contre un piston ou dans le vide, avec ou sans attractions.',
+     script:'assets/js/blocs/gaz-detente.js'},
+    {id:'joule-thomson', titre:'Joule-Thomson : à travers le bouchon', domaines:['physique'], niveaux:['lycée','supérieur'],
+     themes:['Joule-Thomson','enthalpie','inversion','gaz réel'], resume:'Le bilan des poussées, l’attraction qui refroidit, les chocs qui réchauffent, et la température d’inversion de quatre gaz.',
+     script:'assets/js/blocs/joule-thomson.js'}
   ]
 };

@@ -52,6 +52,12 @@
 - Sections (ancres utilisables dans `notions.js`) : `#types` Sept façons de tenir ensemble · `#objets` Quelle liaison casse quand…
 - Modèles utilisés : `types-liaisons`
 
+### Pourquoi un gaz refroidit quand il se détend  (`detente-gaz`)
+- Domaine : physique · niveaux : lycée, supérieur · ajout : 2026-12-23
+- Dossier : `animations/physique/detente-gaz/index.html`
+- Sections (ancres utilisables dans `notions.js`) : `#payer` Trois détentes, le même volume qui double · `#bouchon` À travers un bouchon : la détente de Joule-Thomson · `#retenir` Qui paie, qui ne paie pas
+- Modèles utilisés : `gaz-detente`, `joule-thomson`
+
 ### Coller deux métaux, est-ce faire un alliage ?  (`alliage`)
 - Domaine : chimie · niveaux : collège, lycée, supérieur · ajout : 2026-11-12
 - Dossier : `animations/chimie/alliage/index.html`
@@ -126,6 +132,8 @@
 | `laterite-nickel` | De la roche verte à la terre rouge : le nickel se rassemble | terre-univers, chimie | `assets/js/blocs/laterite-nickel.js` | `nickel-caledonien` |
 | `colle-atomes` | C’est quoi, une colle ? | physique, chimie | `assets/js/blocs/colle-atomes.js` | `toucher-atomes` |
 | `types-liaisons` | Sept façons de tenir ensemble | chimie, physique | `assets/js/blocs/types-liaisons.js` | `liaisons` |
+| `gaz-detente` | Un gaz se détend : qui paie ? | physique | `assets/js/blocs/gaz-detente.js` | `detente-gaz` |
+| `joule-thomson` | Joule-Thomson : à travers le bouchon | physique | `assets/js/blocs/joule-thomson.js` | `detente-gaz` |
 
 ## Carte des notions (domaine › thème › sous-thème › notion)
 ### Physique (`physique`)
@@ -177,6 +185,9 @@
   - `contact-atomes` Pourquoi deux objets se touchent sans se traverser — 3 ressources
   - `adhesion` Coller ou se repousser — 4 ressources
   - `surface-reelle` Surface de contact réelle — 1 ressource
+- `thermodynamique` Thermodynamique — 4 ressources
+  - `detente-energie` Détente et énergie interne — 2 ressources
+  - `enthalpie` Enthalpie et Joule-Thomson — 2 ressources
 - `atome-liaisons` Atome et liaisons — 31 ressources
   - `dualite` Onde ou particule — 2 ressources
     - `electron-onde` L’électron est une onde — 1 ressource
@@ -246,4 +257,4 @@
 - `sinus` Fonctions sinus et ondes (sous `fonctions`) : La forme de toutes les ondes, et leurs additions.
 - `exponentielle` Exponentielle (sous `fonctions`) : Ce qui décroît en gardant la même proportion : nuages électroniques, absorption.
 
-_14 animations · 35 modèles · 99 notions · 75 liens._
+_15 animations · 37 modèles · 102 notions · 77 liens._

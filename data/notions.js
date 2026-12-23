@@ -10,7 +10,7 @@
      même si elle a des applications.
    - liens : [idA, idB, 'nature du lien'] : relations transversales, souvent entre domaines.
    Les domaines eux-mêmes sont définis dans catalogue.js. */
-const D='diode-laser', AEL='atome-et-liaisons', TA='toucher-atomes', AL='alliage', VL='vitesse-lumiere', CD='ciel-et-diffusion', OC='oeil-cones', NQ='nombres-quantiques', NI='nickel', CE='composants-electroniques', PR='puissance-reseaux', NA='nickel-alliages', NC='nickel-caledonien', LI='liaisons';
+const D='diode-laser', AEL='atome-et-liaisons', TA='toucher-atomes', AL='alliage', VL='vitesse-lumiere', CD='ciel-et-diffusion', OC='oeil-cones', NQ='nombres-quantiques', NI='nickel', CE='composants-electroniques', PR='puissance-reseaux', NA='nickel-alliages', NC='nickel-caledonien', LI='liaisons', DG='detente-gaz';
 window.NOTIONS={
   noeuds:[
     /* ================= PHYSIQUE ================= */
@@ -102,6 +102,11 @@ window.NOTIONS={
        ressources:[{type:'animation',id:TA,ancre:'colle',titre:'Comment marche une colle'},{type:'bloc',id:'colle-atomes'},{type:'animation',id:TA,ancre:'couche-incomplete',titre:'Et si la dernière couche n’est pas pleine ?'},{type:'animation',id:AL,ancre:'froid',titre:'Presser deux métaux à froid'}]},
       {id:'surface-reelle', titre:'Surface de contact réelle', parent:'forces-contact', resume:'Deux surfaces ne se touchent que par leurs bosses : une petite fraction de la surface apparente.',
        ressources:[{type:'animation',id:TA,ancre:'surfaces',titre:'Seules les bosses touchent'}]},
+    {id:'thermodynamique', titre:'Thermodynamique', parent:'physique', resume:'Température, énergie, travail et chaleur, expliqués par le mouvement des molécules.'},
+      {id:'detente-energie', titre:'Détente et énergie interne', parent:'thermodynamique', resume:'Un gaz qui se détend refroidit s’il paie quelqu’un : un piston, ou les attractions entre ses molécules. Dans le vide, un gaz parfait garde sa température.',
+       ressources:[{type:'animation',id:DG,ancre:'payer',titre:'Trois détentes, le même volume qui double'},{type:'bloc',id:'gaz-detente'}]},
+      {id:'enthalpie', titre:'Enthalpie et Joule-Thomson', parent:'thermodynamique', resume:'Dans un écoulement sans chaleur ni machine, c’est H = U + PV qui se conserve. Un gaz réel refroidit sous sa température d’inversion et se réchauffe au-dessus.',
+       ressources:[{type:'animation',id:DG,ancre:'bouchon',titre:'À travers un bouchon'},{type:'bloc',id:'joule-thomson'}]},
     {id:'atome-liaisons', titre:'Atome et liaisons', parent:'physique', resume:'Pourquoi la matière tient : l’électron est une onde, il y a des couches, et deux atomes se lient en partageant leurs nuages.'},
       {id:'dualite', titre:'Onde ou particule', parent:'atome-liaisons', resume:'L’électron arrive en un point, mais se propage comme une onde.'},
         {id:'electron-onde', titre:'L’électron est une onde', parent:'dualite', resume:'Des électrons diffractés par un cristal s’accumulent à un angle précis.',
@@ -197,6 +202,8 @@ window.NOTIONS={
       {id:'exponentielle', titre:'Exponentielle', parent:'fonctions', resume:'Ce qui décroît en gardant la même proportion : nuages électroniques, absorption.'}
   ],
   liens:[
+    ['detente-energie','van-der-waals','les attractions qu’il faut payer pour s’écarter'],
+    ['detente-energie','enthalpie','dans le vide U reste constant, dans un écoulement c’est H'],
     ['adhesion','van-der-waals','la force qui retient presque toutes les colles'],
     ['adhesion','liaison-hydrogene','sur le bois, le verre, le papier'],
     ['adhesion','surface-reelle','la colle comble les creux entre les bosses'],

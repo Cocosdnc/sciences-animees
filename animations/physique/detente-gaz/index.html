@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pourquoi un gaz refroidit quand il se détend · Sciences animées</title>
+<meta name="description" content="Un gaz qui se détend ne refroidit que s’il paie quelqu’un : un piston, ou ses propres attractions. Simulation de 150 molécules, détente de Joule et Gay-Lussac, Joule-Thomson et température d’inversion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/css/base.css">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<meta name="theme-color" content="#090D12">
+<link rel="icon" href="../../../assets/app/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/app/icone-180.png">
+<script src="../../../assets/js/app.js" defer></script>
+</head>
+<body>
+<div class="topbar"><a class="brand" href="../../../"><i></i>Sciences animées</a><nav><a href="../../../#catalogue">Animations</a><a href="../../../carte.html">Carte des notions</a><a href="../../../blocs/">Modèles</a></nav></div>
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Physique · thermodynamique</div>
+    <h1>Pourquoi un gaz refroidit quand il se détend</h1>
+    <p class="lead">Parfois il refroidit, parfois non. La bonne question n’est pas « est-ce que le volume augmente ? », mais « est-ce que le gaz a payé quelqu’un ? ».</p>
+  </header>
+
+  <section id="payer">
+    <div class="step">Étape 1</div>
+    <h2>Trois détentes, le même volume qui double</h2>
+    <p class="note">Chaque boule est une molécule, et l’ordinateur calcule vraiment ses chocs et ses attractions. Bleu : lente. Orange : rapide. Lance chaque détente et regarde la couleur, puis la courbe.</p>
+    <div data-bloc="gaz-detente"></div>
+  </section>
+
+  <section id="bouchon">
+    <div class="step">Étape 2</div>
+    <h2>À travers un bouchon : la détente de Joule-Thomson</h2>
+    <p class="note">Ici, le gaz s’écoule. On le pousse derrière, il pousse devant. On fait le bilan, pas à pas. Au dernier chapitre, choisis le gaz et la température : certains se réchauffent.</p>
+    <div data-bloc="joule-thomson"></div>
+  </section>
+
+  <section id="retenir">
+    <div class="step">À retenir</div>
+    <h2>Qui paie, qui ne paie pas</h2>
+    <ul class="retenir">
+      <li><b>Il pousse un piston</b> : il refroidit toujours, même parfait. ΔU = W, et W est négatif.</li>
+      <li><b>Dans le vide</b> (Joule et Gay-Lussac) : personne à pousser, U ne change pas. Un gaz parfait garde sa température. Un gaz réel refroidit un peu, parce que ses molécules s’attirent.</li>
+      <li><b>À travers un bouchon</b> (Joule-Thomson) : ce qu’il reçoit derrière et ce qu’il donne devant entrent dans le bilan, et c’est H = U + PV qui ne change pas. Un gaz parfait garde sa température.</li>
+      <li><b>Un gaz réel dans un bouchon</b> refroidit sous sa température d’inversion, et se réchauffe au-dessus : 621 K pour l’azote, 202 K pour l’hydrogène.</li>
+    </ul>
+    <p class="note">D’où viennent ces attractions entre molécules : <a href="../../chimie/liaisons/">tout ce qui fait tenir la matière</a>.</p>
+  </section>
+</div>
+
+<script src="../../../assets/js/labo.js"></script>
+<script src="../../../assets/js/labo3d.js"></script>
+<script src="../../../assets/js/blocs/gaz-detente.js"></script>
+<script src="../../../assets/js/blocs/joule-thomson.js"></script>
+<script>Labo.mountBlocs();</script>
+<script src="../../../assets/js/retouche.js" defer></script>
+</body>
+</html>
