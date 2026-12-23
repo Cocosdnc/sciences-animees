@@ -168,7 +168,7 @@ window.CATALOGUE={
      themes:['toucher','contact','atome','nuage électronique','peau','zoom','échelle'], resume:'Un seul zoom continu, du doigt aux nuages d’électrons qui se repoussent.',
      script:'assets/js/blocs/zoom-contact.js'},
     {id:'couleur-matiere', titre:'De la lumière blanche à la couleur d’une matière', domaines:['chimie','physique'], niveaux:['collège','lycée','supérieur'],
-     themes:['couleur','lumière','absorption','ion','électron','nickel','cuivre','cobalt','résonance'], resume:'Pourquoi une matière avale certaines couleurs : la lumière secoue un électron, au bon ou au mauvais rythme. Réglable : nickel, cuivre, cobalt, titane ; d’autres matières s’ajoutent facilement.',
+     themes:['couleur','lumière','absorption','ion','électron','nickel','cuivre','cobalt','résonance'], resume:'Pourquoi une matière avale certaines couleurs : la lumière secoue un électron, au bon ou au mauvais rythme. Ions (nickel, cuivre, cobalt, titane) ou molécule (carotène), en lumière blanche, chaude, rouge, verte ou bleue.',
      script:'assets/js/blocs/couleur-matiere.js'},
     {id:'nickel-usages', titre:'Avec ou sans nickel : cinq métiers d’un métal', domaines:['chimie'], niveaux:['collège','lycée','supérieur'],
      themes:['nickel','alliage','inox','Invar','nitinol','superalliage'], resume:'Cinq objets en 3D comparés avec et sans nickel, avec leurs atomes.',
