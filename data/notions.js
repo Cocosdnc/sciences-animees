@@ -10,7 +10,7 @@
      même si elle a des applications.
    - liens : [idA, idB, 'nature du lien'] : relations transversales, souvent entre domaines.
    Les domaines eux-mêmes sont définis dans catalogue.js. */
-const D='diode-laser', AEL='atome-et-liaisons', TA='toucher-atomes', AL='alliage', VL='vitesse-lumiere', CD='ciel-et-diffusion', OC='oeil-cones', NQ='nombres-quantiques', NI='nickel', CE='composants-electroniques', PR='puissance-reseaux', NA='nickel-alliages', NC='nickel-caledonien', LI='liaisons', DG='detente-gaz', IM='nombre-i', IN='integrale', PS='panneau-solaire';
+const D='diode-laser', AEL='atome-et-liaisons', TA='toucher-atomes', AL='alliage', VL='vitesse-lumiere', CD='ciel-et-diffusion', OC='oeil-cones', NQ='nombres-quantiques', NI='nickel', CE='composants-electroniques', PR='puissance-reseaux', NA='nickel-alliages', NC='nickel-caledonien', LI='liaisons', DG='detente-gaz', IM='nombre-i', IN='integrale', PS='panneau-solaire', PC='plantes-co2';
 window.NOTIONS={
   noeuds:[
     /* ================= PHYSIQUE ================= */
@@ -186,6 +186,16 @@ window.NOTIONS={
       {id:'cones', titre:'Les cônes et la couleur', parent:'vision', resume:'Trois sortes de cônes : c’est pour ça que trois couleurs suffisent à tout recréer. Les cônes bleus sont rares : le bleu est moins net.',
        ressources:[{type:'bloc',id:'cones-sensibilite'},{type:'bloc',id:'test-cones'},{type:'animation',id:OC,titre:'L’œil et les cônes'}],
        applications:[{type:'animation',id:D,ancre:'blanc',titre:'Pourquoi l’œil voit la LED blanche… blanche'}]},
+    {id:'plantes', titre:'Les plantes', parent:'biologie', resume:'Comment une plante se nourrit d’air, d’eau et de lumière.'},
+      {id:'photosynthese', titre:'Photosynthèse', parent:'plantes', resume:'La lumière détache un électron de la chlorophylle, casse l’eau et sert à fabriquer du sucre avec le CO₂.',
+       ressources:[{type:'animation',id:PC,ancre:'feuille',titre:'De l’arbre à la chlorophylle'},{type:'bloc',id:'feuille-co2'}]},
+      {id:'respiration-plantes', titre:'Respiration des plantes', parent:'plantes', resume:'Jour et nuit, la plante brûle son sucre et rend du CO₂ : environ la moitié de ce qu’elle a pris.',
+       ressources:[{type:'animation',id:PC,ancre:'feuille',titre:'La respiration et le bilan de 24 heures'}]},
+    {id:'ecosystemes', titre:'Écosystèmes et carbone', parent:'biologie', resume:'Où va le carbone quand les êtres vivants poussent, respirent et meurent.'},
+      {id:'puits-carbone', titre:'Puits ou source de carbone', parent:'ecosystemes', resume:'Une forêt stocke tant qu’elle prend plus de CO₂ qu’elle n’en rend. La chaleur et la sécheresse peuvent inverser le bilan.',
+       ressources:[{type:'animation',id:PC,ancre:'bascule',titre:'Prendre ou rendre : la bascule'},{type:'bloc',id:'bascule-co2'}]},
+      {id:'mangrove', titre:'Mangrove et carbone bleu', parent:'ecosystemes', resume:'Sans oxygène, la vase empêche les feuilles mortes de pourrir : le carbone reste enterré.',
+       ressources:[{type:'animation',id:PC,ancre:'mangrove',titre:'La mangrove calédonienne'},{type:'bloc',id:'mangrove-nc'}]},
     {id:'sens', titre:'Les sens', parent:'biologie', resume:'Comment le corps capte le monde extérieur.'},
       {id:'toucher', titre:'Le toucher', parent:'sens', resume:'Des capteurs sous la peau détectent sa déformation quand elle appuie sur un objet.',
        applications:[{type:'animation',id:TA,ancre:'surfaces',titre:'Ce que sent ton doigt'}]},
@@ -213,6 +223,10 @@ window.NOTIONS={
        ressources:[{type:'animation',id:IM,ancre:'tourner',titre:'Multiplier, c’est tourner'}]}
   ],
   liens:[
+    ['photosynthese','photovoltaique','la lumière déplace un électron, dans la feuille comme dans le panneau'],
+    ['photosynthese','respiration-plantes','deux réactions inverses'],
+    ['puits-carbone','respiration-plantes','la respiration grandit avec la chaleur'],
+    ['mangrove','alteration-laterite','la terre arrachée aux collines se dépose dans la mangrove'],
     ['photovoltaique','jonction-pn','la frontière sépare l’électron et le trou'],
     ['photovoltaique','led','la LED à l’envers'],
     ['photovoltaique','photoelectrique','l’électron quitte son lien, ou quitte le métal'],

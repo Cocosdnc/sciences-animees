@@ -52,6 +52,12 @@
 - Sections (ancres utilisables dans `notions.js`) : `#types` Sept façons de tenir ensemble · `#objets` Quelle liaison casse quand…
 - Modèles utilisés : `types-liaisons`
 
+### Les plantes, le CO₂ et la mangrove  (`plantes-co2`)
+- Domaine : biologie · niveaux : collège, lycée, supérieur · ajout : 2026-12-27
+- Dossier : `animations/biologie/plantes-co2/index.html`
+- Sections (ancres utilisables dans `notions.js`) : `#feuille` De l’arbre à la chlorophylle, et retour · `#bascule` Une forêt peut-elle rejeter plus de CO₂ qu’elle n’en prend ? · `#mangrove` La mangrove calédonienne, un coffre de vase
+- Modèles utilisés : `feuille-co2`, `bascule-co2`, `mangrove-nc`
+
 ### Dans le panneau solaire  (`panneau-solaire`)
 - Domaine : physique · niveaux : collège, lycée, supérieur · ajout : 2026-12-27
 - Dossier : `animations/physique/panneau-solaire/index.html`
@@ -151,6 +157,9 @@
 | `laterite-nickel` | De la roche verte à la terre rouge : le nickel se rassemble | terre-univers, chimie | `assets/js/blocs/laterite-nickel.js` | `nickel-caledonien` |
 | `colle-atomes` | C’est quoi, une colle ? | physique, chimie | `assets/js/blocs/colle-atomes.js` | `toucher-atomes` |
 | `types-liaisons` | Sept façons de tenir ensemble | chimie, physique | `assets/js/blocs/types-liaisons.js` | `liaisons` |
+| `feuille-co2` | Un arbre respire et se nourrit d’air | biologie | `assets/js/blocs/feuille-co2.js` | `plantes-co2` |
+| `bascule-co2` | Trop de CO₂, ou trop chaud ? Essaie | biologie, terre-univers | `assets/js/blocs/bascule-co2.js` | `plantes-co2` |
+| `mangrove-nc` | La mangrove calédonienne : un coffre de vase | biologie, terre-univers | `assets/js/blocs/mangrove-nc.js` | `plantes-co2` |
 | `microscope-solaire` | Du panneau à l’électron, et retour | physique | `assets/js/blocs/microscope-solaire.js` | `panneau-solaire` |
 | `bilan-solaire` | Où part l’énergie du soleil ? | physique | `assets/js/blocs/bilan-solaire.js` | `panneau-solaire` |
 | `effet-photoelectrique` | L’effet photoélectrique : la couleur, pas la quantité | physique | `assets/js/blocs/effet-photoelectrique.js` | `panneau-solaire` |
@@ -259,6 +268,12 @@
 ### Biologie (`biologie`)
 - `vision` La vision — 3 ressources
   - `cones` Les cônes et la couleur — 3 ressources · 1 application
+- `plantes` Les plantes — 3 ressources
+  - `photosynthese` Photosynthèse — 2 ressources
+  - `respiration-plantes` Respiration des plantes — 1 ressource
+- `ecosystemes` Écosystèmes et carbone — 4 ressources
+  - `puits-carbone` Puits ou source de carbone — 2 ressources
+  - `mangrove` Mangrove et carbone bleu — 2 ressources
 - `sens` Les sens — **à venir**
   - `toucher` Le toucher — **à venir** · 1 application
 
@@ -289,4 +304,4 @@
 - `sinus` Fonctions sinus et ondes (sous `fonctions`) : La forme de toutes les ondes, et leurs additions.
 - `exponentielle` Exponentielle (sous `fonctions`) : Ce qui décroît en gardant la même proportion : nuages électroniques, absorption.
 
-_18 animations · 45 modèles · 108 notions · 84 liens._
+_19 animations · 48 modèles · 114 notions · 88 liens._

@@ -179,5 +179,9 @@ function film(el,def){ const ch=def.chapitres, F={c:0,s:0,t:0}, val=v=>typeof v=
   b[0].onclick=()=>B.jouer(F.c-1); b[2].onclick=()=>B.jouer(F.c+1); b[3].onclick=()=>B.jouer(F.c); if(def.monte) def.monte(B,F); B.jouer(0); B.F=F; return B; }
 /* nombre lisible, à la française : nb(0.0123,'A') → 12,3 mA */
 function nb(v,u){ const a=Math.abs(v); if(a<1e-15) return '0 '+u; const P=[[1e9,'G'],[1e6,'M'],[1e3,'k'],[1,''],[1e-3,'m'],[1e-6,'µ'],[1e-9,'n']]; const q=P.find(p=>a>=p[0]*.9995)||P[6]; const x=v/q[0]; return x.toLocaleString('fr-FR',{maximumFractionDigits:Math.abs(x)>=99.95?0:Math.abs(x)>=9.995?1:2}).replace('-','−')+' '+q[1]+u; }
-window.Labo3D={dalle,scene,bloc,film,surface,tour,tube,nb,add,sub,norm,cross,dot,len};
+/* pinceau : dessiner un niveau entier agrandi k fois, décalé de o, avec une transparence al (zoom continu entre niveaux emboîtés) */
+function pinceau(S,k,o,al){ const q=p=>[o[0]+p[0]*k,o[1]+p[1]*k,o[2]+p[2]*k], m=e=>Object.assign({},e,{a:(e&&e.a!==undefined?e.a:1)*al}); return {k,al,q, sph:(p,r,c,e)=>S.sph(q(p),r*k,c,m(e)), cyl:(a,b,r,c,e)=>S.cyl(q(a),q(b),r*k,c,m(e)), boite:(c0,s,c,e)=>S.boite(q(c0),s.map(v=>v*k),c,m(e)), fleche:(a,b,r,c,e)=>S.fleche(q(a),q(b),r*k,c,m(e)), mesh:(g,c,e)=>S.mesh(g,c,Object.assign(m(e),{pos:q((e&&e.pos)||[0,0,0]),ech:k*((e&&e.ech)||1)})), halo:(p,r,c,f)=>S.halo(q(p),r*k,c,f*al), elec(p,r){ this.sph(p,r,'#FF4A40',{e:.55}); this.halo(p,r*3.4,'#FF3D33',.5); } }; }
+/* emboite : dessine la position zc (0, 0,4, 1…) dans une pile de niveaux nv[i](pinceau,i), fo[i] = point du niveau i où vit le niveau i+1 */
+function emboite(S,zc,nv,fo,st){ const i=Math.min(nv.length-2,Math.floor(zc)), q=zc-i; if(q<1e-4||zc>=nv.length-1){ const n=Math.round(zc); nv[n](pinceau(S,1,[0,0,0],1),n); return; } const e=L.ease(q), f=fo[i], k1=Math.pow(st,e), k2=Math.pow(st,e-1), a1=1-L.clamp((q-.3)/.45,0,1), a2=L.clamp((q-.3)/.5,0,1); if(a1>.01) nv[i](pinceau(S,k1,f.map(v=>v*(1-e)-v*k1),a1),i); if(a2>.01) nv[i+1](pinceau(S,k2,f.map(v=>v*(1-e)),a2),i+1); }
+window.Labo3D={pinceau,emboite,dalle,scene,bloc,film,surface,tour,tube,nb,add,sub,norm,cross,dot,len};
 })();
