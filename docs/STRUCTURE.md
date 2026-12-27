@@ -70,6 +70,12 @@
 - Sections (ancres utilisables dans `notions.js`) : `#film` Une fusion, pas à pas · `#vallee` Tous les noyaux sont dans une vallée · `#echelle` Chimie contre noyau
 - Modèles utilisés : `fusion-noyaux`, `vallee-noyaux`
 
+### Se couper, saigner, cicatriser  (`corps-cicatrisation`)
+- Domaine : biologie · niveaux : collège, lycée, supérieur · ajout : 2026-12-27
+- Dossier : `animations/biologie/cicatrisation/index.html`
+- Sections (ancres utilisables dans `notions.js`) : `#hemostase` L’hémostase primaire : le clou plaquettaire · `#cicatriser` La cicatrisation : un chantier en plusieurs équipes · `#retenir` L’ordre du chantier
+- Modèles utilisés : `hemostase-primaire`, `cicatrisation`
+
 ### Les plantes, le CO₂ et la mangrove  (`plantes-co2`)
 - Domaine : biologie · niveaux : collège, lycée, supérieur · ajout : 2026-12-27
 - Dossier : `animations/biologie/plantes-co2/index.html`
@@ -181,6 +187,8 @@
 | `reaction-reelle` | Une étape de flamme, électrons compris | chimie | `assets/js/blocs/reaction-reelle.js` | `energie-reactions-chimiques` |
 | `fusion-noyaux` | Fusionner deux noyaux, pas à pas | physique | `assets/js/blocs/fusion-noyaux.js` | `fusion-nucleaire` |
 | `vallee-noyaux` | La vallée des noyaux : pourquoi la fusion chauffe | physique | `assets/js/blocs/vallee-noyaux.js` | `fusion-nucleaire` |
+| `hemostase-primaire` | Boucher un vaisseau en quelques minutes | biologie | `assets/js/blocs/hemostase-primaire.js` | `corps-cicatrisation` |
+| `cicatrisation` | De la plaie à la cicatrice | biologie | `assets/js/blocs/cicatrisation.js` | `corps-cicatrisation` |
 | `feuille-co2` | Un arbre respire et se nourrit d’air | biologie | `assets/js/blocs/feuille-co2.js` | `plantes-co2` |
 | `bascule-co2` | Trop de CO₂, ou trop chaud ? Essaie | biologie, terre-univers | `assets/js/blocs/bascule-co2.js` | `plantes-co2` |
 | `mangrove-nc` | La mangrove calédonienne : un coffre de vase | biologie, terre-univers | `assets/js/blocs/mangrove-nc.js` | `plantes-co2` |
@@ -301,6 +309,9 @@
 ### Biologie (`biologie`)
 - `vision` La vision — 3 ressources
   - `cones` Les cônes et la couleur — 3 ressources · 1 application
+- `corps-humain` Le corps humain — 4 ressources
+  - `hemostase` Hémostase — 2 ressources
+  - `cicatriser` Cicatrisation — 2 ressources
 - `plantes` Les plantes — 3 ressources
   - `photosynthese` Photosynthèse — 2 ressources
   - `respiration-plantes` Respiration des plantes — 1 ressource
@@ -337,4 +348,4 @@
 - `sinus` Fonctions sinus et ondes (sous `fonctions`) : La forme de toutes les ondes, et leurs additions.
 - `exponentielle` Exponentielle (sous `fonctions`) : Ce qui décroît en gardant la même proportion : nuages électroniques, absorption.
 
-_22 animations · 54 modèles · 123 notions · 94 liens._
+_23 animations · 56 modèles · 126 notions · 96 liens._

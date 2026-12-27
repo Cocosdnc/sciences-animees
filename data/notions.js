@@ -10,7 +10,7 @@
      même si elle a des applications.
    - liens : [idA, idB, 'nature du lien'] : relations transversales, souvent entre domaines.
    Les domaines eux-mêmes sont définis dans catalogue.js. */
-const D='diode-laser', AEL='atome-et-liaisons', TA='toucher-atomes', AL='alliage', VL='vitesse-lumiere', CD='ciel-et-diffusion', OC='oeil-cones', NQ='nombres-quantiques', NI='nickel', CE='composants-electroniques', PR='puissance-reseaux', NA='nickel-alliages', NC='nickel-caledonien', LI='liaisons', DG='detente-gaz', IM='nombre-i', IN='integrale', PS='panneau-solaire', PC='plantes-co2', RC='energie-reactions-chimiques', FU='fusion-nucleaire', FQ='frequence-reseau';
+const D='diode-laser', AEL='atome-et-liaisons', TA='toucher-atomes', AL='alliage', VL='vitesse-lumiere', CD='ciel-et-diffusion', OC='oeil-cones', NQ='nombres-quantiques', NI='nickel', CE='composants-electroniques', PR='puissance-reseaux', NA='nickel-alliages', NC='nickel-caledonien', LI='liaisons', DG='detente-gaz', IM='nombre-i', IN='integrale', PS='panneau-solaire', PC='plantes-co2', RC='energie-reactions-chimiques', FU='fusion-nucleaire', FQ='frequence-reseau', CZ='corps-cicatrisation';
 window.NOTIONS={
   noeuds:[
     /* ================= PHYSIQUE ================= */
@@ -201,6 +201,11 @@ window.NOTIONS={
       {id:'cones', titre:'Les cônes et la couleur', parent:'vision', resume:'Trois sortes de cônes : c’est pour ça que trois couleurs suffisent à tout recréer. Les cônes bleus sont rares : le bleu est moins net.',
        ressources:[{type:'bloc',id:'cones-sensibilite'},{type:'bloc',id:'test-cones'},{type:'animation',id:OC,titre:'L’œil et les cônes'}],
        applications:[{type:'animation',id:D,ancre:'blanc',titre:'Pourquoi l’œil voit la LED blanche… blanche'}]},
+    {id:'corps-humain', titre:'Le corps humain', parent:'biologie', resume:'Comment le corps fonctionne, se défend et se répare.'},
+      {id:'hemostase', titre:'Hémostase', parent:'corps-humain', resume:'Arrêter un saignement : le vaisseau se serre, les plaquettes s’accrochent et se collent, la fibrine consolide.',
+       ressources:[{type:'animation',id:CZ,ancre:'hemostase',titre:'Le clou plaquettaire'},{type:'bloc',id:'hemostase-primaire'}]},
+      {id:'cicatriser', titre:'Cicatrisation', parent:'corps-humain', resume:'Nettoyer, reconstruire, consolider : la peau se répare en gardant une trace.',
+       ressources:[{type:'animation',id:CZ,ancre:'cicatriser',titre:'De la plaie à la cicatrice'},{type:'bloc',id:'cicatrisation'}]},
     {id:'plantes', titre:'Les plantes', parent:'biologie', resume:'Comment une plante se nourrit d’air, d’eau et de lumière.'},
       {id:'photosynthese', titre:'Photosynthèse', parent:'plantes', resume:'La lumière détache un électron de la chlorophylle, casse l’eau et sert à fabriquer du sucre avec le CO₂.',
        ressources:[{type:'animation',id:PC,ancre:'feuille',titre:'De l’arbre à la chlorophylle'},{type:'bloc',id:'feuille-co2'}]},
@@ -238,6 +243,8 @@ window.NOTIONS={
        ressources:[{type:'animation',id:IM,ancre:'tourner',titre:'Multiplier, c’est tourner'}]}
   ],
   liens:[
+    ['hemostase','cicatriser','le caillot sert d’échafaudage à la réparation'],
+    ['hemostase','adhesion','coller des cellules à une surface, dans un courant'],
     ['alternateur','composants-passifs','le courant crée un champ qui s’oppose au mouvement, comme dans une bobine'],
     ['frequence','photovoltaique','le solaire n’a pas d’élan : la fréquence bouge plus vite'],
     ['energie-reaction','liaison-chimique','des liens plus solides, donc moins d’énergie'],

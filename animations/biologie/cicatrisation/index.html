@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Se couper, saigner, cicatriser · Sciences animées</title>
+<meta name="description" content="L’hémostase primaire en 3D : comment les plaquettes bouchent un vaisseau. Puis la cicatrisation, de la première minute à un an.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/css/base.css">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<meta name="theme-color" content="#090D12">
+<link rel="icon" href="../../../assets/app/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/app/icone-180.png">
+<script src="../../../assets/js/app.js" defer></script>
+</head>
+<body>
+<div class="topbar"><a class="brand" href="../../../"><i></i>Sciences animées</a><nav><a href="../../../#catalogue">Animations</a><a href="../../../carte.html">Carte des notions</a><a href="../../../blocs/">Modèles</a></nav></div>
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Biologie · corps humain</div>
+    <h1>Se couper, saigner, cicatriser</h1>
+    <p class="lead">Une coupure, et tout un chantier démarre sans que tu y penses. D’abord boucher la fuite, en quelques minutes. Ensuite nettoyer, reconstruire, puis consolider, pendant des mois.</p>
+  </header>
+
+  <section id="hemostase">
+    <div class="step">Les premières minutes</div>
+    <h2>L’hémostase primaire : le clou plaquettaire</h2>
+    <p class="note">« Hémostase » vient du grec : <em>haima</em>, le sang, et <em>stasis</em>, l’arrêt. Appuie sur « Suite », et surveille la fuite.</p>
+    <div data-bloc="hemostase-primaire"></div>
+  </section>
+
+  <section id="cicatriser">
+    <div class="step">Les jours et les mois d’après</div>
+    <h2>La cicatrisation : un chantier en plusieurs équipes</h2>
+    <p class="note">Voici la peau en coupe. Appuie sur « Laisser guérir », ou déplace toi-même le temps. Regarde qui arrive, et qui s’en va.</p>
+    <div data-bloc="cicatrisation"></div>
+  </section>
+
+  <section id="retenir">
+    <div class="step">À retenir</div>
+    <h2>L’ordre du chantier</h2>
+    <ul class="retenir">
+      <li><b>Boucher :</b> les plaquettes, puis la fibrine.</li>
+      <li><b>Nettoyer :</b> les neutrophiles, puis les macrophages.</li>
+      <li><b>Reconstruire :</b> les fibroblastes, de nouveaux vaisseaux, et la peau qui glisse par-dessus.</li>
+      <li><b>Consolider :</b> le collagène est remplacé et aligné. Au mieux, on retrouve environ 80 % de la solidité.</li>
+    </ul>
+    <p class="note">Cette page explique, elle ne remplace pas un avis médical.</p>
+    <p class="sources">Sources : <a href="https://calgaryguide.ucalgary.ca/?p=5272" target="_blank" rel="noopener">Calgary Guide, « Primary Hemostasis »</a> ; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5887765" target="_blank" rel="noopener">plaquettes et facteur Willebrand (PMC5887765)</a> ; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8432991/" target="_blank" rel="noopener">Almadani et coll., « Wound Healing: A Comprehensive Review » (2021)</a> ; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6450464/figure/F1" target="_blank" rel="noopener">Frontiers in Physiology (2019)</a>.</p>
+  </section>
+</div>
+
+<script src="../../../assets/js/labo.js"></script>
+<script src="../../../assets/js/labo3d.js"></script>
+<script src="../../../assets/js/blocs/hemostase-primaire.js"></script>
+<script src="../../../assets/js/blocs/cicatrisation.js"></script>
+<script>Labo.mountBlocs();</script>
+<script src="../../../assets/js/retouche.js" defer></script>
+</body>
+</html>
