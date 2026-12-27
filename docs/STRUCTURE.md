@@ -52,6 +52,18 @@
 - Sections (ancres utilisables dans `notions.js`) : `#types` Sept façons de tenir ensemble · `#objets` Quelle liaison casse quand…
 - Modèles utilisés : `types-liaisons`
 
+### D’où vient le nombre i  (`nombre-i`)
+- Domaine : maths · niveaux : lycée, supérieur · ajout : 2026-12-27
+- Dossier : `animations/maths/nombre-i/index.html`
+- Sections (ancres utilisables dans `notions.js`) : `#histoire` De la racine impossible au quart de tour · `#tourner` Multiplier, c’est tourner · `#retenir` Trois gestes
+- Modèles utilisés : `histoire-de-i`, `quart-de-tour`
+
+### D’où vient l’intégrale  (`integrale`)
+- Domaine : maths · niveaux : lycée, supérieur · ajout : 2026-12-27
+- Dossier : `animations/maths/integrale/index.html`
+- Sections (ancres utilisables dans `notions.js`) : `#histoire` De l’aire à la somme des ordonnées · `#essayer` La hauteur en haut, la somme en bas · `#lire` Lire ∫ y dx
+- Modèles utilisés : `histoire-integrale`, `somme-ordonnees`
+
 ### Pourquoi un gaz refroidit quand il se détend  (`detente-gaz`)
 - Domaine : physique · niveaux : lycée, supérieur · ajout : 2026-12-23
 - Dossier : `animations/physique/detente-gaz/index.html`
@@ -132,6 +144,10 @@
 | `laterite-nickel` | De la roche verte à la terre rouge : le nickel se rassemble | terre-univers, chimie | `assets/js/blocs/laterite-nickel.js` | `nickel-caledonien` |
 | `colle-atomes` | C’est quoi, une colle ? | physique, chimie | `assets/js/blocs/colle-atomes.js` | `toucher-atomes` |
 | `types-liaisons` | Sept façons de tenir ensemble | chimie, physique | `assets/js/blocs/types-liaisons.js` | `liaisons` |
+| `histoire-de-i` | D’où vient i : 250 ans d’histoire | maths | `assets/js/blocs/histoire-de-i.js` | `nombre-i` |
+| `quart-de-tour` | Multiplier par i : essaie | maths | `assets/js/blocs/quart-de-tour.js` | `nombre-i` |
+| `histoire-integrale` | D’où vient l’intégrale : une somme d’ordonnées | maths | `assets/js/blocs/histoire-integrale.js` | `integrale` |
+| `somme-ordonnees` | Additionner les ordonnées : essaie | maths | `assets/js/blocs/somme-ordonnees.js` | `integrale` |
 | `gaz-detente` | Un gaz se détend : qui paie ? | physique | `assets/js/blocs/gaz-detente.js` | `detente-gaz` |
 | `joule-thomson` | Joule-Thomson : à travers le bouchon | physique | `assets/js/blocs/joule-thomson.js` | `detente-gaz` |
 
@@ -244,9 +260,13 @@
   - `alteration-laterite` Altération et terre rouge — 2 ressources
 
 ### Mathématiques (`maths`)
-- `fonctions` Fonctions — **à venir**
+- `fonctions` Fonctions — 2 ressources
   - `sinus` Fonctions sinus et ondes — **à venir**
   - `exponentielle` Exponentielle — **à venir**
+  - `integrale` Intégrale — 2 ressources
+- `nombres` Nombres — 2 ressources
+  - `nombre-i` Le nombre i — 1 ressource
+  - `plan-complexe` Plan complexe — 1 ressource
 
 ## Feuille de route : notions sans explication (« à venir »)
 - `interferences` Interférences (sous `ondes`) : Des ondes qui se renforcent ou s’annulent selon leur décalage.
@@ -257,4 +277,4 @@
 - `sinus` Fonctions sinus et ondes (sous `fonctions`) : La forme de toutes les ondes, et leurs additions.
 - `exponentielle` Exponentielle (sous `fonctions`) : Ce qui décroît en gardant la même proportion : nuages électroniques, absorption.
 
-_15 animations · 37 modèles · 102 notions · 77 liens._
+_17 animations · 41 modèles · 106 notions · 79 liens._

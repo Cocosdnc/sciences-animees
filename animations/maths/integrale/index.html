@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>D’où vient l’intégrale · Sciences animées</title>
+<meta name="description" content="L’intégrale racontée depuis le début : une aire à trouver, la somme des ordonnées de Leibniz, le S allongé, et le lien avec les différences.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/css/base.css">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<meta name="theme-color" content="#090D12">
+<link rel="icon" href="../../../assets/app/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/app/icone-180.png">
+<script src="../../../assets/js/app.js" defer></script>
+</head>
+<body>
+<div class="topbar"><a class="brand" href="../../../"><i></i>Sciences animées</a><nav><a href="../../../#catalogue">Animations</a><a href="../../../carte.html">Carte des notions</a><a href="../../../blocs/">Modèles</a></nav></div>
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Mathématiques · fonctions</div>
+    <h1>D’où vient l’intégrale ?</h1>
+    <p class="lead">On apprend que l’intégrale est « l’aire sous la courbe ». L’aire était bien la question. Mais le signe ∫ raconte autre chose : une somme, celle de toutes les ordonnées.</p>
+  </header>
+
+  <section id="histoire">
+    <div class="step">L’histoire</div>
+    <h2>De l’aire à la somme des ordonnées</h2>
+    <p class="note">Appuie sur « Suite » pour avancer. À la fin, tu sauras lire ∫ y dx mot par mot, et tu verras pourquoi on n’a pas besoin d’additionner un million de bandes.</p>
+    <div data-bloc="histoire-integrale"></div>
+  </section>
+
+  <section id="essayer">
+    <div class="step">À toi</div>
+    <h2>La hauteur en haut, la somme en bas</h2>
+    <p class="note">Commence par la moto, avec 4 bandes. Augmente ensuite leur nombre, puis fais glisser « Jusqu’où on additionne ».</p>
+    <div data-bloc="somme-ordonnees"></div>
+  </section>
+
+  <section id="lire">
+    <div class="step">À retenir</div>
+    <h2>Lire ∫ y dx</h2>
+    <p class="note">Chaque signe a un sens.</p>
+    <ul class="retenir">
+      <li><b>∫</b> : un S étiré, pour « somme ».</li>
+      <li><b>y</b> : l’ordonnée, la hauteur de la courbe à cet endroit, avec son signe.</li>
+      <li><b>dx</b> : la petite largeur donnée à chaque ordonnée.</li>
+      <li><b>Le résultat</b> : une aire si y et x sont des longueurs, une distance si y est une vitesse et x un temps.</li>
+    </ul>
+    <p class="sources">Sources : J. Miller, <a href="https://mathshistory.st-andrews.ac.uk/Miller/mathsym/calculus/" target="_blank" rel="noopener">« Earliest Uses of Symbols of Calculus »</a>, MacTutor ; <a href="https://ow3.math.rutgers.edu/~cherlin/History/Papers2000/brumbau.html" target="_blank" rel="noopener">« The Integration Theory of Gottfried Wilhelm Leibniz »</a>, université Rutgers (2000).</p>
+  </section>
+</div>
+
+<script src="../../../assets/js/labo.js"></script>
+<script src="../../../assets/js/film2d.js"></script>
+<script src="../../../assets/js/blocs/histoire-integrale.js"></script>
+<script src="../../../assets/js/blocs/somme-ordonnees.js"></script>
+<script>Labo.mountBlocs();</script>
+<script src="../../../assets/js/retouche.js" defer></script>
+</body>
+</html>

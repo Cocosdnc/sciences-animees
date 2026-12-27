@@ -10,7 +10,7 @@
      même si elle a des applications.
    - liens : [idA, idB, 'nature du lien'] : relations transversales, souvent entre domaines.
    Les domaines eux-mêmes sont définis dans catalogue.js. */
-const D='diode-laser', AEL='atome-et-liaisons', TA='toucher-atomes', AL='alliage', VL='vitesse-lumiere', CD='ciel-et-diffusion', OC='oeil-cones', NQ='nombres-quantiques', NI='nickel', CE='composants-electroniques', PR='puissance-reseaux', NA='nickel-alliages', NC='nickel-caledonien', LI='liaisons', DG='detente-gaz';
+const D='diode-laser', AEL='atome-et-liaisons', TA='toucher-atomes', AL='alliage', VL='vitesse-lumiere', CD='ciel-et-diffusion', OC='oeil-cones', NQ='nombres-quantiques', NI='nickel', CE='composants-electroniques', PR='puissance-reseaux', NA='nickel-alliages', NC='nickel-caledonien', LI='liaisons', DG='detente-gaz', IM='nombre-i', IN='integrale';
 window.NOTIONS={
   noeuds:[
     /* ================= PHYSIQUE ================= */
@@ -199,9 +199,18 @@ window.NOTIONS={
     /* ================= MATHÉMATIQUES ================= */
     {id:'fonctions', titre:'Fonctions', parent:'maths', resume:'Les courbes qui décrivent le monde.'},
       {id:'sinus', titre:'Fonctions sinus et ondes', parent:'fonctions', resume:'La forme de toutes les ondes, et leurs additions.'},
-      {id:'exponentielle', titre:'Exponentielle', parent:'fonctions', resume:'Ce qui décroît en gardant la même proportion : nuages électroniques, absorption.'}
+      {id:'exponentielle', titre:'Exponentielle', parent:'fonctions', resume:'Ce qui décroît en gardant la même proportion : nuages électroniques, absorption.'},
+      {id:'integrale', titre:'Intégrale', parent:'fonctions', resume:'Une somme d’ordonnées, chacune multipliée par une toute petite largeur : elle donne une aire, une distance, une énergie…',
+       ressources:[{type:'animation',id:IN,ancre:'histoire',titre:'De l’aire à la somme des ordonnées'},{type:'animation',id:IN,ancre:'essayer',titre:'La hauteur en haut, la somme en bas'}]},
+    {id:'nombres', titre:'Nombres', parent:'maths', resume:'De quoi sont faits les nombres, et pourquoi on en a inventé de nouveaux.'},
+      {id:'nombre-i', titre:'Le nombre i', parent:'nombres', resume:'Son carré vaut −1 : né dans des calculs d’équations, compris plus tard comme un quart de tour.',
+       ressources:[{type:'animation',id:IM,ancre:'histoire',titre:'De la racine impossible au quart de tour'}]},
+      {id:'plan-complexe', titre:'Plan complexe', parent:'nombres', resume:'Des nombres sur un plan : multiplier, c’est tourner et allonger.',
+       ressources:[{type:'animation',id:IM,ancre:'tourner',titre:'Multiplier, c’est tourner'}]}
   ],
   liens:[
+    ['nombre-i','sinus','ce qui tourne, vu de côté, oscille'],
+    ['nombre-i','electron-onde','l’onde de probabilité de l’électron s’écrit avec i'],
     ['detente-energie','van-der-waals','les attractions qu’il faut payer pour s’écarter'],
     ['detente-energie','enthalpie','dans le vide U reste constant, dans un écoulement c’est H'],
     ['adhesion','van-der-waals','la force qui retient presque toutes les colles'],

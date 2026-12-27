@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>D’où vient le nombre i · Sciences animées</title>
+<meta name="description" content="L’histoire de i, de Cardan au plan complexe : un calcul impossible qui donne la bonne réponse, puis un quart de tour.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/css/base.css">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<meta name="theme-color" content="#090D12">
+<link rel="icon" href="../../../assets/app/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/app/icone-180.png">
+<script src="../../../assets/js/app.js" defer></script>
+</head>
+<body>
+<div class="topbar"><a class="brand" href="../../../"><i></i>Sciences animées</a><nav><a href="../../../#catalogue">Animations</a><a href="../../../carte.html">Carte des notions</a><a href="../../../blocs/">Modèles</a></nav></div>
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Mathématiques · nombres</div>
+    <h1>D’où vient le nombre i ?</h1>
+    <p class="lead">Un nombre dont le carré vaut −1, ça n’existe pas sur la droite des nombres. Des mathématiciens l’ont pourtant utilisé, parce que ça marchait. Il a fallu plus de 200 ans pour comprendre où il se trouvait.</p>
+  </header>
+
+  <section id="histoire">
+    <div class="step">L’histoire</div>
+    <h2>De la racine impossible au quart de tour</h2>
+    <p class="note">Appuie sur « Suite » pour avancer. Les cinq premiers chapitres racontent comment on est tombé dessus, les cinq derniers comment on l’a compris.</p>
+    <div data-bloc="histoire-de-i"></div>
+  </section>
+
+  <section id="tourner">
+    <div class="step">À toi</div>
+    <h2>Multiplier, c’est tourner</h2>
+    <p class="note">Pose un nombre où tu veux et multiplie-le. Regarde la flèche tourner, et compare avec le calcul.</p>
+    <div data-bloc="quart-de-tour"></div>
+  </section>
+
+  <section id="retenir">
+    <div class="step">À retenir</div>
+    <h2>Trois gestes</h2>
+    <p class="note">Un nombre devant un autre dit ce qu’on lui fait.</p>
+    <ul class="retenir">
+      <li><b>Multiplier par 2</b> : la flèche devient deux fois plus longue.</li>
+      <li><b>Multiplier par −1</b> : elle fait un demi-tour.</li>
+      <li><b>Multiplier par i</b> : elle fait un quart de tour. Deux quarts de tour font un demi-tour, donc i² = −1.</li>
+    </ul>
+    <p class="note">Ce plan sert partout où deux choses sont décalées d’un quart de tour, comme le courant et la tension : <a href="../../physique/puissance-reseaux/">puissance active et réactive</a>.</p>
+    <p class="sources">Source : O. Merino, <a href="https://www.math.uri.edu/~merino/spring06/mth562/ShortHistoryComplexNumbers2006.pdf" target="_blank" rel="noopener">« A Short History of Complex Numbers »</a>, université de Rhode Island (2006).</p>
+  </section>
+</div>
+
+<script src="../../../assets/js/labo.js"></script>
+<script src="../../../assets/js/film2d.js"></script>
+<script src="../../../assets/js/blocs/histoire-de-i.js"></script>
+<script src="../../../assets/js/blocs/quart-de-tour.js"></script>
+<script>Labo.mountBlocs();</script>
+<script src="../../../assets/js/retouche.js" defer></script>
+</body>
+</html>
