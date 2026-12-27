@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dans le panneau solaire · Sciences animées</title>
+<meta name="description" content="Du toit à l’électron, puis retour jusqu’à la lampe : comment un panneau solaire change la lumière en électricité, et l’effet photoélectrique.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/css/base.css">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<meta name="theme-color" content="#090D12">
+<link rel="icon" href="../../../assets/app/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/app/icone-180.png">
+<script src="../../../assets/js/app.js" defer></script>
+</head>
+<body>
+<div class="topbar"><a class="brand" href="../../../"><i></i>Sciences animées</a><nav><a href="../../../#catalogue">Animations</a><a href="../../../carte.html">Carte des notions</a><a href="../../../blocs/">Modèles</a></nav></div>
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Physique · 1,12 eV</div>
+    <h1>Dans le panneau solaire</h1>
+    <p class="lead">Un seul microscope pour descendre du toit jusqu’au nuage d’un électron, puis remonter jusqu’à la lampe. Ensuite, deux bancs d’essai : où part l’énergie du soleil, et l’expérience qui a montré que la lumière arrive par paquets.</p>
+  </header>
+
+  <section id="microscope">
+    <div class="step">Le microscope</div>
+    <h2>Du toit à l’électron, et retour</h2>
+    <p class="note">Appuie sur « Suite » pour entrer plus loin. Les sept premiers chapitres descendent, les trois derniers remontent. La lumière vient toujours d’en haut.</p>
+    <div data-bloc="microscope-solaire"></div>
+    <p class="note">C’est la <a href="../diode-laser/">diode laser et la LED</a> à l’envers. Et pour comprendre ce qu’est un lien entre deux atomes : <a href="../atome-et-liaisons/#colle">pourquoi un électron tient deux noyaux</a>.</p>
+  </section>
+
+  <section id="bilan">
+    <div class="step">Banc d’essai 1</div>
+    <h2>Pourquoi pas 100 % ?</h2>
+    <p class="note">Voici la vraie lumière du soleil, couleur par couleur. Déplace le seuil : c’est l’énergie qu’il faut pour libérer un électron, et elle dépend du matériau. Cherche le réglage qui donne le plus d’électricité.</p>
+    <div data-bloc="bilan-solaire"></div>
+  </section>
+
+  <section id="photoelectrique">
+    <div class="step">Banc d’essai 2</div>
+    <h2>L’effet photoélectrique</h2>
+    <p class="note">En 1887, Hertz remarque que l’ultraviolet aide une étincelle à passer. L’année suivante, Hallwachs montre qu’il fait perdre sa charge à une plaque de zinc. Essaie : éclaire le zinc en rouge, très fort. Puis passe à l’ultraviolet, tout doucement.</p>
+    <div data-bloc="effet-photoelectrique"></div>
+  </section>
+
+  <section id="retenir">
+    <div class="step">À retenir</div>
+    <h2>Le même photon, deux destins</h2>
+    <ul class="retenir">
+      <li><b>Un photon, un électron.</b> Le photon a assez d’énergie, ou il n’en a pas assez. Il ne partage pas, et deux photons faibles ne s’additionnent pas.</li>
+      <li><b>Effet photoélectrique :</b> l’électron sort du métal. Il faut de 2 à 5 eV.</li>
+      <li><b>Panneau solaire (effet photovoltaïque) :</b> l’électron quitte son lien mais reste dans le cristal. Il faut 1,12 eV pour le silicium.</li>
+      <li><b>Libérer ne suffit pas.</b> C’est la frontière entre les deux couches qui sépare l’électron et le trou, et qui fait la pile.</li>
+    </ul>
+    <p class="sources">Sources : <a href="https://ocw.tudelft.nl/wp-content/uploads/solar_energy_section_12_1.pdf" target="_blank" rel="noopener">TU Delft, « Solar Energy », chap. 12</a> ; <a href="https://galileo.phys.virginia.edu/classes/252/photoelectric_effect.html" target="_blank" rel="noopener">M. Fowler, « The Photoelectric Effect »</a>, université de Virginie ; spectre ASTM G173-03.</p>
+  </section>
+</div>
+
+<script src="../../../assets/js/labo.js"></script>
+<script src="../../../assets/js/labo3d.js"></script>
+<script src="../../../assets/js/film2d.js"></script>
+<script src="../../../assets/js/data-soleil-gap.js"></script>
+<script src="../../../assets/js/blocs/microscope-solaire.js"></script>
+<script src="../../../assets/js/blocs/bilan-solaire.js"></script>
+<script src="../../../assets/js/blocs/effet-photoelectrique.js"></script>
+<script>Labo.mountBlocs();</script>
+<script src="../../../assets/js/retouche.js" defer></script>
+</body>
+</html>

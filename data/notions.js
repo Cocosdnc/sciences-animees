@@ -10,7 +10,7 @@
      même si elle a des applications.
    - liens : [idA, idB, 'nature du lien'] : relations transversales, souvent entre domaines.
    Les domaines eux-mêmes sont définis dans catalogue.js. */
-const D='diode-laser', AEL='atome-et-liaisons', TA='toucher-atomes', AL='alliage', VL='vitesse-lumiere', CD='ciel-et-diffusion', OC='oeil-cones', NQ='nombres-quantiques', NI='nickel', CE='composants-electroniques', PR='puissance-reseaux', NA='nickel-alliages', NC='nickel-caledonien', LI='liaisons', DG='detente-gaz', IM='nombre-i', IN='integrale';
+const D='diode-laser', AEL='atome-et-liaisons', TA='toucher-atomes', AL='alliage', VL='vitesse-lumiere', CD='ciel-et-diffusion', OC='oeil-cones', NQ='nombres-quantiques', NI='nickel', CE='composants-electroniques', PR='puissance-reseaux', NA='nickel-alliages', NC='nickel-caledonien', LI='liaisons', DG='detente-gaz', IM='nombre-i', IN='integrale', PS='panneau-solaire';
 window.NOTIONS={
   noeuds:[
     /* ================= PHYSIQUE ================= */
@@ -21,6 +21,8 @@ window.NOTIONS={
       {id:'emission-lumiere', titre:'Émission de lumière', parent:'lumiere', resume:'Comment un atome ou un cristal produit un photon.'},
         {id:'emission', titre:'Émission spontanée et stimulée', parent:'emission-lumiere', resume:'Un électron qui redescend émet un photon : tout seul et au hasard, ou forcé par une onde qui passe, qui est alors recopiée.',
          ressources:[{type:'animation',id:D,ancre:'scope',titre:'Microscope, niveau Atomes'},{type:'animation',id:AEL,ancre:'liaison',titre:'Le nuage qui balance et rayonne'}]},
+        {id:'photoelectrique', titre:'Effet photoélectrique', parent:'lumiere', resume:'Un photon peut arracher un électron à un métal si sa couleur porte assez d’énergie, quelle que soit la quantité de lumière.',
+         ressources:[{type:'animation',id:PS,ancre:'photoelectrique',titre:'La couleur, pas la quantité'}]},
         {id:'fluorescence', titre:'Absorber puis réémettre', parent:'emission-lumiere', resume:'Un atome absorbe une lumière et en réémet une autre, moins énergétique : la fluorescence des luminophores.',
          ressources:[{type:'animation',id:D,ancre:'blanc',titre:'Dans un grain de poudre : l’ion cérium'}]},
       {id:'couleur-spectre', titre:'Couleur et spectre', parent:'lumiere', resume:'Longueur d’onde, couleurs, et comment on les mélange.'},
@@ -65,6 +67,8 @@ window.NOTIONS={
       {id:'semi-conducteurs', titre:'Semi-conducteurs', parent:'electricite', resume:'Des cristaux dont on règle la conduction en ajoutant quelques atomes étrangers.'},
         {id:'dopage', titre:'Dopage n et p', parent:'semi-conducteurs', resume:'Un atome qui apporte un électron de plus (n) ou de moins (p) : électrons libres ou trous.',
          ressources:[{type:'animation',id:D,ancre:'scope',titre:'Microscope, niveau Couches'}]},
+        {id:'photovoltaique', titre:'Effet photovoltaïque', parent:'semi-conducteurs', resume:'Un photon libère un électron dans le cristal, et la frontière p-n l’empêche de retrouver son trou : la cellule devient une pile.',
+         ressources:[{type:'animation',id:PS,ancre:'microscope',titre:'Du toit à l’électron, et retour'},{type:'animation',id:PS,ancre:'bilan',titre:'Pourquoi pas 100 % ?'}]},
         {id:'jonction-pn', titre:'Jonction p-n', parent:'semi-conducteurs', resume:'Électrons et trous poussés l’un vers l’autre par la pile se rencontrent au milieu.',
          ressources:[{type:'animation',id:D,ancre:'scope',titre:'Microscope, niveau Couches'}]},
         {id:'bandes', titre:'Bandes d’énergie et gap', parent:'semi-conducteurs', resume:'L’étage bas (liaisons) et l’étage haut (électrons libres), séparés par le gap.',
@@ -209,6 +213,11 @@ window.NOTIONS={
        ressources:[{type:'animation',id:IM,ancre:'tourner',titre:'Multiplier, c’est tourner'}]}
   ],
   liens:[
+    ['photovoltaique','jonction-pn','la frontière sépare l’électron et le trou'],
+    ['photovoltaique','led','la LED à l’envers'],
+    ['photovoltaique','photoelectrique','l’électron quitte son lien, ou quitte le métal'],
+    ['photoelectrique','longueur-onde','l’énergie du photon ne dépend que de sa couleur'],
+    ['photovoltaique','integrale','additionner l’énergie couleur par couleur'],
     ['nombre-i','sinus','ce qui tourne, vu de côté, oscille'],
     ['nombre-i','electron-onde','l’onde de probabilité de l’électron s’écrit avec i'],
     ['detente-energie','van-der-waals','les attractions qu’il faut payer pour s’écarter'],

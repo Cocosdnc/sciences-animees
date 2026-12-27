@@ -52,6 +52,12 @@
 - Sections (ancres utilisables dans `notions.js`) : `#types` Sept façons de tenir ensemble · `#objets` Quelle liaison casse quand…
 - Modèles utilisés : `types-liaisons`
 
+### Dans le panneau solaire  (`panneau-solaire`)
+- Domaine : physique · niveaux : collège, lycée, supérieur · ajout : 2026-12-27
+- Dossier : `animations/physique/panneau-solaire/index.html`
+- Sections (ancres utilisables dans `notions.js`) : `#microscope` Du toit à l’électron, et retour · `#bilan` Pourquoi pas 100 % ? · `#photoelectrique` L’effet photoélectrique · `#retenir` Le même photon, deux destins
+- Modèles utilisés : `microscope-solaire`, `bilan-solaire`, `effet-photoelectrique`
+
 ### D’où vient le nombre i  (`nombre-i`)
 - Domaine : maths · niveaux : lycée, supérieur · ajout : 2026-12-27
 - Dossier : `animations/maths/nombre-i/index.html`
@@ -145,6 +151,9 @@
 | `laterite-nickel` | De la roche verte à la terre rouge : le nickel se rassemble | terre-univers, chimie | `assets/js/blocs/laterite-nickel.js` | `nickel-caledonien` |
 | `colle-atomes` | C’est quoi, une colle ? | physique, chimie | `assets/js/blocs/colle-atomes.js` | `toucher-atomes` |
 | `types-liaisons` | Sept façons de tenir ensemble | chimie, physique | `assets/js/blocs/types-liaisons.js` | `liaisons` |
+| `microscope-solaire` | Du panneau à l’électron, et retour | physique | `assets/js/blocs/microscope-solaire.js` | `panneau-solaire` |
+| `bilan-solaire` | Où part l’énergie du soleil ? | physique | `assets/js/blocs/bilan-solaire.js` | `panneau-solaire` |
+| `effet-photoelectrique` | L’effet photoélectrique : la couleur, pas la quantité | physique | `assets/js/blocs/effet-photoelectrique.js` | `panneau-solaire` |
 | `histoire-de-i` | D’où vient i : 250 ans d’histoire | maths | `assets/js/blocs/histoire-de-i.js` | `nombre-i` |
 | `quart-de-tour` | Multiplier par i : essaie | maths | `assets/js/blocs/quart-de-tour.js` | `nombre-i` |
 | `histoire-integrale` | D’où vient l’intégrale : une somme d’ordonnées | maths | `assets/js/blocs/histoire-integrale.js` | `integrale` |
@@ -154,12 +163,13 @@
 
 ## Carte des notions (domaine › thème › sous-thème › notion)
 ### Physique (`physique`)
-- `lumiere` Lumière — 25 ressources
+- `lumiere` Lumière — 26 ressources
   - `propagation` Propagation de la lumière — 1 ressource
     - `vitesse-lumiere` Vitesse de la lumière — 1 ressource
   - `emission-lumiere` Émission de lumière — 3 ressources
     - `emission` Émission spontanée et stimulée — 2 ressources
     - `fluorescence` Absorber puis réémettre — 1 ressource
+  - `photoelectrique` Effet photoélectrique — 1 ressource
   - `couleur-spectre` Couleur et spectre — 5 ressources
     - `longueur-onde` Longueur d’onde, énergie et couleur — 1 ressource
     - `couleur-ions` La couleur des ions métalliques — 3 ressources · 1 application
@@ -179,10 +189,11 @@
   - `onde-stationnaire` Ondes stationnaires — 2 ressources
   - `oscillateurs-couples` Oscillateurs couplés — 1 ressource
   - `interferences` Interférences — **à venir** · 2 applications
-- `electricite` Électricité — 19 ressources
+- `electricite` Électricité — 21 ressources
   - `tension-acceleration` Tension et accélération des électrons — 1 ressource
-  - `semi-conducteurs` Semi-conducteurs — 3 ressources
+  - `semi-conducteurs` Semi-conducteurs — 5 ressources
     - `dopage` Dopage n et p — 1 ressource
+    - `photovoltaique` Effet photovoltaïque — 2 ressources
     - `jonction-pn` Jonction p-n — 1 ressource
     - `bandes` Bandes d’énergie et gap — 1 ressource · 1 application
   - `applications-electricite` Applications — application
@@ -278,4 +289,4 @@
 - `sinus` Fonctions sinus et ondes (sous `fonctions`) : La forme de toutes les ondes, et leurs additions.
 - `exponentielle` Exponentielle (sous `fonctions`) : Ce qui décroît en gardant la même proportion : nuages électroniques, absorption.
 
-_17 animations · 42 modèles · 106 notions · 79 liens._
+_18 animations · 45 modèles · 108 notions · 84 liens._
