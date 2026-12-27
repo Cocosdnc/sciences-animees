@@ -10,7 +10,7 @@
      même si elle a des applications.
    - liens : [idA, idB, 'nature du lien'] : relations transversales, souvent entre domaines.
    Les domaines eux-mêmes sont définis dans catalogue.js. */
-const D='diode-laser', AEL='atome-et-liaisons', TA='toucher-atomes', AL='alliage', VL='vitesse-lumiere', CD='ciel-et-diffusion', OC='oeil-cones', NQ='nombres-quantiques', NI='nickel', CE='composants-electroniques', PR='puissance-reseaux', NA='nickel-alliages', NC='nickel-caledonien', LI='liaisons', DG='detente-gaz', IM='nombre-i', IN='integrale', PS='panneau-solaire', PC='plantes-co2', RC='energie-reactions-chimiques', FU='fusion-nucleaire', FQ='frequence-reseau', CZ='corps-cicatrisation';
+const D='diode-laser', AEL='atome-et-liaisons', TA='toucher-atomes', AL='alliage', VL='vitesse-lumiere', CD='ciel-et-diffusion', OC='oeil-cones', NQ='nombres-quantiques', NI='nickel', CE='composants-electroniques', PR='puissance-reseaux', NA='nickel-alliages', NC='nickel-caledonien', LI='liaisons', DG='detente-gaz', IM='nombre-i', IN='integrale', XC='exponentielle-complexe', OX='ondes-complexes', TF='transformee-fourier', TL='transformee-laplace', PS='panneau-solaire', PC='plantes-co2', RC='energie-reactions-chimiques', FU='fusion-nucleaire', FQ='frequence-reseau', CZ='corps-cicatrisation';
 window.NOTIONS={
   noeuds:[
     /* ================= PHYSIQUE ================= */
@@ -233,17 +233,38 @@ window.NOTIONS={
        ressources:[{type:'animation',id:NC,ancre:'terre-rouge',titre:'La terre rouge : la pluie rassemble le nickel'},{type:'bloc',id:'laterite-nickel'}]},
     /* ================= MATHÉMATIQUES ================= */
     {id:'fonctions', titre:'Fonctions', parent:'maths', resume:'Les courbes qui décrivent le monde.'},
-      {id:'sinus', titre:'Fonctions sinus et ondes', parent:'fonctions', resume:'La forme de toutes les ondes, et leurs additions.'},
-      {id:'exponentielle', titre:'Exponentielle', parent:'fonctions', resume:'Ce qui décroît en gardant la même proportion : nuages électroniques, absorption.'},
+      {id:'sinus', titre:'Fonctions sinus et ondes', parent:'fonctions', resume:'La forme de toutes les ondes, et leurs additions.',
+       ressources:[{type:'animation',id:OX,ancre:'fleches',titre:'L’onde est l’ombre d’une flèche'},{type:'animation',id:OX,ancre:'essayer',titre:'Deux ondes, un décalage'}]},
+      {id:'exponentielle', titre:'Exponentielle', parent:'fonctions', resume:'Une vitesse proportionnelle à la position : ce qui grandit ou décroît en gardant la même proportion.',
+       ressources:[{type:'animation',id:XC,ancre:'pourquoi',titre:'La vitesse égale à la position'}]},
       {id:'integrale', titre:'Intégrale', parent:'fonctions', resume:'Une somme d’ordonnées, chacune multipliée par une toute petite largeur : elle donne une aire, une distance, une énergie…',
        ressources:[{type:'animation',id:IN,ancre:'histoire',titre:'De l’aire à la somme des ordonnées'},{type:'animation',id:IN,ancre:'essayer',titre:'La hauteur en haut, la somme en bas'}]},
     {id:'nombres', titre:'Nombres', parent:'maths', resume:'De quoi sont faits les nombres, et pourquoi on en a inventé de nouveaux.'},
       {id:'nombre-i', titre:'Le nombre i', parent:'nombres', resume:'Son carré vaut −1 : né dans des calculs d’équations, compris plus tard comme un quart de tour.',
        ressources:[{type:'animation',id:IM,ancre:'histoire',titre:'De la racine impossible au quart de tour'}]},
       {id:'plan-complexe', titre:'Plan complexe', parent:'nombres', resume:'Des nombres sur un plan : multiplier, c’est tourner et allonger.',
-       ressources:[{type:'animation',id:IM,ancre:'tourner',titre:'Multiplier, c’est tourner'}]}
+       ressources:[{type:'animation',id:IM,ancre:'tourner',titre:'Multiplier, c’est tourner'}]},
+      {id:'forme-exponentielle', titre:'Forme exponentielle', parent:'nombres', resume:'e^(iθ) : une flèche de longueur 1, tournée de θ. La vitesse est perpendiculaire à la position, donc on tourne.',
+       ressources:[{type:'animation',id:XC,ancre:'pourquoi',titre:'D’une course en ligne droite au cercle'},{type:'animation',id:XC,ancre:'essayer',titre:'Un point dans le plan, une vibration'}]},
+    {id:'transformations', titre:'Transformations', parent:'maths', resume:'Changer un problème difficile en un problème facile, le résoudre, puis revenir.'},
+      {id:'fourier', titre:'Transformée de Fourier', parent:'transformations', resume:'Démonter une courbe en vibrations simples : on l’enroule à toutes les vitesses, et les pics donnent les notes.',
+       ressources:[{type:'animation',id:TF,ancre:'enrouler',titre:'Enrouler la courbe, regarder son centre'}]},
+      {id:'laplace', titre:'Transformée de Laplace', parent:'transformations', resume:'Dériver devient multiplier par s : une équation différentielle linéaire devient une division.',
+       ressources:[{type:'animation',id:TL,ancre:'voiture',titre:'Prévoir le rebond d’une voiture'}]},
+      {id:'poles', titre:'Pôles et stabilité', parent:'transformations', resume:'Deux points du plan complexe disent si un système oscille, se calme ou s’emballe.',
+       ressources:[{type:'animation',id:TL,ancre:'essayer',titre:'Règle l’amortisseur'}]}
   ],
   liens:[
+    ['forme-exponentielle','nombre-i','la vitesse est i fois la position'],
+    ['forme-exponentielle','exponentielle','la même règle, avec i devant'],
+    ['forme-exponentielle','sinus','l’ombre d’une flèche qui tourne'],
+    ['fourier','forme-exponentielle','c’est elle qui enroule la courbe'],
+    ['fourier','integrale','on additionne la courbe enroulée'],
+    ['fourier','sinus','les morceaux simples du mélange'],
+    ['laplace','fourier','Laplace écrase en plus d’enrouler'],
+    ['laplace','integrale','l’aire sous la courbe écrasée'],
+    ['poles','plan-complexe','un exposant est un point du plan'],
+    ['sinus','interferences','deux ondes décalées se renforcent ou s’annulent'],
     ['hemostase','cicatriser','le caillot sert d’échafaudage à la réparation'],
     ['hemostase','adhesion','coller des cellules à une surface, dans un courant'],
     ['alternateur','composants-passifs','le courant crée un champ qui s’oppose au mouvement, comme dans une bobine'],

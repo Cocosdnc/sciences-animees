@@ -1,0 +1,40 @@
+/* Bloc « fourier-enroule » : retrouver les notes d'un mélange en enroulant la courbe autour d'un point. Demande film2d.js. */
+Labo.defineBloc('fourier-enroule',{
+  titre:'Fourier : retrouver les notes dans un mélange',
+  mount(el){
+    const L=Labo, K=Labo2D, {ap,texte,fl,nb,formule,lignes,trace,zones,plan}=K, OR='#E3B341', BL='#6FB6FF', VE='#3FD4A8', GR='#93A1B0', BC='#FFFFFF', DP=2*Math.PI, T=4, FM=7;
+    const PUR=[[2,1]], MIX=[[2,1],[5,.6]]; let fl0=1;
+    const sig=(N,t)=>N.reduce((s,q)=>s+q[1]*Math.cos(DP*q[0]*t),0), max=N=>N.reduce((s,q)=>s+q[1],0);
+    /* moyenne exacte de e^(2πi d t) sur T secondes, puis centre de la courbe enroulée */
+    const E=d=>{ const a=DP*d*T; return Math.abs(a)<1e-6?[1,0]:[Math.sin(a)/a,(1-Math.cos(a))/a]; }, centre=(N,f)=>N.reduce((c,[g,A])=>{ const p=E(g-f), q=E(-g-f); return [c[0]+A/2*(p[0]+q[0]),c[1]+A/2*(p[1]+q[1])]; },[0,0]), note=(N,f)=>(f<.01?1:2)*Math.hypot(...centre(N,f));
+    const courbe=(D,z,N,k,tt)=>{ const g=z.x+14, w=z.w-28, cy=z.y+z.h/2, h=z.h*.38/max(N); fl(D,g,cy,z.x+z.w-6,cy,GR,1.3); trace(D,q=>[g+q*w,cy-h*sig(N,q*T)],BC,2,k===undefined?1:k,400); if(tt!==undefined){ L.line(D.x,g+tt/T*w,z.y+8,g+tt/T*w,z.y+z.h-8,OR,1.4,[4,4]); L.sph(D.x,g+tt/T*w,cy-h*sig(N,tt),5,OR); } };
+    const enroule=(D,z,N,f,tt)=>{ const u=Math.min(z.w,z.h)*.45/max(N), o=[z.x+z.w/2,z.y+z.h/2]; plan(D,z,o,u); const P=t=>{ const r=sig(N,t), a=-DP*f*t; return [o[0]+u*r*Math.cos(a),o[1]-u*r*Math.sin(a)]; }; trace(D,k=>P(k*tt),BC,1.8,.75,1400); if(tt<T){ const p=P(tt); fl(D,o[0],o[1],p[0],p[1],OR,2.6); } else { const c=centre(N,f), p=[o[0]+u*c[0],o[1]-u*c[1]]; fl(D,o[0],o[1],p[0],p[1],OR,4); L.glow(D.x,p[0],p[1],26,OR,.7); L.sph(D.x,p[0],p[1],7,OR); } return o; };
+    const spectre=(D,z,N,f,fin)=>{ const g=z.x+26, w=z.w-44, b=z.y+z.h-24, h=z.h-46, X=v=>g+v/FM*w; fl(D,g,b,z.x+z.w-6,b,GR,1.3); for(let i=0;i<=FM;i++){ L.line(D.x,X(i),b-3,X(i),b+3,GR,1.2); texte(D,String(i),X(i),b+13,11,GR,'center'); } if(fin>0) trace(D,k=>[X(k*fin),b-h*note(N,k*fin)*.95],OR,2.6,1,300); if(f!==undefined){ const y=b-h*note(N,f)*.95; L.line(D.x,X(f),b,X(f),y,OR,1.4,[4,4]); L.sph(D.x,X(f),y,6,OR); } texte(D,'force trouvée, selon la vitesse d’enroulement (tours/s)',g+4,z.y+12,12,GR,'left',1,w); };
+    const trois=D=>{ const {W,H}=D; return D.tel?[{x:0,y:0,w:W,h:H*.18},{x:0,y:H*.18,w:W,h:H*.5},{x:0,y:H*.69,w:W,h:H*.31}]:[{x:0,y:0,w:W*.56,h:H*.42},{x:W*.56,y:0,w:W*.44,h:H},{x:0,y:H*.44,w:W*.56,h:H*.56}]; };
+    const des=[
+      (D,s)=>{ const {W,H}=D, a=ap(s,.55,.8); courbe(D,{x:0,y:H*.04,w:W,h:H*.46},MIX); texte(D,'le mélange, seul visible',W/2,H*.05,14,BC,'center'); const z=(i,col,q,n)=>{ const cy=H*(.64+i*.22), h=H*.08*q[1]; trace(D,k=>[14+k*(W-28),cy-h*Math.cos(DP*q[0]*k*T)],col,2,a,400); texte(D,n,16,cy-H*.105,13,col,'left',a); }; z(0,BL,MIX[0],'2 vibrations par seconde, force 1'); z(1,VE,MIX[1],'5 vibrations par seconde, force 0,6'); if(a<.5) texte(D,'?',W/2,H*.74,60,GR,'center',1-2*a); },
+      (D,s)=>{ const [A,B]=zones(D,.55,.32), t=T*ap(s,.05,.95); courbe(D,A,PUR,1,t); enroule(D,B,PUR,1.25,s>=.97?T:t); },
+      (D,s)=>{ const [A,B]=zones(D,.55,.32), f=1.25+.75*ap(s,.15,.75); courbe(D,A,PUR); enroule(D,{...B,h:B.h-24},PUR,f,T); texte(D,nb(f,2)+' tours par seconde',B.x+B.w/2,B.y+B.h-12,15,OR,'center'); },
+      (D,s,F)=>{ const [A,B]=zones(D,.5,.5), t=L.reduce?.5:F.t*1.3, u=Math.min(A.w,A.h)*.3; [[A,1],[B,0]].forEach(([z,k])=>{ const o=[z.x+z.w/2,z.y+z.h*.54]; plan(D,{x:z.x,y:z.y+26,w:z.w,h:z.h-30},o,u); const a=k?t:0, b=k?-t:-2*t; fl(D,o[0],o[1],o[0]+u*Math.cos(a),o[1]-u*Math.sin(a),k?BL:OR,4); fl(D,o[0],o[1],o[0]+u*Math.cos(b),o[1]-u*Math.sin(b),VE,3.4); if(k) L.sph(D.x,o[0]+2*u*Math.cos(t)*.72,o[1],6,BC); texte(D,k?'avant : deux flèches opposées':'après : l’une est immobile',z.x+z.w/2,z.y+14,15,k?BC:OR,'center',1,z.w-14); }); },
+      (D,s)=>{ const [A,B,C]=trois(D), f=FM*ap(s,.05,.95); courbe(D,A,MIX); enroule(D,B,MIX,f,T); spectre(D,C,MIX,f,f); },
+      (D,s)=>lignes(D,s,[['X(f) = ∫ s(t) × e^{−2πi f t} dt',BC,1.15],['s(t) : la hauteur de la courbe',GR,.85],['e^{−2πi f t} : on l’enroule, f tours par seconde',BL,.85],['∫ … dt : on additionne tout',VE,.85],['X(f) : où tombe le centre, donc la force de la note f',OR,.85]]),
+      (D)=>{ const [A,B,C]=trois(D); courbe(D,A,MIX); enroule(D,B,MIX,fl0,T); spectre(D,C,MIX,fl0,FM); }];
+    K.bloc(el,{ aria:'Film en sept chapitres : enrouler une courbe autour d’un point pour y retrouver des vibrations cachées', ratio:.6, ratioTel:1.35,
+      reglages:'<label class="slider" data-r="f"><span>Vitesse d’enroulement</span><input type="range" min="0" max="7" step="0.05" value="1"><strong>1 tour/s</strong></label>',
+      monte(B){ const a=B.r('f'); a.querySelector('input').oninput=e=>{ fl0=+e.target.value; a.querySelector('strong').textContent=nb(fl0,2)+(fl0<2?' tour/s':' tours/s'); }; },
+      chapitres:[
+        {d:6,m:'un mélange',t:'Quelles notes dans cet accord ?',x:'Un micro n’enregistre qu’une seule courbe, même quand plusieurs notes sonnent ensemble. Ici, deux vibrations sont mélangées. Comment retrouver lesquelles, avec la courbe du haut pour seul indice ?'},
+        {d:9,m:'on enroule',t:'L’idée : enrouler la courbe autour d’un point',x:'Prends une seule vibration, 2 par seconde. Une flèche tourne à vitesse régulière, et sa longueur suit la hauteur de la courbe. Ici elle tourne à la mauvaise vitesse : le dessin s’étale de tous les côtés, et son centre (point doré) reste au milieu.'},
+        {d:9,m:'le centre s’écarte',t:'À la bonne vitesse, tout tombe du même côté',x:'On accélère jusqu’à 2 tours par seconde, le rythme de la vibration. Chaque bosse retombe alors au même endroit, et le centre s’écarte d’un coup. Le point doré est notre détecteur.'},
+        {d:7,t:'Pourquoi ça marche',x:'Une vibration, c’est deux flèches qui tournent en sens opposés : ensemble, elles vont et viennent sur la droite. Enrouler, c’est tourner à l’envers de l’une d’elles. À la bonne vitesse, elle s’arrête. Une flèche immobile s’accumule, une flèche qui tourne s’annule avec elle-même.'},
+        {d:14,m:'un pic par note',t:'On essaie toutes les vitesses',x:'Retour au mélange. On balaie de 0 à 7 tours par seconde en notant à quelle distance se trouve le centre. Deux grands pics sortent, à 2 et à 5, avec les bonnes forces : 1 et 0,6. L’accord est démonté.'},
+        {d:9,t:'La formule raconte exactement ça',x:'La transformée de Fourier fait peur, mais chaque morceau est un geste que tu viens de voir : prendre la courbe, l’enrouler, tout additionner. Le signe moins dans l’exposant, c’est « tourner à l’envers ».'},
+        {d:1,t:'À toi : cherche les notes',voir:['f'],x:'Fais glisser la vitesse d’enroulement. Arrête-toi à 2, puis à 5, et regarde le dessin se décaler. Entre les deux, à 3,5 par exemple, le centre revient au milieu.'}],
+      dessine(D,F){ des[F.c](D,F.s,F); },
+      info:{ sert:['À quoi ça sert ?','À compresser le son et les images (MP3, JPEG utilisent des cousines de Fourier), à reconnaître une chanson, à lire la composition d’une étoile dans sa lumière, à fabriquer l’image d’une IRM.'],
+        petits:['Les petites bosses entre les pics','On n’écoute que 4 secondes. Près d’une bonne vitesse, le dessin n’a pas le temps de faire un nombre entier de tours, et le centre s’écarte un peu. Plus on écoute longtemps, plus les pics sont fins.'],
+        zero:['Et le décalage de chaque note ?','Le centre a une distance, mais aussi une direction. La distance donne la force de la note, la direction donne son décalage. Un seul nombre complexe contient les deux.'],
+        simplif:['Ce qui est simplifié','2 et 5 vibrations par seconde sont trop graves pour être entendues : un vrai accord en a des centaines, mais la courbe serait illisible. Pour lire directement la force, on affiche deux fois la distance moyenne, car la seconde flèche emporte l’autre moitié. La formule exacte additionne sans faire de moyenne.'],
+        sources:['Source','J. Fourier, « Théorie analytique de la chaleur » (1822) : il cherchait comment la chaleur se répand dans une barre de métal.'] }});
+  }
+});

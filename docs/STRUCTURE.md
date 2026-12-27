@@ -94,6 +94,30 @@
 - Sections (ancres utilisables dans `notions.js`) : `#histoire` De la racine impossible au quart de tour · `#tourner` Multiplier, c’est tourner · `#retenir` Trois gestes
 - Modèles utilisés : `histoire-de-i`, `quart-de-tour`
 
+### Pourquoi tourner s’écrit avec une exponentielle  (`exponentielle-complexe`)
+- Domaine : maths · niveaux : lycée, supérieur · ajout : 2026-12-27
+- Dossier : `animations/maths/exponentielle-complexe/index.html`
+- Sections (ancres utilisables dans `notions.js`) : `#pourquoi` D’une course en ligne droite au cercle · `#essayer` Un point dans le plan, une vibration · `#retenir` L’exposant dit comment ça bouge
+- Modèles utilisés : `exponentielle-tourne`, `plan-exposants`
+
+### Pourquoi passer en complexes avec les ondes  (`ondes-complexes`)
+- Domaine : maths · niveaux : lycée, supérieur · ajout : 2026-12-27
+- Dossier : `animations/maths/ondes-complexes/index.html`
+- Sections (ancres utilisables dans `notions.js`) : `#fleches` L’onde est l’ombre d’une flèche · `#essayer` Deux ondes, un décalage · `#retenir` Un aller-retour par le plan
+- Modèles utilisés : `ondes-fleches`, `somme-ondes`
+
+### Fourier : retrouver les notes dans un son  (`transformee-fourier`)
+- Domaine : maths · niveaux : lycée, supérieur · ajout : 2026-12-27
+- Dossier : `animations/maths/transformee-fourier/index.html`
+- Sections (ancres utilisables dans `notions.js`) : `#enrouler` Enrouler la courbe, regarder son centre · `#retenir` Trois gestes
+- Modèles utilisés : `fourier-enroule`
+
+### Laplace : une équation de mouvement devient une division  (`transformee-laplace`)
+- Domaine : maths · niveaux : lycée, supérieur · ajout : 2026-12-27
+- Dossier : `animations/maths/transformee-laplace/index.html`
+- Sections (ancres utilisables dans `notions.js`) : `#voiture` Prévoir le rebond d’une voiture · `#essayer` Règle l’amortisseur · `#retenir` Le détour, en quatre temps
+- Modèles utilisés : `laplace-voiture`, `reglage-amortisseur`
+
 ### D’où vient l’intégrale  (`integrale`)
 - Domaine : maths · niveaux : lycée, supérieur · ajout : 2026-12-27
 - Dossier : `animations/maths/integrale/index.html`
@@ -196,6 +220,13 @@
 | `effet-photoelectrique` | L’effet photoélectrique : la couleur, pas la quantité | physique | `assets/js/blocs/effet-photoelectrique.js` | `panneau-solaire` |
 | `histoire-de-i` | D’où vient i : 250 ans d’histoire | maths | `assets/js/blocs/histoire-de-i.js` | `nombre-i` |
 | `quart-de-tour` | Multiplier par i : essaie | maths | `assets/js/blocs/quart-de-tour.js` | `nombre-i` |
+| `exponentielle-tourne` | Pourquoi tourner s’écrit avec une exponentielle | maths | `assets/js/blocs/exponentielle-tourne.js` | `exponentielle-complexe` |
+| `plan-exposants` | Choisir un exposant, voir la vibration | maths | `assets/js/blocs/plan-exposants.js` | `exponentielle-complexe` |
+| `ondes-fleches` | Une onde est l’ombre d’une flèche qui tourne | maths | `assets/js/blocs/ondes-fleches.js` | `ondes-complexes` |
+| `somme-ondes` | Additionner deux ondes : essaie | maths | `assets/js/blocs/somme-ondes.js` | `ondes-complexes` |
+| `fourier-enroule` | Fourier : retrouver les notes dans un mélange | maths | `assets/js/blocs/fourier-enroule.js` | `transformee-fourier` |
+| `laplace-voiture` | Laplace : une équation avec des vitesses devient une division | maths | `assets/js/blocs/laplace-voiture.js` | `transformee-laplace` |
+| `reglage-amortisseur` | Régler l’amortisseur : essaie | maths | `assets/js/blocs/reglage-amortisseur.js` | `transformee-laplace` |
 | `histoire-integrale` | D’où vient l’intégrale : une somme d’ordonnées | maths | `assets/js/blocs/histoire-integrale.js` | `integrale` |
 | `somme-ordonnees` | Additionner les ordonnées : essaie | maths | `assets/js/blocs/somme-ordonnees.js` | `integrale` |
 | `gaz-detente` | Un gaz se détend : qui paie ? | physique | `assets/js/blocs/gaz-detente.js` | `detente-gaz` |
@@ -330,13 +361,18 @@
   - `alteration-laterite` Altération et terre rouge — 2 ressources
 
 ### Mathématiques (`maths`)
-- `fonctions` Fonctions — 2 ressources
-  - `sinus` Fonctions sinus et ondes — **à venir**
-  - `exponentielle` Exponentielle — **à venir**
+- `fonctions` Fonctions — 5 ressources
+  - `sinus` Fonctions sinus et ondes — 2 ressources
+  - `exponentielle` Exponentielle — 1 ressource
   - `integrale` Intégrale — 2 ressources
-- `nombres` Nombres — 2 ressources
+- `nombres` Nombres — 4 ressources
   - `nombre-i` Le nombre i — 1 ressource
   - `plan-complexe` Plan complexe — 1 ressource
+  - `forme-exponentielle` Forme exponentielle — 2 ressources
+- `transformations` Transformations — 3 ressources
+  - `fourier` Transformée de Fourier — 1 ressource
+  - `laplace` Transformée de Laplace — 1 ressource
+  - `poles` Pôles et stabilité — 1 ressource
 
 ## Feuille de route : notions sans explication (« à venir »)
 - `interferences` Interférences (sous `ondes`) : Des ondes qui se renforcent ou s’annulent selon leur décalage.
@@ -344,7 +380,5 @@
 - `toucher` Le toucher (sous `sens`) : Des capteurs sous la peau détectent sa déformation quand elle appuie sur un objet.
 - `distances` Distances dans le système solaire (sous `systeme-solaire`) : 384 400 km jusqu’à la Lune, 150 millions de km jusqu’au Soleil.
 - `spectres-etoiles` La lumière des étoiles (sous `etoiles`) : Raies et couleurs : la composition et la température des étoiles.
-- `sinus` Fonctions sinus et ondes (sous `fonctions`) : La forme de toutes les ondes, et leurs additions.
-- `exponentielle` Exponentielle (sous `fonctions`) : Ce qui décroît en gardant la même proportion : nuages électroniques, absorption.
 
-_23 animations · 55 modèles · 126 notions · 96 liens._
+_27 animations · 62 modèles · 131 notions · 106 liens._

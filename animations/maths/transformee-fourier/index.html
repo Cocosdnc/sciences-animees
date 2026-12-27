@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fourier : retrouver les notes dans un son · Sciences animées</title>
+<meta name="description" content="La transformée de Fourier en images : enrouler une courbe et regarder où tombe son centre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/css/base.css">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<meta name="theme-color" content="#090D12">
+<link rel="icon" href="../../../assets/app/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/app/icone-180.png">
+<script src="../../../assets/js/app.js" defer></script>
+</head>
+<body>
+<div class="topbar"><a class="brand" href="../../../"><i></i>Sciences animées</a><nav><a href="../../../#catalogue">Animations</a><a href="../../../carte.html">Carte des notions</a><a href="../../../blocs/">Modèles</a></nav></div>
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Mathématiques · ondes</div>
+    <h1>Comment retrouver les notes cachées dans un son ?</h1>
+    <p class="lead">Ton téléphone reconnaît une chanson à partir d’une seule courbe, celle du micro. Pour cela, il démonte le mélange en vibrations simples. L’outil a deux siècles : la transformée de Fourier.</p>
+  </header>
+
+  <section id="enrouler">
+    <div class="step">Le film</div>
+    <h2>Enrouler la courbe, regarder son centre</h2>
+    <p class="note">Appuie sur « Suite » pour avancer. Au dernier chapitre, c’est toi qui cherches les notes.</p>
+    <div data-bloc="fourier-enroule"></div>
+  </section>
+
+  <section id="retenir">
+    <div class="step">À retenir</div>
+    <h2>Trois gestes</h2>
+    <ul class="retenir">
+      <li><b>Enrouler</b> : on fait tourner la courbe à une vitesse choisie : c’est le rôle de e<sup>−2πift</sup>.</li>
+      <li><b>Additionner</b> : si la vitesse correspond à une note, tout s’accumule du même côté. Sinon, tout s’annule.</li>
+      <li><b>Recommencer</b> : une vitesse après l’autre. Les pics donnent les notes.</li>
+    </ul>
+    <p class="note">La cousine de Fourier, <a href="../transformee-laplace/">la transformée de Laplace</a>, enroule et écrase en même temps : elle sert à résoudre des équations de mouvement.</p>
+  </section>
+</div>
+
+<script src="../../../assets/js/labo.js"></script>
+<script src="../../../assets/js/film2d.js"></script>
+<script src="../../../assets/js/blocs/fourier-enroule.js"></script>
+<script>Labo.mountBlocs();</script>
+<script src="../../../assets/js/retouche.js" defer></script>
+</body>
+</html>

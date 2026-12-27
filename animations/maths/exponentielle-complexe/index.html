@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pourquoi tourner s’écrit avec une exponentielle · Sciences animées</title>
+<meta name="description" content="e^(iθ) expliqué sans magie : une vitesse toujours perpendiculaire à la position, donc un cercle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/css/base.css">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<meta name="theme-color" content="#090D12">
+<link rel="icon" href="../../../assets/app/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/app/icone-180.png">
+<script src="../../../assets/js/app.js" defer></script>
+</head>
+<body>
+<div class="topbar"><a class="brand" href="../../../"><i></i>Sciences animées</a><nav><a href="../../../#catalogue">Animations</a><a href="../../../carte.html">Carte des notions</a><a href="../../../blocs/">Modèles</a></nav></div>
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Mathématiques · nombres</div>
+    <h1>Pourquoi tourner s’écrit avec une exponentielle ?</h1>
+    <p class="lead">On écrit partout e<sup>iθ</sup> pour dire « tourner de θ ». Quel rapport entre un nombre qui grandit de plus en plus vite et un cercle ? Un seul : la façon dont la vitesse dépend de la position.</p>
+  </header>
+
+  <section id="pourquoi">
+    <div class="step">Le film</div>
+    <h2>D’une course en ligne droite au cercle</h2>
+    <p class="note">Appuie sur « Suite » pour avancer. Il suffit de savoir que multiplier par i fait un quart de tour (<a href="../nombre-i/">d’où vient le nombre i</a>).</p>
+    <div data-bloc="exponentielle-tourne"></div>
+  </section>
+
+  <section id="essayer">
+    <div class="step">À toi</div>
+    <h2>Un point dans le plan, une vibration</h2>
+    <p class="note">Touche le plan pour choisir l’exposant. La courbe montre ce qu’il fabrique.</p>
+    <div data-bloc="plan-exposants"></div>
+  </section>
+
+  <section id="retenir">
+    <div class="step">À retenir</div>
+    <h2>L’exposant dit comment ça bouge</h2>
+    <ul class="retenir">
+      <li><b>Un nombre ordinaire dans l’exposant</b> : la flèche s’allonge (+) ou rétrécit (−).</li>
+      <li><b>Un nombre en i</b> : la flèche tourne, sans changer de longueur.</li>
+      <li><b>e<sup>iθ</sup></b> : la flèche de longueur 1, tournée de θ radians. Ses coordonnées sont cos θ et sin θ.</li>
+    </ul>
+    <p class="note">La suite : <a href="../ondes-complexes/">s’en servir pour additionner des ondes</a>, puis <a href="../transformee-fourier/">démonter un son</a> et <a href="../transformee-laplace/">résoudre une équation de mouvement</a>.</p>
+  </section>
+</div>
+
+<script src="../../../assets/js/labo.js"></script>
+<script src="../../../assets/js/film2d.js"></script>
+<script src="../../../assets/js/blocs/exponentielle-tourne.js"></script>
+<script src="../../../assets/js/blocs/plan-exposants.js"></script>
+<script>Labo.mountBlocs();</script>
+<script src="../../../assets/js/retouche.js" defer></script>
+</body>
+</html>
