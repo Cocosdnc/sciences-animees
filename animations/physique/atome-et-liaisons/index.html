@@ -180,6 +180,13 @@ button.info[aria-expanded="true"] .i{background:var(--laser);color:#fff}
   <p class="note"><em>Et la liaison ?</em> Le phosphore a 5 électrons dans sa couche externe, le gallium 3, et cette couche a 4 cases, soit 8 places. En se mettant côte à côte, chaque atome partage ses électrons externes avec ses 4 voisins : 4 liaisons de 2 électrons, et toutes les places basses sont remplies. La section suivante montre comment deux nuages fusionnent.</p>
 </section>
 
+<section id="colle">
+  <div class="step">Voir la liaison</div>
+  <h2>Pourquoi un électron tient deux noyaux</h2>
+  <p class="note">Deux noyaux positifs se repoussent. Alors pourquoi une molécule tient-elle ? Ici, tu manipules : tu serres, tu étires, tu lâches, et tu regardes qui tire et qui pousse. Le nuage n'est pas un dessin : il est calculé à partir de l'équation de l'électron.</p>
+  <div data-bloc="nuage-colle"></div>
+</section>
+
 <section id="liaison">
   <div class="step">Zoom ultime · d'après les modèles de la physique du solide</div>
   <h2>Au cœur d'une liaison Ga–P, en 3D</h2>
@@ -673,10 +680,13 @@ requestAnimationFrame(loop);
 })();
 </script>
 <script src="../../../assets/js/labo.js"></script>
+<script src="../../../assets/js/labo3d.js"></script>
+<script src="../../../assets/js/data-h2plus.js"></script>
 <script src="../../../assets/js/blocs/nuage-probabilite.js"></script>
 <script src="../../../assets/js/blocs/liante-antiliante.js"></script>
 <script src="../../../assets/js/blocs/energie-liaison.js"></script>
 <script src="../../../assets/js/blocs/corde-orbitale.js"></script>
+<script src="../../../assets/js/blocs/nuage-colle.js"></script>
 <script>Labo.mountBlocs();</script>
 <script src="../../../assets/js/retouche.js" defer></script>
 </body></html>

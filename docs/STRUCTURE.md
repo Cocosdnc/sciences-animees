@@ -13,8 +13,8 @@
 ### Atome et liaisons  (`atome-et-liaisons`)
 - Domaine : physique · niveaux : lycée, supérieur · ajout : 2026-11-16
 - Dossier : `animations/physique/atome-et-liaisons/index.html`
-- Sections (ancres utilisables dans `notions.js`) : `#atomeseul` Pourquoi l'électron tient autour du noyau · `#liaison` Au cœur d'une liaison Ga–P, en 3D
-- Modèles utilisés : `nuage-probabilite`, `liante-antiliante`, `energie-liaison`, `corde-orbitale`
+- Sections (ancres utilisables dans `notions.js`) : `#atomeseul` Pourquoi l'électron tient autour du noyau · `#colle` Pourquoi un électron tient deux noyaux · `#liaison` Au cœur d'une liaison Ga–P, en 3D
+- Modèles utilisés : `nuage-probabilite`, `liante-antiliante`, `energie-liaison`, `corde-orbitale`, `nuage-colle`
 
 ### Les nombres quantiques : n, l, m et le spin  (`nombres-quantiques`)
 - Domaine : physique · niveaux : lycée, supérieur · ajout : 2026-11-19
@@ -113,6 +113,7 @@
 | `creux-atome` | Le creux de l’atome | physique, chimie | `assets/js/blocs/creux-atome.js` | — |
 | `corde-vibrante` | La corde vibrante | physique, chimie | `assets/js/blocs/corde-vibrante.js` | `nombres-quantiques` |
 | `nuage-probabilite` | Où trouve-t-on l’électron ? | chimie, physique | `assets/js/blocs/nuage-probabilite.js` | `atome-et-liaisons` |
+| `nuage-colle` | Pourquoi un électron tient deux noyaux | physique, chimie | `assets/js/blocs/nuage-colle.js` | `atome-et-liaisons` |
 | `liante-antiliante` | Liante et antiliante : où est l’électron entre deux atomes ? | chimie, physique | `assets/js/blocs/liante-antiliante.js` | `atome-et-liaisons`, `toucher-atomes` |
 | `energie-liaison` | Pourquoi l’énergie baisse, et où elle part | chimie, physique | `assets/js/blocs/energie-liaison.js` | `atome-et-liaisons`, `toucher-atomes` |
 | `corde-orbitale` | De la corde à l’orbitale | physique, chimie | `assets/js/blocs/corde-orbitale.js` | `atome-et-liaisons` |
@@ -204,7 +205,7 @@
 - `thermodynamique` Thermodynamique — 4 ressources
   - `detente-energie` Détente et énergie interne — 2 ressources
   - `enthalpie` Enthalpie et Joule-Thomson — 2 ressources
-- `atome-liaisons` Atome et liaisons — 31 ressources
+- `atome-liaisons` Atome et liaisons — 33 ressources
   - `dualite` Onde ou particule — 2 ressources
     - `electron-onde` L’électron est une onde — 1 ressource
     - `de-broglie` Longueur d’onde de de Broglie — 1 ressource
@@ -221,9 +222,9 @@
   - `structure-atome` Structure de l’atome — 3 ressources
     - `noyau-nuage` Noyau et nuage électronique — 2 ressources
     - `valence` Électrons de valence — 1 ressource
-  - `liaison-chimique` Liaison chimique — 12 ressources
-    - `covalente` Liaison covalente — 2 ressources
-    - `orbitales-mol` Orbitales liantes et antiliantes — 4 ressources
+  - `liaison-chimique` Liaison chimique — 14 ressources
+    - `covalente` Liaison covalente — 3 ressources
+    - `orbitales-mol` Orbitales liantes et antiliantes — 5 ressources
     - `octet` La règle des 8 — 1 ressource
     - `van-der-waals` Forces de van der Waals — 2 ressources · 1 application
     - `liaison-ionique` Liaison ionique — 1 ressource
@@ -277,4 +278,4 @@
 - `sinus` Fonctions sinus et ondes (sous `fonctions`) : La forme de toutes les ondes, et leurs additions.
 - `exponentielle` Exponentielle (sous `fonctions`) : Ce qui décroît en gardant la même proportion : nuages électroniques, absorption.
 
-_17 animations · 41 modèles · 106 notions · 79 liens._
+_17 animations · 42 modèles · 106 notions · 79 liens._
