@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pourquoi le réseau électrique tourne à 50 Hz · Sciences animées</title>
+<meta name="description" content="Produire trop fait monter la fréquence, consommer trop la fait baisser : pourquoi, vu dans un alternateur, puis aux commandes d’un réseau.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/css/base.css">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<meta name="theme-color" content="#090D12">
+<link rel="icon" href="../../../assets/app/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/app/icone-180.png">
+<script src="../../../assets/js/app.js" defer></script>
+</head>
+<body>
+<div class="topbar"><a class="brand" href="../../../"><i></i>Sciences animées</a><nav><a href="../../../#catalogue">Animations</a><a href="../../../carte.html">Carte des notions</a><a href="../../../blocs/">Modèles</a></nav></div>
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Physique · électricité</div>
+    <h1>Pourquoi la fréquence du réseau monte et descend</h1>
+    <p class="lead">Si les centrales produisent plus qu’on ne consomme, la fréquence monte. Si on consomme trop, elle baisse. La raison tient en une phrase : la fréquence, c’est la vitesse des machines, et chaque appareil allumé les freine.</p>
+  </header>
+
+  <section id="alternateur">
+    <div class="step">Comprendre</div>
+    <h2>Dans un alternateur : pousser et freiner</h2>
+    <p class="note">Appuie sur « Suite ». Surveille deux flèches : la dorée pousse, la rouge freine.</p>
+    <div data-bloc="alternateur-frein"></div>
+    <p class="note">Le frein vient du même phénomène que dans une bobine : <a href="../composants-electroniques/#bobine">un champ magnétique qui résiste au changement</a>.</p>
+  </section>
+
+  <section id="commandes">
+    <div class="step">À toi</div>
+    <h2>Tiens le réseau à 50 Hz</h2>
+    <p class="note">Tu es au bureau de conduite d’une île. Garde la courbe dans la bande verte. Commence sans aucune aide, puis branche le réglage automatique et la batterie.</p>
+    <div data-bloc="reseau-frequence"></div>
+  </section>
+
+  <section id="retenir">
+    <div class="step">À retenir</div>
+    <h2>Trois cas</h2>
+    <ul class="retenir">
+      <li><b>Production = consommation :</b> la poussée égale le frein. La vitesse ne change pas, la fréquence non plus.</li>
+      <li><b>Production trop forte :</b> le surplus accélère les machines. La fréquence monte.</li>
+      <li><b>Consommation trop forte :</b> l’énergie manquante est prise dans l’élan des machines. Elles ralentissent, la fréquence baisse.</li>
+    </ul>
+    <p class="sources">Sources : <a href="https://www.enercal.nc/wp-content/uploads/2024/10/Enercal-Rapport-dactivite-2023-2024.pdf" target="_blank" rel="noopener">Enercal, rapport d’activité 2023-2024</a> ; <a href="https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/pedagogiques/343/343-1-pb-du-gestionnaire-de-reseau.pdf" target="_blank" rel="noopener">Éduscol STI, « Problématique du gestionnaire de réseau »</a> ; <a href="https://arxiv.org/pdf/1312.6435" target="_blank" rel="noopener">Ulbig, Borsche, Andersson, « Impact of Low Rotational Inertia »</a>.</p>
+  </section>
+</div>
+
+<script src="../../../assets/js/labo.js"></script>
+<script src="../../../assets/js/labo3d.js"></script>
+<script src="../../../assets/js/blocs/alternateur-frein.js"></script>
+<script src="../../../assets/js/blocs/reseau-frequence.js"></script>
+<script>Labo.mountBlocs();</script>
+<script src="../../../assets/js/retouche.js" defer></script>
+</body>
+</html>

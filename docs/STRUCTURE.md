@@ -52,6 +52,12 @@
 - Sections (ancres utilisables dans `notions.js`) : `#types` Sept façons de tenir ensemble · `#objets` Quelle liaison casse quand…
 - Modèles utilisés : `types-liaisons`
 
+### Pourquoi la fréquence du réseau monte et descend  (`frequence-reseau`)
+- Domaine : physique · niveaux : collège, lycée, supérieur · ajout : 2026-12-27
+- Dossier : `animations/physique/frequence-reseau/index.html`
+- Sections (ancres utilisables dans `notions.js`) : `#alternateur` Dans un alternateur : pousser et freiner · `#commandes` Tiens le réseau à 50 Hz · `#retenir` Trois cas
+- Modèles utilisés : `alternateur-frein`, `reseau-frequence`
+
 ### D’où vient la chaleur d’une réaction ?  (`energie-reactions-chimiques`)
 - Domaine : chimie · niveaux : collège, lycée, supérieur · ajout : 2026-12-27
 - Dossier : `animations/chimie/energie-reactions/index.html`
@@ -169,6 +175,8 @@
 | `laterite-nickel` | De la roche verte à la terre rouge : le nickel se rassemble | terre-univers, chimie | `assets/js/blocs/laterite-nickel.js` | `nickel-caledonien` |
 | `colle-atomes` | C’est quoi, une colle ? | physique, chimie | `assets/js/blocs/colle-atomes.js` | `toucher-atomes` |
 | `types-liaisons` | Sept façons de tenir ensemble | chimie, physique | `assets/js/blocs/types-liaisons.js` | `liaisons` |
+| `alternateur-frein` | La consommation est un frein | physique | `assets/js/blocs/alternateur-frein.js` | `frequence-reseau` |
+| `reseau-frequence` | Aux commandes d’un réseau insulaire | physique | `assets/js/blocs/reseau-frequence.js` | `frequence-reseau` |
 | `energie-reactions` | Casser coûte, refaire rapporte | chimie | `assets/js/blocs/energie-reactions.js` | `energie-reactions-chimiques` |
 | `reaction-reelle` | Une étape de flamme, électrons compris | chimie | `assets/js/blocs/reaction-reelle.js` | `energie-reactions-chimiques` |
 | `fusion-noyaux` | Fusionner deux noyaux, pas à pas | physique | `assets/js/blocs/fusion-noyaux.js` | `fusion-nucleaire` |
@@ -214,7 +222,7 @@
   - `onde-stationnaire` Ondes stationnaires — 2 ressources
   - `oscillateurs-couples` Oscillateurs couplés — 1 ressource
   - `interferences` Interférences — **à venir** · 2 applications
-- `electricite` Électricité — 21 ressources
+- `electricite` Électricité — 25 ressources
   - `tension-acceleration` Tension et accélération des électrons — 1 ressource
   - `semi-conducteurs` Semi-conducteurs — 5 ressources
     - `dopage` Dopage n et p — 1 ressource
@@ -230,6 +238,9 @@
     - `bobine` La bobine et l’inductance — 2 ressources · 1 application
     - `condensateur` Le condensateur et la capacité — 2 ressources · 1 application
   - `fil-electrique` Le fil électrique — 2 ressources
+  - `reseau-electrique` Le réseau électrique — 4 ressources
+    - `alternateur` Alternateur — 2 ressources
+    - `frequence` Fréquence du réseau — 2 ressources
   - `puissance-alternatif` Puissance en régime alternatif — 4 ressources
     - `dephasage-bobine-condensateur` Le déphasage dans un circuit réel — 1 ressource
     - `triangle-puissances` Le triangle des puissances — 2 ressources
@@ -326,4 +337,4 @@
 - `sinus` Fonctions sinus et ondes (sous `fonctions`) : La forme de toutes les ondes, et leurs additions.
 - `exponentielle` Exponentielle (sous `fonctions`) : Ce qui décroît en gardant la même proportion : nuages électroniques, absorption.
 
-_21 animations · 52 modèles · 120 notions · 92 liens._
+_22 animations · 54 modèles · 123 notions · 94 liens._

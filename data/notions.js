@@ -10,7 +10,7 @@
      même si elle a des applications.
    - liens : [idA, idB, 'nature du lien'] : relations transversales, souvent entre domaines.
    Les domaines eux-mêmes sont définis dans catalogue.js. */
-const D='diode-laser', AEL='atome-et-liaisons', TA='toucher-atomes', AL='alliage', VL='vitesse-lumiere', CD='ciel-et-diffusion', OC='oeil-cones', NQ='nombres-quantiques', NI='nickel', CE='composants-electroniques', PR='puissance-reseaux', NA='nickel-alliages', NC='nickel-caledonien', LI='liaisons', DG='detente-gaz', IM='nombre-i', IN='integrale', PS='panneau-solaire', PC='plantes-co2', RC='energie-reactions-chimiques', FU='fusion-nucleaire';
+const D='diode-laser', AEL='atome-et-liaisons', TA='toucher-atomes', AL='alliage', VL='vitesse-lumiere', CD='ciel-et-diffusion', OC='oeil-cones', NQ='nombres-quantiques', NI='nickel', CE='composants-electroniques', PR='puissance-reseaux', NA='nickel-alliages', NC='nickel-caledonien', LI='liaisons', DG='detente-gaz', IM='nombre-i', IN='integrale', PS='panneau-solaire', PC='plantes-co2', RC='energie-reactions-chimiques', FU='fusion-nucleaire', FQ='frequence-reseau';
 window.NOTIONS={
   noeuds:[
     /* ================= PHYSIQUE ================= */
@@ -92,6 +92,11 @@ window.NOTIONS={
          applications:[{type:'animation',id:PR,ancre:'dephasage',titre:'L’énergie qui entre, puis ressort'}]},
       {id:'fil-electrique', titre:'Le fil électrique', parent:'electricite', resume:'La dérive très lente des électrons contre la propagation quasi instantanée de l’énergie par le champ qui entoure le fil.',
        ressources:[{type:'animation',id:CE,ancre:'fil',titre:'Le fil : des électrons lents, une énergie très rapide'},{type:'bloc',id:'fil-electrique'}]},
+      {id:'reseau-electrique', titre:'Le réseau électrique', parent:'electricite', resume:'Des machines reliées par des câbles, qui tournent toutes ensemble.'},
+        {id:'alternateur', titre:'Alternateur', parent:'reseau-electrique', resume:'Un aimant qui tourne dans des bobines : la turbine le pousse, le courant consommé le freine.',
+         ressources:[{type:'animation',id:FQ,ancre:'alternateur',titre:'Pousser et freiner'},{type:'bloc',id:'alternateur-frein'}]},
+        {id:'frequence', titre:'Fréquence du réseau', parent:'reseau-electrique', resume:'Elle monte si l’on produit trop, baisse si l’on consomme trop : c’est la vitesse des alternateurs.',
+         ressources:[{type:'animation',id:FQ,ancre:'commandes',titre:'Tiens le réseau à 50 Hz'},{type:'bloc',id:'reseau-frequence'}]},
       {id:'puissance-alternatif', titre:'Puissance en régime alternatif', parent:'electricite', resume:'Comment le déphasage entre tension et courant se traduit en puissances active, réactive et apparente.'},
         {id:'dephasage-bobine-condensateur', titre:'Le déphasage dans un circuit réel', parent:'puissance-alternatif', resume:'Une charge inductive et un condensateur de compensation en parallèle : le courant de ligne change de phase sans toucher au courant de la charge.',
          ressources:[{type:'animation',id:PR,ancre:'circuit',titre:'Un moteur, et le condensateur qui l’aide'}]},
@@ -233,6 +238,8 @@ window.NOTIONS={
        ressources:[{type:'animation',id:IM,ancre:'tourner',titre:'Multiplier, c’est tourner'}]}
   ],
   liens:[
+    ['alternateur','composants-passifs','le courant crée un champ qui s’oppose au mouvement, comme dans une bobine'],
+    ['frequence','photovoltaique','le solaire n’a pas d’élan : la fréquence bouge plus vite'],
     ['energie-reaction','liaison-chimique','des liens plus solides, donc moins d’énergie'],
     ['energie-reaction','fusion','même principe, un million de fois plus fort'],
     ['fusion','etoiles','c’est ce qui fait briller les étoiles'],
