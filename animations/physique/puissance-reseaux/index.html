@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>L’énergie qui sert, et celle qui fait des allers-retours · Sciences animées</title>
-<meta name="description" content="Puissance active, réactive et apparente sans prérequis : on suit des yeux l’énergie qui arrive et travaille, et celle qui repart. Avec un radiateur, une bobine, un moteur et un condensateur en 3D.">
+<title>Le câble chauffe, mais le compteur ne bouge pas · Sciences animées</title>
+<meta name="description" content="Une scie à vide fait passer autant de courant qu’un radiateur, mais le compteur n’avance presque pas. Une enquête en 3D pour comprendre l’énergie qui fait des allers-retours, et qui la paie.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../../../assets/css/base.css">
@@ -13,67 +13,64 @@
 <link rel="icon" href="../../../assets/app/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../../assets/app/icone-180.png">
 <script src="../../../assets/js/app.js" defer></script>
-<style>
-.retenir{margin:0;padding-left:1.2em;max-width:66ch;display:flex;flex-direction:column;gap:6px;font-size:15px}
-.retenir b{color:var(--ink)}
-.pr-chiffres{display:flex;flex-wrap:wrap;gap:8px 18px;font:12px/1.4 "IBM Plex Mono",ui-monospace,monospace;color:var(--muted);margin:10px 0 0}
-.pr-chiffres b{color:var(--ink);font-weight:500}
-</style>
 </head>
 <body>
 <div class="topbar"><a class="brand" href="../../../"><i></i>Sciences animées</a><nav><a href="../../../#catalogue">Animations</a><a href="../../../carte.html">Carte des notions</a><a href="../../../blocs/">Modèles</a></nav></div>
 <div class="wrap">
   <header class="page">
     <div class="kicker">Physique · électricité</div>
-    <h1>L’énergie qui sert, et celle qui fait des allers-retours</h1>
-    <p class="lead">Puissance active, réactive, apparente : trois mots compliqués pour une histoire simple. Dans un câble électrique, une partie de l’énergie arrive et travaille. Une autre arrive, puis repart sans rien faire. On va la suivre des yeux.</p>
+    <h1>Le câble chauffe, mais le compteur ne bouge pas</h1>
+    <p class="lead">Dans un atelier, une grosse scie tourne à vide. Il passe autant de courant dans son câble que pour un radiateur de 2 300 watts. Pourtant, le compteur avance à peine. Où est passé ce courant ? Et pourquoi, à la fin du mois, l’électricité de cet atelier coûte-t-elle plus cher ?</p>
   </header>
 
-  <section id="dephasage">
-    <div class="step">Étape 1</div>
-    <h2>Un radiateur garde l’énergie, une bobine la rend</h2>
-    <p class="note">Appuie sur « Suite » pour avancer. Regarde deux choses : les billes rouges (les électrons) et les billes dorées (l’énergie). Elles ne font pas la même chose.</p>
-    <div data-bloc="puissance-aller-retour" data-partie="1"></div>
-    <p class="note">Tu te demandes pourquoi une bobine fabrique un champ, et pourquoi elle retarde le courant ? <a href="../composants-electroniques/#champ">Tout est repris depuis le début ici</a>.</p>
+  <section id="enquete">
+    <div class="step">L’enquête</div>
+    <h2>Suivre l’énergie dans le câble</h2>
+    <p class="note">Deux appareils de mesure, et rien d’autre à savoir. La <b>pince</b> dit combien de courant passe dans le fil. Le <b>compteur</b> dit combien d’énergie reste chez toi. Appuie sur « Suite ».</p>
+    <div data-bloc="enquete-cable"></div>
   </section>
 
-  <section id="circuit">
-    <div class="step">Étape 2</div>
-    <h2>Un moteur fait les deux, et le câble paie</h2>
-    <p class="note">Une usine est pleine de moteurs. L’énergie qui va et vient ne sert à rien, mais elle occupe les câbles et les fait chauffer. Voici comment on l’empêche de voyager.</p>
-    <div data-bloc="puissance-aller-retour" data-partie="2"></div>
+  <section id="essai">
+    <div class="step">À toi</div>
+    <h2>Refroidis le câble sans ralentir la scie</h2>
+    <p class="note">Choisis la scie à vide, puis règle le condensateur pour que la pince descende le plus bas possible. Va trop loin, pour voir.</p>
+    <div data-bloc="enquete-cable" data-mode="essai"></div>
   </section>
 
-  <section id="triangle">
-    <div class="step">Étape 3</div>
-    <h2>Trois puissances, un triangle</h2>
-    <div data-bloc="triangle-puissances"></div>
-    <p class="sources">Sources : régimes sinusoïdaux : P. Pérez, R. Carles, R. Fleckinger, <i>Électromagnétisme : fondements et applications</i>, Dunod. Valeurs : 230 V, moteur de 20 A avec φ = 37° (cos φ = 0,80).</p>
-  </section>
-
-  <section id="compensation">
-    <div class="step">Et sur la facture</div>
-    <h2>Pourquoi les usines achètent des condensateurs</h2>
-    <p class="note">Pour le réseau, un courant inutile coûte aussi cher à transporter qu’un courant utile. En France, il est facturé aux clients professionnels au-delà d’une limite : quand l’aller-retour dépasse 40 % de l’énergie utile (tan φ = 0,4, soit cos φ ≈ 0,928). Un condensateur s’achète une fois ; la pénalité, elle, revient chaque mois.</p>
-    <p class="sources">Source : tarif d’utilisation des réseaux publics d’électricité (TURPE), barème Enedis.</p>
-  </section>
-
-  <section id="retenir">
-    <div class="step">À retenir</div>
-    <h2>En quatre phrases</h2>
+  <section id="reel">
+    <div class="step">Faire le tri</div>
+    <h2>Ce qui est réel, et ce qui n’est qu’un mot</h2>
+    <p class="note">C’est ici que les cours perdent tout le monde. On apprend trois « puissances » comme si trois choses différentes coulaient dans le fil. Ce n’est pas le cas.</p>
     <ul class="retenir">
-      <li><b>Active (watts) :</b> l’énergie qui arrive et qui travaille. Chaleur, mouvement, lumière.</li>
-      <li><b>Réactive (var) :</b> l’énergie qui remplit un champ, puis repart. Elle ne fait rien, mais elle voyage.</li>
-      <li><b>Apparente (VA) :</b> tout ce que le câble doit porter. C’est elle qui fixe sa taille.</li>
-      <li><b>Un condensateur près du moteur</b> garde l’aller-retour sur place. Le moteur travaille autant, et le câble se repose.</li>
+      <li><b>Réel, tu peux le mesurer ou le toucher :</b> le courant dans le câble, la chaleur du câble, le champ magnétique du moteur, l’énergie qui arrive et celle qui repart.</li>
+      <li><b>Une façon de compter, inventée par des ingénieurs :</b> « puissance réactive ». Il n’y a pas deux sortes d’électricité, ni une bonne et une mauvaise énergie. Il n’y a qu’un seul courant. On note à part l’aller-retour, car il ne fait pas tourner le compteur mais il occupe le câble.</li>
     </ul>
+    <h3>Le dictionnaire, si tu en as besoin pour un cours</h3>
+    <ul class="retenir">
+      <li><b>Puissance active, en watts :</b> ce que le compteur retient. L’énergie qui reste chez toi.</li>
+      <li><b>Puissance réactive, en var :</b> la taille de l’aller-retour.</li>
+      <li><b>Puissance apparente, en VA :</b> ce que dit la pince, multiplié par la tension. C’est elle qui fixe la grosseur du câble.</li>
+      <li><b>cos φ, le facteur de puissance :</b> la part du courant qui travaille. 1 : tout travaille. 0,15 : presque tout se promène.</li>
+    </ul>
+    <p class="note">Pourquoi les deux premières ne s’additionnent-elles pas simplement ? Parce qu’elles n’ont jamais lieu au même moment : quand l’une est au plus fort, l’autre est à zéro. Le calcul est celui d’un triangle rectangle : apparente² = active² + réactive². Pour la scie qui coupe : 2 600² + 2 273² ≈ 3 450², donc 3 450 ÷ 230 = 15 ampères.</p>
+  </section>
+
+  <section id="concerne">
+    <div class="step">Et moi ?</div>
+    <h2>Est-ce que ça me concerne ?</h2>
+    <ul class="retenir">
+      <li><b>À la maison, non.</b> Ton compteur ne facture que l’énergie qui reste, en kilowattheures. Ton frigo et ta clim font aussi des allers-retours, mais c’est le distributeur qui s’en charge.</li>
+      <li><b>Dans un atelier, un hôtel ou une usine raccordés en haute tension, oui.</b> À Dumbéa, par exemple, EEC applique cette règle : si le facteur de puissance du mois tombe sous 0,80, le prix du kilowattheure augmente de 1 % par centième. À 0,70, l’électricité coûte donc 10 % de plus. Au-dessus de 0,90, il baisse un peu : 0,2 % par centième.</li>
+      <li><b>Pour l’île entière, oui.</b> Un câble occupé par des allers-retours est un câble qui ne peut pas transporter autre chose. Les condensateurs évitent d’en construire de plus gros.</li>
+    </ul>
+    <p class="note">Pour voir comment un champ magnétique se remplit et rend son énergie : <a href="../composants-electroniques/#bobine">la bobine</a>. Pour l’autre grande question du réseau : <a href="../frequence-reseau/">pourquoi la fréquence monte et descend</a>.</p>
+    <p class="sources">Source : EEC, <a href="https://www.eec-engie.nc/images/sampledata/abonnement/CGV_HT_DUMBEA_applicable_à_compter_du_01.01.2026.pdf" target="_blank" rel="noopener">conditions générales de vente haute tension, Dumbéa</a>, applicables au 1ᵉʳ janvier 2026, article 8.2. Les valeurs de la scie sont des ordres de grandeur choisis pour l’exemple.</p>
   </section>
 </div>
 
 <script src="../../../assets/js/labo.js"></script>
 <script src="../../../assets/js/labo3d.js"></script>
-<script src="../../../assets/js/blocs/puissance-aller-retour.js"></script>
-<script src="../../../assets/js/blocs/triangle-puissances.js"></script>
+<script src="../../../assets/js/blocs/enquete-cable.js"></script>
 <script>Labo.mountBlocs();</script>
 <script src="../../../assets/js/retouche.js" defer></script>
 </body>

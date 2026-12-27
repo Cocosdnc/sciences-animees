@@ -127,11 +127,11 @@ window.CATALOGUE={
      resume:'Deux plaques, un continent qui coince, le fond de l’océan qui passe par-dessus, puis la pluie qui fait la terre rouge et rassemble le nickel. Deux films en 3D, pas à pas.',
      chemin:'animations/terre-univers/nickel-caledonien/', signe:'péridotite', ajout:'2026-12-23',
      blocs:['nouvelle-caledonie-plaques','laterite-nickel']},
-    {id:'puissance-reseaux', titre:'L’énergie qui sert, et celle qui fait des allers-retours', domaine:'physique', niveaux:['lycée','supérieur'],
-     themes:['puissance active','puissance réactive','puissance apparente','cos φ','déphasage','triangle des puissances','compensation','condensateur','bobine','réseau électrique','Enedis','énergie réactive','watt','var','VA'],
-     resume:'Puissance active, réactive, apparente, sans prérequis : on suit des yeux les électrons et l’énergie dans un radiateur, une bobine, un moteur, puis un condensateur qui soulage le câble. En 3D, pas à pas.',
-     chemin:'animations/physique/puissance-reseaux/', signe:'cos φ = 0,928', ajout:'2026-12-16',
-     blocs:['puissance-aller-retour','triangle-puissances']}
+    {id:'puissance-reseaux', titre:'Le câble chauffe, mais le compteur ne bouge pas', domaine:'physique', niveaux:['collège','lycée','supérieur'],
+     themes:['courant alternatif','compteur','câble','moteur','condensateur','facture','puissance active','puissance réactive','puissance apparente','cos φ','facteur de puissance','réseau électrique','EEC','Nouvelle-Calédonie'],
+     resume:'Une scie à vide fait passer autant de courant qu’un radiateur, sans presque rien consommer. Une enquête pour comprendre l’énergie qui fait des allers-retours, et qui la paie.',
+     chemin:'animations/physique/puissance-reseaux/', signe:'10 A, 350 W', ajout:'2026-12-16',
+     blocs:['enquete-cable']}
   ],
   /* Blocs : modèles réutilisables, insérables dans n'importe quelle page avec <div data-bloc="id"></div>.
      - domaines : tous les domaines où le bloc sert (il apparaît dans chacun)
@@ -216,12 +216,9 @@ window.CATALOGUE={
     {id:'champ-magnetique', titre:'C’est quoi, un champ magnétique ?', domaines:['physique'], niveaux:['collège','lycée','supérieur'],
      themes:['champ magnétique','aimant','boussole','électron','courant','bobine','Ørsted'], resume:'Un film 3D qui part de zéro : un aimant et une boussole, un fil où avancent des électrons, puis une boucle et une bobine qui devient un aimant.',
      script:'assets/js/blocs/champ-magnetique.js'},
-    {id:'puissance-aller-retour', titre:'L’énergie qui va, l’énergie qui revient', domaines:['physique'], niveaux:['collège','lycée','supérieur'],
-     themes:['courant alternatif','puissance active','puissance réactive','moteur','condensateur','énergie'], resume:'On suit les électrons et l’énergie entre une centrale et un radiateur, une bobine, puis un moteur aidé par un condensateur.',
-     script:'assets/js/blocs/puissance-aller-retour.js'},
-    {id:'triangle-puissances', titre:'Le triangle des puissances, et le câble qu’il faut', domaines:['physique'], niveaux:['collège','lycée','supérieur'],
-     themes:['puissance active','puissance réactive','puissance apparente','cos φ','triangle'], resume:'L’utile, l’aller-retour et ce que porte le câble, en trois flèches à régler.',
-     script:'assets/js/blocs/triangle-puissances.js'},
+    {id:'enquete-cable', titre:'L’enquête : où passe le courant ?', domaines:['physique'], niveaux:['collège','lycée','supérieur'],
+     themes:['courant alternatif','compteur','moteur','condensateur','puissance réactive'], resume:'Un compteur, une pince, un radiateur et une scie : l’énergie qui reste, et celle qui repart.',
+     script:'assets/js/blocs/enquete-cable.js'},
     {id:'zoom-contact', titre:'Un doigt sur une table : zoom jusqu’aux électrons', domaines:['physique','chimie','biologie'], niveaux:['collège','lycée','supérieur'],
      themes:['toucher','contact','atome','nuage électronique','peau','zoom','échelle'], resume:'Un seul zoom continu, du doigt aux nuages d’électrons qui se repoussent.',
      script:'assets/js/blocs/zoom-contact.js'},

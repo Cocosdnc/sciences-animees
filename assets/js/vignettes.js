@@ -112,15 +112,9 @@ window.VIGNETTES={
 <g fill="none" stroke="#D98850" stroke-width="4"><ellipse cx="142" cy="48" rx="5" ry="23"/><ellipse cx="152" cy="48" rx="5" ry="23"/><ellipse cx="162" cy="48" rx="5" ry="23"/><ellipse cx="172" cy="48" rx="5" ry="23"/><ellipse cx="182" cy="48" rx="5" ry="23"/><ellipse cx="192" cy="48" rx="5" ry="23"/><ellipse cx="202" cy="48" rx="5" ry="23"/></g>
 <path d="M240 24v52q0 8 19 8t19-8V24z" fill="url(#cpc)"/><ellipse cx="259" cy="24" rx="19" ry="7" fill="#C4CCD4"/><path d="M247 21l24 6M271 21l-24 6" stroke="#59626B" stroke-width="1.4"/><path d="M264 31v52" stroke="#C9D3DE" stroke-width="8"/>
 <g fill="#FF4A40"><circle cx="18" cy="48" r="12" fill="url(#cp1)"/><circle cx="18" cy="48" r="3.4"/><circle cx="122" cy="48" r="12" fill="url(#cp1)"/><circle cx="122" cy="48" r="3.4"/><circle cx="228" cy="48" r="12" fill="url(#cp1)"/><circle cx="228" cy="48" r="3.4"/></g></svg>`,
-/* puissance réseaux : le triangle des puissances, P (or), Q (bleu), S (rouge) en hypoténuse */
+/* puissance réseaux : compteur, câble chaud, énergie qui va (or) et revient (bleu), lame de scie */
 'puissance-reseaux':`<svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<path d="M70 96 H250" stroke="#9AA6B2" stroke-opacity=".3" stroke-width="1.2"/>
-<path d="M70 96 V24" stroke="#9AA6B2" stroke-opacity=".3" stroke-width="1.2"/>
-<path d="M70 96 H200" stroke="#E3B341" stroke-width="5" stroke-linecap="round"/>
-<path d="M200 96 V38" stroke="#5AA9FF" stroke-width="5" stroke-linecap="round"/>
-<path d="M70 96 L200 38" stroke="#FF3D33" stroke-width="3.2" stroke-linecap="round"/>
-<path d="M200 38 l-13 2 l6 12 z" fill="#FF3D33"/>
-<path d="M70 70 A26 26 0 0 1 90 82" fill="none" stroke="#E8EEF4" stroke-opacity=".5" stroke-width="1.4"/></svg>`,
+<rect x="70" y="26" width="52" height="66" rx="6" fill="#E4E8EC"/><rect x="78" y="34" width="36" height="18" rx="3" fill="#1B232B"/><ellipse cx="96" cy="72" rx="17" ry="5" fill="#8A97A5"/><circle cx="108" cy="74" r="3" fill="#E0402F"/><path d="M122 80H222" stroke="#FF5A1F" stroke-opacity=".3" stroke-width="16"/><path d="M122 80H222" stroke="#D98850" stroke-width="6"/><path d="M134 46h54" stroke="#FFC24D" stroke-width="4"/><path d="M200 46l-14-8v16z" fill="#FFC24D"/><path d="M144 62h54" stroke="#6DB4FF" stroke-width="4"/><path d="M132 62l14-8v16z" fill="#6DB4FF"/><circle cx="248" cy="66" r="27" fill="#D5DCE3" stroke="#D5DCE3" stroke-width="7" stroke-dasharray="6 6"/><circle cx="248" cy="66" r="5" fill="#56616C"/></svg>`,
 /* nickel dans les alliages : aube de réacteur incandescente, et atomes dont certains sont du nickel (vert) */
 'nickel-alliages':`<svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs><linearGradient id="nab" x2="1" y2="1"><stop offset="0" stop-color="#FFD08A"/><stop offset=".5" stop-color="#FF7A2E"/><stop offset="1" stop-color="#B53A14"/></linearGradient>

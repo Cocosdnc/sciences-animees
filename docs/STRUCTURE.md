@@ -136,11 +136,11 @@
 - Sections (ancres utilisables dans `notions.js`) : `#plaques` Le fond de l’océan passe par-dessus · `#terre-rouge` La terre rouge : la pluie rassemble le nickel · `#retenir` Deux coups de chance à la suite
 - Modèles utilisés : `nouvelle-caledonie-plaques`, `laterite-nickel`
 
-### L’énergie qui sert, et celle qui fait des allers-retours  (`puissance-reseaux`)
-- Domaine : physique · niveaux : lycée, supérieur · ajout : 2026-12-16
+### Le câble chauffe, mais le compteur ne bouge pas  (`puissance-reseaux`)
+- Domaine : physique · niveaux : collège, lycée, supérieur · ajout : 2026-12-16
 - Dossier : `animations/physique/puissance-reseaux/index.html`
-- Sections (ancres utilisables dans `notions.js`) : `#dephasage` Un radiateur garde l’énergie, une bobine la rend · `#circuit` Un moteur fait les deux, et le câble paie · `#triangle` Trois puissances, un triangle · `#compensation` Pourquoi les usines achètent des condensateurs · `#retenir` En quatre phrases
-- Modèles utilisés : `puissance-aller-retour`, `triangle-puissances`
+- Sections (ancres utilisables dans `notions.js`) : `#enquete` Suivre l’énergie dans le câble · `#essai` Refroidis le câble sans ralentir la scie · `#reel` Ce qui est réel, et ce qui n’est qu’un mot · `#concerne` Est-ce que ça me concerne ?
+- Modèles utilisés : `enquete-cable`
 
 ## Modèles réutilisables (blocs)
 | id | titre | domaines | fichier | utilisé par |
@@ -171,8 +171,7 @@
 | `condensateur-capacite` | Le condensateur : des électrons entassés d’un côté, qui manquent de l’autre | physique | `assets/js/blocs/condensateur-capacite.js` | `composants-electroniques` |
 | `fil-electrique` | Le fil électrique : des électrons lents, une énergie très rapide | physique | `assets/js/blocs/fil-electrique.js` | `composants-electroniques` |
 | `champ-magnetique` | C’est quoi, un champ magnétique ? | physique | `assets/js/blocs/champ-magnetique.js` | `composants-electroniques` |
-| `puissance-aller-retour` | L’énergie qui va, l’énergie qui revient | physique | `assets/js/blocs/puissance-aller-retour.js` | `puissance-reseaux` |
-| `triangle-puissances` | Le triangle des puissances, et le câble qu’il faut | physique | `assets/js/blocs/triangle-puissances.js` | `puissance-reseaux` |
+| `enquete-cable` | L’enquête : où passe le courant ? | physique | `assets/js/blocs/enquete-cable.js` | `puissance-reseaux` |
 | `zoom-contact` | Un doigt sur une table : zoom jusqu’aux électrons | physique, chimie, biologie | `assets/js/blocs/zoom-contact.js` | `toucher-atomes` |
 | `couleur-matiere` | De la lumière blanche à la couleur d’une matière | chimie, physique | `assets/js/blocs/couleur-matiere.js` | `nickel` |
 | `nickel-usages` | Avec ou sans nickel : cinq métiers d’un métal | chimie | `assets/js/blocs/nickel-usages.js` | `nickel-alliages` |
@@ -249,10 +248,10 @@
   - `reseau-electrique` Le réseau électrique — 4 ressources
     - `alternateur` Alternateur — 2 ressources
     - `frequence` Fréquence du réseau — 2 ressources
-  - `puissance-alternatif` Puissance en régime alternatif — 4 ressources
-    - `dephasage-bobine-condensateur` Le déphasage dans un circuit réel — 1 ressource
-    - `triangle-puissances` Le triangle des puissances — 2 ressources
-    - `compensation-reactive` Compenser l’énergie réactive — 1 ressource
+  - `puissance-alternatif` L’énergie dans une prise — 4 ressources
+    - `dephasage-bobine-condensateur` L’énergie qui fait des allers-retours — 2 ressources
+    - `triangle-puissances` Active, réactive, apparente — 1 ressource
+    - `compensation-reactive` Soulager le câble — 1 ressource · 1 application
 - `forces-contact` Forces et contact — 8 ressources
   - `contact-atomes` Pourquoi deux objets se touchent sans se traverser — 3 ressources
   - `adhesion` Coller ou se repousser — 4 ressources
@@ -348,4 +347,4 @@
 - `sinus` Fonctions sinus et ondes (sous `fonctions`) : La forme de toutes les ondes, et leurs additions.
 - `exponentielle` Exponentielle (sous `fonctions`) : Ce qui décroît en gardant la même proportion : nuages électroniques, absorption.
 
-_23 animations · 56 modèles · 126 notions · 96 liens._
+_23 animations · 55 modèles · 126 notions · 96 liens._
