@@ -156,7 +156,7 @@ function bloc(el,def){
   L.onFrame(dt=>{ if(voile>0){ const av=voile; voile+=dt*2.2; if(av<.5&&voile>=.5) poser(cible); if(voile>=1) voile=0; }
     S.zoom=voile<=0?1:voile<.5?1-voile*1.2:1+(1-voile)*.6; const e=def.etapes[B.etape]; def.pas(dt,B.etape); S.debut(dt); e.dessine(S,dt); S.fin(); if(S.actif&&e.etiquettes&&!voile) e.etiquettes(S);
     L.vignette(S.ctx,S.W,S.H); if(voile>0){ S.ctx.fillStyle='rgba(5,8,11,'+Math.max(0,1-Math.abs(voile-.5)*2.4)+')'; S.ctx.fillRect(0,0,S.W,S.H); }
-    if(cc){ const c=cc.canvas,W=c.parentElement.clientWidth,H=96,dd=Math.min(2,devicePixelRatio||1); if(c.width!==Math.round(W*dd)){ c.width=Math.round(W*dd); c.height=H*dd; c.style.height=H+'px'; } cc.setTransform(dd,0,0,dd,0,0); cc.fillStyle='#070B0F'; cc.fillRect(0,0,W,H); def.courbe(cc,W,H); }
+    if(cc){ const c=cc.canvas,W=c.parentElement.clientWidth,H=def.hCourbe||96,dd=Math.min(2,devicePixelRatio||1); if(c.width!==Math.round(W*dd)){ c.width=Math.round(W*dd); c.height=H*dd; c.style.height=H+'px'; } cc.setTransform(dd,0,0,dd,0,0); cc.fillStyle='#070B0F'; cc.fillRect(0,0,W,H); def.courbe(cc,W,H); }
     tm+=dt; if(tm>.12){ tm=0; const h=def.mesures(B.etape).map(m=>'<div><span>'+m[0]+'</span><b'+(m[2]?' style="color:'+m[2]+'"':'')+'>'+m[1]+'</b></div>').join(''); if(h!==dm){ dm=h; $('.mesures').innerHTML=h; } B.legende(); } },el);
   return B; }
 /* ---------- film : une histoire en courts chapitres, qui part de zéro ----------
@@ -165,7 +165,7 @@ function bloc(el,def){
    F = {c:chapitre, s:avancement 0-1, t:temps}. t et x peuvent être des fonctions. */
 function film(el,def){ const ch=def.chapitres, F={c:0,s:0,t:0}, val=v=>typeof v==='function'?v(F):v; let rem=[0,0], cv=ch[0].cam, B=null;
   const camO=c=>({yaw:c[0],pitch:c[1],dist:c[2],cible:c[3].slice()}), noms=[...new Set(((def.reglages||'').match(/data-r="([^"]+)"/g)||[]).map(q=>q.slice(8,-1)))];
-  B=bloc(el,{aria:def.aria,ratio:def.ratio,ratioTel:def.ratioTel,info:def.info,courbe:def.courbe,voir:[['film',...noms]],
+  B=bloc(el,{aria:def.aria,ratio:def.ratio,ratioTel:def.ratioTel,info:def.info,courbe:def.courbe,hCourbe:def.hCourbe,voir:[['film',...noms]],
     reglages:'<div class="film" data-r="film"><button type="button" aria-label="Chapitre précédent">←</button><span></span><button type="button" class="primary">Suite →</button><button type="button">Revoir</button></div>'+(def.reglages||''),
     mesures:()=>def.mesures?def.mesures(F):[], pas(dt){ F.t+=dt; F.s=Math.min(1,F.s+dt/ch[F.c].d); if(def.pas) def.pas(F,dt); },
     etapes:[{nom:'',cam:camO(ch[0].cam),legende:()=>[val(ch[F.c].t),val(ch[F.c].x)],

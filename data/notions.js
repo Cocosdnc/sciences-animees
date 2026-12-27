@@ -10,7 +10,7 @@
      même si elle a des applications.
    - liens : [idA, idB, 'nature du lien'] : relations transversales, souvent entre domaines.
    Les domaines eux-mêmes sont définis dans catalogue.js. */
-const D='diode-laser', AEL='atome-et-liaisons', TA='toucher-atomes', AL='alliage', VL='vitesse-lumiere', CD='ciel-et-diffusion', OC='oeil-cones', NQ='nombres-quantiques', NI='nickel', CE='composants-electroniques', PR='puissance-reseaux', NA='nickel-alliages', NC='nickel-caledonien', LI='liaisons', DG='detente-gaz', IM='nombre-i', IN='integrale', PS='panneau-solaire', PC='plantes-co2';
+const D='diode-laser', AEL='atome-et-liaisons', TA='toucher-atomes', AL='alliage', VL='vitesse-lumiere', CD='ciel-et-diffusion', OC='oeil-cones', NQ='nombres-quantiques', NI='nickel', CE='composants-electroniques', PR='puissance-reseaux', NA='nickel-alliages', NC='nickel-caledonien', LI='liaisons', DG='detente-gaz', IM='nombre-i', IN='integrale', PS='panneau-solaire', PC='plantes-co2', RC='energie-reactions-chimiques', FU='fusion-nucleaire';
 window.NOTIONS={
   noeuds:[
     /* ================= PHYSIQUE ================= */
@@ -136,6 +136,11 @@ window.NOTIONS={
          ressources:[{type:'animation',id:NQ,ancre:'spin',titre:'Stern et Gerlach, et pourquoi l’électron seul'}]},
         {id:'nq-adresse', titre:'L’adresse complète d’un électron', parent:'nombres-quantiques', resume:'n, l, m, s : 2n² électrons par couche, jamais deux avec les quatre mêmes nombres.',
          ressources:[{type:'animation',id:NQ,ancre:'adresse',titre:'Les cases d’une couche, électron par électron'}]},
+    {id:'noyau', titre:'Le noyau', parent:'physique', resume:'Protons et neutrons, collés par la force nucléaire.'},
+      {id:'fusion', titre:'Fusion nucléaire', parent:'noyau', resume:'Deux petits noyaux en forment un plus stable, qui a moins d’énergie et moins de masse. La différence devient du mouvement.',
+       ressources:[{type:'animation',id:FU,ancre:'film',titre:'Une fusion, pas à pas'},{type:'bloc',id:'fusion-noyaux'}]},
+      {id:'stabilite-noyaux', titre:'Stabilité des noyaux', parent:'noyau', resume:'Le fer est au fond de la vallée : les petits noyaux y descendent en fusionnant, les gros en se coupant.',
+       ressources:[{type:'animation',id:FU,ancre:'vallee',titre:'Tous les noyaux sont dans une vallée'},{type:'bloc',id:'vallee-noyaux'}]},
     {id:'structure-atome', titre:'Structure de l’atome', parent:'atome-liaisons', resume:'Noyau, nuage électronique, électrons de valence.'},
     {id:'liaison-chimique', titre:'Liaison chimique', parent:'atome-liaisons', resume:'Pourquoi les atomes se collent, et combien de liaisons ils font.'},
       {id:'noyau-nuage', titre:'Noyau et nuage électronique', parent:'structure-atome', resume:'Un noyau minuscule et un nuage de probabilité des dizaines de milliers de fois plus grand (environ 60 000 pour l’hydrogène).',
@@ -161,6 +166,11 @@ window.NOTIONS={
       {id:'atome-lumiere-diode', titre:'La lumière des LED et du laser', parent:'applications-atome', application:true, resume:'Les niveaux d’énergie des atomes liés d’un cristal fixent la couleur de la lumière émise.',
        ressources:[{type:'animation',id:D,ancre:'scope',titre:'Du pointeur aux atomes'},{type:'animation',id:D,ancre:'couleur',titre:'Le dosage des atomes règle la couleur'}]},
     /* ================= CHIMIE ================= */
+    {id:'reactions', titre:'Réactions chimiques', parent:'chimie', resume:'Les mêmes atomes, attachés autrement.'},
+      {id:'energie-reaction', titre:'Énergie d’une réaction', parent:'reactions', resume:'Casser des liens coûte, en former rapporte. La différence sort en chaleur, ou doit être fournie.',
+       ressources:[{type:'animation',id:RC,ancre:'compter',titre:'Compter les liens'},{type:'bloc',id:'energie-reactions'}]},
+      {id:'activation', titre:'Énergie d’activation', parent:'reactions', resume:'Même une réaction qui chauffe demande un premier coup de pouce : la bosse à franchir.',
+       ressources:[{type:'animation',id:RC,ancre:'voir',titre:'Un vrai instant de flamme, et un choc trop lent'},{type:'bloc',id:'reaction-reelle'}]},
     {id:'solides', titre:'Solides et cristaux', parent:'chimie', resume:'Des atomes rangés en réseau, et des propriétés qui en découlent.'},
       {id:'cristaux', titre:'Cristaux et réseaux', parent:'solides', resume:'Un empilement régulier d’atomes.',
        applications:[{type:'animation',id:D,ancre:'couleur',titre:'Le réseau d’un cristal III-V'}]},
@@ -223,6 +233,10 @@ window.NOTIONS={
        ressources:[{type:'animation',id:IM,ancre:'tourner',titre:'Multiplier, c’est tourner'}]}
   ],
   liens:[
+    ['energie-reaction','liaison-chimique','des liens plus solides, donc moins d’énergie'],
+    ['energie-reaction','fusion','même principe, un million de fois plus fort'],
+    ['fusion','etoiles','c’est ce qui fait briller les étoiles'],
+    ['photosynthese','energie-reaction','la lumière paie une réaction qui coûte'],
     ['photosynthese','photovoltaique','la lumière déplace un électron, dans la feuille comme dans le panneau'],
     ['photosynthese','respiration-plantes','deux réactions inverses'],
     ['puits-carbone','respiration-plantes','la respiration grandit avec la chaleur'],

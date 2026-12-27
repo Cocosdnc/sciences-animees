@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La fusion nucléaire · Sciences animées</title>
+<meta name="description" content="Pourquoi fusionner deux noyaux libère de l’énergie : répulsion, effet tunnel, force nucléaire, masse disparue et vallée des noyaux.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/css/base.css">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<meta name="theme-color" content="#090D12">
+<link rel="icon" href="../../../assets/app/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/app/icone-180.png">
+<script src="../../../assets/js/app.js" defer></script>
+</head>
+<body>
+<div class="topbar"><a class="brand" href="../../../"><i></i>Sciences animées</a><nav><a href="../../../#catalogue">Animations</a><a href="../../../carte.html">Carte des notions</a><a href="../../../blocs/">Modèles</a></nav></div>
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Physique · noyau</div>
+    <h1>La fusion nucléaire : d’où sort la chaleur ?</h1>
+    <p class="lead">Deux petits noyaux se collent, et le résultat a moins d’énergie en lui que les deux de départ. Il est plus stable, il est même plus léger. La différence sort en mouvement, donc en chaleur.</p>
+  </header>
+
+  <section id="film">
+    <div class="step">Le film</div>
+    <h2>Une fusion, pas à pas</h2>
+    <p class="note">C’est la réaction visée par les réacteurs comme ITER : deutérium et tritium. Appuie sur « Suite », et surveille la bille sur la courbe.</p>
+    <div data-bloc="fusion-noyaux"></div>
+  </section>
+
+  <section id="vallee">
+    <div class="step">Le delta d’énergie</div>
+    <h2>Tous les noyaux sont dans une vallée</h2>
+    <p class="note">Plus un noyau est bas, moins il a d’énergie en lui et plus il est stable. Choisis une réaction : si elle descend, de l’énergie sort. Essaie avec le fer.</p>
+    <div data-bloc="vallee-noyaux"></div>
+  </section>
+
+  <section id="echelle">
+    <div class="step">Ordre de grandeur</div>
+    <h2>Chimie contre noyau</h2>
+    <ul class="retenir">
+      <li><b>Brûler une molécule de méthane :</b> 8 eV. On réarrange des électrons.</li>
+      <li><b>Une fusion deutérium-tritium :</b> 17 600 000 eV. On réarrange un noyau.</li>
+      <li><b>Un gramme de ce mélange</b> donnerait autant de chaleur qu’environ 8 tonnes de pétrole.</li>
+    </ul>
+    <p class="note">Le principe est le même des deux côtés : passer à un rangement plus solide. À comparer avec <a href="../../chimie/energie-reactions/">l’énergie des réactions chimiques</a>.</p>
+    <p class="sources">Sources : masses atomiques <a href="https://www-nds.iaea.org/amdc" target="_blank" rel="noopener">AME 2020</a> ; <a href="https://farside.ph.utexas.edu/teaching/plasma1/Fusionhtml/node6.html" target="_blank" rel="noopener">R. Fitzpatrick, « Nuclear Fusion Reactions »</a>, université du Texas à Austin.</p>
+  </section>
+</div>
+
+<script src="../../../assets/js/labo.js"></script>
+<script src="../../../assets/js/labo3d.js"></script>
+<script src="../../../assets/js/film2d.js"></script>
+<script src="../../../assets/js/blocs/fusion-noyaux.js"></script>
+<script src="../../../assets/js/blocs/vallee-noyaux.js"></script>
+<script>Labo.mountBlocs();</script>
+<script src="../../../assets/js/retouche.js" defer></script>
+</body>
+</html>

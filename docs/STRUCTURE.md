@@ -52,6 +52,18 @@
 - Sections (ancres utilisables dans `notions.js`) : `#types` Sept façons de tenir ensemble · `#objets` Quelle liaison casse quand…
 - Modèles utilisés : `types-liaisons`
 
+### D’où vient la chaleur d’une réaction ?  (`energie-reactions-chimiques`)
+- Domaine : chimie · niveaux : collège, lycée, supérieur · ajout : 2026-12-27
+- Dossier : `animations/chimie/energie-reactions/index.html`
+- Sections (ancres utilisables dans `notions.js`) : `#compter` Compter les liens · `#voir` Un vrai instant de flamme · `#retenir` Trois phrases
+- Modèles utilisés : `energie-reactions`, `reaction-reelle`
+
+### La fusion nucléaire : d’où sort la chaleur ?  (`fusion-nucleaire`)
+- Domaine : physique · niveaux : collège, lycée, supérieur · ajout : 2026-12-27
+- Dossier : `animations/physique/fusion-nucleaire/index.html`
+- Sections (ancres utilisables dans `notions.js`) : `#film` Une fusion, pas à pas · `#vallee` Tous les noyaux sont dans une vallée · `#echelle` Chimie contre noyau
+- Modèles utilisés : `fusion-noyaux`, `vallee-noyaux`
+
 ### Les plantes, le CO₂ et la mangrove  (`plantes-co2`)
 - Domaine : biologie · niveaux : collège, lycée, supérieur · ajout : 2026-12-27
 - Dossier : `animations/biologie/plantes-co2/index.html`
@@ -157,6 +169,10 @@
 | `laterite-nickel` | De la roche verte à la terre rouge : le nickel se rassemble | terre-univers, chimie | `assets/js/blocs/laterite-nickel.js` | `nickel-caledonien` |
 | `colle-atomes` | C’est quoi, une colle ? | physique, chimie | `assets/js/blocs/colle-atomes.js` | `toucher-atomes` |
 | `types-liaisons` | Sept façons de tenir ensemble | chimie, physique | `assets/js/blocs/types-liaisons.js` | `liaisons` |
+| `energie-reactions` | Casser coûte, refaire rapporte | chimie | `assets/js/blocs/energie-reactions.js` | `energie-reactions-chimiques` |
+| `reaction-reelle` | Une étape de flamme, électrons compris | chimie | `assets/js/blocs/reaction-reelle.js` | `energie-reactions-chimiques` |
+| `fusion-noyaux` | Fusionner deux noyaux, pas à pas | physique | `assets/js/blocs/fusion-noyaux.js` | `fusion-nucleaire` |
+| `vallee-noyaux` | La vallée des noyaux : pourquoi la fusion chauffe | physique | `assets/js/blocs/vallee-noyaux.js` | `fusion-nucleaire` |
 | `feuille-co2` | Un arbre respire et se nourrit d’air | biologie | `assets/js/blocs/feuille-co2.js` | `plantes-co2` |
 | `bascule-co2` | Trop de CO₂, ou trop chaud ? Essaie | biologie, terre-univers | `assets/js/blocs/bascule-co2.js` | `plantes-co2` |
 | `mangrove-nc` | La mangrove calédonienne : un coffre de vase | biologie, terre-univers | `assets/js/blocs/mangrove-nc.js` | `plantes-co2` |
@@ -252,8 +268,14 @@
     - `liaison-hydrogene` Liaison hydrogène — 1 ressource
   - `applications-atome` Applications — application
     - `atome-lumiere-diode` La lumière des LED et du laser — application
+- `noyau` Le noyau — 4 ressources
+  - `fusion` Fusion nucléaire — 2 ressources
+  - `stabilite-noyaux` Stabilité des noyaux — 2 ressources
 
 ### Chimie (`chimie`)
+- `reactions` Réactions chimiques — 4 ressources
+  - `energie-reaction` Énergie d’une réaction — 2 ressources
+  - `activation` Énergie d’activation — 2 ressources
 - `solides` Solides et cristaux — 10 ressources
   - `cristaux` Cristaux et réseaux — **à venir** · 1 application
   - `cc-cfc` Cube centré et cube à faces centrées — 1 ressource · 1 application
@@ -304,4 +326,4 @@
 - `sinus` Fonctions sinus et ondes (sous `fonctions`) : La forme de toutes les ondes, et leurs additions.
 - `exponentielle` Exponentielle (sous `fonctions`) : Ce qui décroît en gardant la même proportion : nuages électroniques, absorption.
 
-_19 animations · 48 modèles · 114 notions · 88 liens._
+_21 animations · 52 modèles · 120 notions · 92 liens._

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>L’énergie des réactions chimiques · Sciences animées</title>
+<meta name="description" content="Casser des liens coûte, en former rapporte : choisis une réaction, puis regarde une vraie étape de flamme, avec les électrons.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/css/base.css">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<meta name="theme-color" content="#090D12">
+<link rel="icon" href="../../../assets/app/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/app/icone-180.png">
+<script src="../../../assets/js/app.js" defer></script>
+</head>
+<body>
+<div class="topbar"><a class="brand" href="../../../"><i></i>Sciences animées</a><nav><a href="../../../#catalogue">Animations</a><a href="../../../carte.html">Carte des notions</a><a href="../../../blocs/">Modèles</a></nav></div>
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Chimie · énergie</div>
+    <h1>D’où vient la chaleur d’une réaction ?</h1>
+    <p class="lead">Avant et après, ce sont les mêmes atomes. Seuls les liens ont changé. Une première version pour compter, une seconde pour voir ce que font vraiment les électrons.</p>
+  </header>
+
+  <section id="compter">
+    <div class="step">Version simple</div>
+    <h2>Compter les liens</h2>
+    <p class="note">Choisis une réaction et lance-la. Regarde l’escalier : il monte quand on casse, il descend quand on lie. La différence entre le départ et l’arrivée, c’est l’énergie qui sort, ou celle qu’il faut fournir.</p>
+    <div data-bloc="energie-reactions"></div>
+  </section>
+
+  <section id="voir">
+    <div class="step">Version réaliste</div>
+    <h2>Un vrai instant de flamme</h2>
+    <p class="note">Voici une seule rencontre, dans une flamme. Le nuage d’électrons et les mouvements sont calculés avec les lois de la physique quantique. Compare le film qui réussit avec celui où ils arrivent trop lentement.</p>
+    <div data-bloc="reaction-reelle"></div>
+    <p class="note">Pour comprendre pourquoi un nuage tient deux noyaux : <a href="../../physique/atome-et-liaisons/#colle">la colle, c’est l’électron</a>. Et la même idée, un million de fois plus forte, dans les noyaux : <a href="../../physique/fusion-nucleaire/">la fusion nucléaire</a>.</p>
+  </section>
+
+  <section id="retenir">
+    <div class="step">À retenir</div>
+    <h2>Trois phrases</h2>
+    <ul class="retenir">
+      <li><b>Casser un lien coûte.</b> Toujours.</li>
+      <li><b>Exothermique :</b> les nouveaux liens sont plus solides que les anciens. La différence sort en chaleur et en lumière.</li>
+      <li><b>Endothermique :</b> les nouveaux liens sont moins solides. Il faut fournir la différence.</li>
+    </ul>
+    <p class="sources">Sources : <a href="https://chemistry.csueastbay.edu/~pfleming/chem/351/chap03/Bond_Enthalpies.htm" target="_blank" rel="noopener">énergies de lien, California State University East Bay</a> ; <a href="https://comp.chem.umn.edu/db/dbs/htbh38.html" target="_blank" rel="noopener">base HTBH38, université du Minnesota</a> ; calculs faits avec <a href="https://pyscf.org" target="_blank" rel="noopener">PySCF</a>.</p>
+  </section>
+</div>
+
+<script src="../../../assets/js/labo.js"></script>
+<script src="../../../assets/js/labo3d.js"></script>
+<script src="../../../assets/js/data-reactions.js"></script>
+<script src="../../../assets/js/blocs/energie-reactions.js"></script>
+<script src="../../../assets/js/blocs/reaction-reelle.js"></script>
+<script>Labo.mountBlocs();</script>
+<script src="../../../assets/js/retouche.js" defer></script>
+</body>
+</html>
